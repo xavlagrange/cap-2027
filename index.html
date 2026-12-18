@@ -223,6 +223,97 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
 .credits-photos{margin-top:14px;font-size:.86rem;line-height:1.7}
 .credits-photos summary{cursor:pointer;font-weight:800}
 @media(max-width:760px){.rang{grid-template-columns:44px 52px 1fr}.rang .compat,.rang .nonclassable{grid-column:3}}
+
+/* ===== Refonte UX vivante ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1 .mot{display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.hero h1 .mot:nth-child(2){animation-delay:.08s}.hero h1 .mot:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(-2deg) scale(.94)}to{opacity:1;transform:none}}
+.sticker{animation:flotte 5s ease-in-out infinite}
+.sticker:nth-child(2){animation-delay:1.2s}.sticker:nth-child(3){animation-delay:2.1s}.sticker:nth-child(4){animation-delay:.6s}
+@keyframes flotte{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.hero{background-size:180% 180%;animation:degrade 16s ease-in-out infinite alternate}
+@keyframes degrade{from{background-position:0% 0%}to{background-position:90% 60%}}
+.marquee{overflow:hidden;border-top:3px solid var(--encre);border-bottom:3px solid var(--encre);background:var(--encre);color:var(--lime);padding:12px 0;transform:rotate(-1deg) scale(1.02);margin-top:56px}
+.marquee-in{display:flex;gap:44px;width:max-content;animation:defile 26s linear infinite;font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+@keyframes defile{to{transform:translateX(-50%)}}
+.apercu{background:var(--blanc);border:3px solid var(--encre);border-radius:28px;box-shadow:10px 10px 0 var(--encre);padding:26px;transform:rotate(2deg);animation:flotte 7s ease-in-out infinite}
+.apercu .mini-titre{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6a6285}
+.apercu h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.55rem;margin:.3rem 0 .8rem}
+.apercu .mini-spectre{position:relative;height:18px;border:3px solid var(--encre);border-radius:999px;background:linear-gradient(90deg,#B91C1C,#FF5A4E 22%,#FFC531 45%,#B8E62E 55%,#2D7DFF 75%,#1E3A8A);margin:.8rem 0 1.1rem}
+.apercu .mini-curseur{position:absolute;top:50%;left:42%;width:28px;height:28px;background:#fff;border:4px solid var(--encre);border-radius:50%;transform:translate(-50%,-50%)}
+.apercu .mini-cand{display:flex;justify-content:space-between;gap:12px;align-items:center;border:3px solid var(--encre);border-radius:16px;padding:10px 14px;margin-top:10px;font-weight:700;background:var(--creme)}
+.apercu .mini-cand b{font-family:"Archivo Black",sans-serif}
+.apercu .exemple{margin-top:14px;font-size:.8rem;color:#6a6285;font-weight:600}
+.blob{position:absolute;border-radius:46% 54% 62% 38%/48% 42% 58% 52%;opacity:.35;pointer-events:none;z-index:0}
+section .wrap{position:relative;z-index:1}
+/* Comparateur */
+.onglets{position:sticky;top:78px;z-index:20;background:rgba(255,247,234,.96);backdrop-filter:blur(8px);padding:12px 4px;border-radius:20px}
+.cand .avatar{width:84px;height:84px}
+.cand .avatar-initiales{font-size:1.6rem}
+.cand-inconnu{opacity:.62;filter:saturate(.45)}
+.cand-inconnu:hover{opacity:.9;filter:none}
+.statut .badge-statut{display:inline-block;border:2px solid var(--encre);border-radius:999px;padding:3px 12px;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.b-publie{background:var(--lime)}.b-premieres{background:var(--jaune)}.b-nonpublie{background:#E7DFCE;color:#6a6285}
+/* Promesses interactives */
+.president-toggle{display:none}
+.jauge{transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+/* Test guidé, fond encre */
+#test{background:radial-gradient(520px 520px at 95% 0%,rgba(255,122,198,.4),transparent 65%),radial-gradient(560px 560px at -10% 55%,rgba(108,43,217,.75),transparent 65%),radial-gradient(420px 420px at 75% 110%,rgba(184,230,46,.35),transparent 65%),var(--encre);color:#FFF7EA}
+#test h2{color:#fff}#test .lead{color:#E4DEF5}
+#test .etape{background:#221B38;color:#FFF7EA;border-color:#000}
+#test .etape p{color:#CFC8E8}
+.wizard{background:#FFFDF8;color:var(--encre);border:3px solid #000;border-radius:30px;box-shadow:10px 10px 0 rgba(0,0,0,.55);padding:28px;margin-top:2.4rem}
+.wizard-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.wizard-etape{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.progress{height:18px;border:3px solid var(--encre);border-radius:999px;background:#F1E8D8;overflow:hidden;margin:14px 0 20px}
+.progress-in{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--rose),var(--jaune),var(--lime));transition:width .5s ease}
+.jauge-directe{background:var(--encre);color:#FFF7EA;border:3px solid #000;border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.jauge-directe .libelle{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+.jauge-directe .tendance-live{background:var(--lime);color:var(--encre);border:2px solid #000;border-radius:999px;padding:2px 14px;transform:rotate(-1deg)}
+.wizard h3.theme-titre{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(1.4rem,4vw,2rem);margin-bottom:.4rem}
+.wizard .consigne{color:#3d3654;margin-bottom:1.2rem;font-weight:600}
+.cartes-choix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.carte-choix{display:flex;gap:14px;align-items:flex-start;text-align:left;font:inherit;font-weight:700;font-size:1rem;min-height:96px;padding:20px;border:3px solid var(--encre);border-radius:22px;background:var(--creme);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;color:var(--encre)}
+.carte-choix:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:var(--ombre-sm)}
+.carte-choix .coche{flex:none;width:30px;height:30px;border:3px solid var(--encre);border-radius:10px;background:#fff;position:relative;margin-top:2px}
+.carte-choix[aria-pressed=true]{background:linear-gradient(135deg,#EFE6FF,#FFE3F1);box-shadow:var(--ombre-sm);transform:rotate(-.5deg)}
+.carte-choix[aria-pressed=true] .coche{background:var(--violet)}
+.carte-choix[aria-pressed=true] .coche::after{content:"";position:absolute;inset:4px;background:#fff;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%)}
+.wizard-nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.wizard-nav .btn{min-height:52px}
+.wizard-nav .spacer{flex:1}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.ecran{animation:entre .45s ease both}
+@keyframes entre{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+#resultats .bloc-titre{color:#fff}
+#resultats .bloc-sous{color:#E4DEF5}
+.resultat-hero{animation:revelation .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes revelation{from{opacity:0;transform:scale(.94) rotate(-1deg)}to{opacity:1;transform:none}}
+.mini-jauge{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.detail-choix{margin-top:.6rem;display:grid;gap:.7rem}
+.detail-choix li{list-style:none;background:var(--creme);border:2px solid var(--encre);border-radius:14px;padding:10px 14px;font-size:.92rem}
+.detail-choix .porteurs{display:block;margin-top:.3rem;color:#6a6285;font-weight:700;font-size:.85rem}
+.partage-ok{background:var(--lime);border:3px solid var(--encre);border-radius:999px;padding:8px 18px;font-weight:800}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.apercu{max-width:520px}}
+@media(max-width:760px){
+ .cartes-choix{grid-template-columns:1fr}
+ .onglets{top:72px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+ .onglet{flex:none;min-height:48px}
+ .president-toggle{display:block;width:100%;min-height:52px;margin-top:14px;font:inherit;font-weight:800;border:3px solid var(--encre);border-radius:999px;background:var(--jaune);cursor:pointer;box-shadow:var(--ombre-sm)}
+ .president .president-body{display:none}
+ .president.ouvert .president-body{display:block}
+ .wizard{padding:20px}
+ .wizard-nav .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none}
+ .marquee-in{animation:none;flex-wrap:wrap;width:auto}
+}
 </style>
 </head>
 <body>
@@ -241,19 +332,32 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
 </nav>
 
 <header class="hero" id="accueil">
-  <div class="wrap">
+  <div class="wrap"><div class="hero-grid"><div>
     <div class="stickers">
       <span class="sticker st-lime">Présidentielle 2027</span>
       <span class="sticker st-corail">35 candidats déclarés</span>
       <span class="sticker st-jaune">Zéro langue de bois</span>
       <span class="sticker st-rose">Fait pour les 18-30 ans</span>
     </div>
-    <h1>Tu ne sais pas où tu te situes <span class="surligne">politiquement</span> ?</h1>
+    <h1><span class="mot">Tu ne sais pas</span> <span class="mot">où tu te situes</span> <span class="mot surligne">politiquement</span> <span class="mot">?</span></h1>
     <p class="lead">Coche tes idées, découvre ta tendance, puis les candidats qui correspondent à ta position. Cap 2027 t'aide d'abord à <b>situer ta position politique</b>, ensuite à <b>découvrir les choix de vote possibles dans cette position</b>, parmi les 35 candidats déclarés pour 2027. Et pour décider en connaissance de cause : ce que les présidents d'avant ont vraiment fait de leurs promesses, et comment l'État fonctionne. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
     <div class="btns">
       <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
       <a class="btn btn-lime" href="#comparateur">Compare les 35 candidats</a>
     </div>
+</div>
+    <aside class="apercu" aria-label="Exemple de résultat du test">
+      <p class="mini-titre">Ton résultat, en avant-goût</p>
+      <h3>Ta position :<br>centre-gauche</h3>
+      <div class="mini-spectre"><span class="mini-curseur"></span></div>
+      <p style="font-weight:700">Les candidats qui pourraient te correspondre :</p>
+      <div class="mini-cand"><span>Exemple de candidat A</span><b>78 %</b></div>
+      <div class="mini-cand"><span>Exemple de candidat B</span><b>64 %</b></div>
+      <div class="mini-cand"><span>Exemple de candidat C</span><b>51 %</b></div>
+      <p class="exemple">Maquette d'exemple, pas un vrai résultat. Le tien dépendra de tes choix, thème par thème.</p>
+    </aside>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-in"><span>Économie /</span><span>Travail et retraites /</span><span>Écologie /</span><span>Immigration /</span><span>Sécurité /</span><span>Santé et éducation /</span><span>Europe /</span><span>Institutions /</span><span>Ta position /</span><span>Tes candidats /</span><span>Économie /</span><span>Travail et retraites /</span><span>Écologie /</span><span>Immigration /</span><span>Sécurité /</span><span>Santé et éducation /</span><span>Europe /</span><span>Institutions /</span><span>Ta position /</span><span>Tes candidats /</span></div></div>
     <div class="stats">
       <div class="stat"><b>35</b><span>candidats déclarés au 14 décembre 2026</span></div>
       <div class="stat"><b>8</b><span>thématiques pour comparer leurs idées</span></div>
@@ -424,7 +528,7 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
   </div>
 </section>
 
-<section id="test" style="background:linear-gradient(180deg,#FFF0D9,transparent 70%)">
+<section id="test">
   <div class="wrap">
     <span class="eyebrow">Le test d'orientation</span>
     <h2>Quelle est <span class="surligne-v">ta position</span>, et quels choix dans cette position ?</h2>
@@ -434,12 +538,7 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
       <div class="etape"><div class="num bg-jaune">2</div><h3>Découvre ta position politique</h3><p>Ta tendance estimée, de la gauche radicale à l'extrême droite, située sur un spectre.</p></div>
       <div class="etape"><div class="num bg-rose">3</div><h3>Vois les choix possibles dans ta position</h3><p>Les candidats de ta tendance classés par compatibilité avec tes réponses, plus les alternatives proches.</p></div>
     </div>
-    <form id="form-test"></form>
-    <div class="test-actions">
-      <button type="button" class="btn btn-violet" id="btn-resultats">Voir ma position et mes choix</button>
-      <button type="button" class="btn btn-blanc" id="btn-reset">Tout décocher</button>
-      <span class="compteur" id="compteur-choix" aria-live="polite">0 proposition cochée</span>
-    </div>
+    <div id="wizard" class="wizard"></div>
     <div id="resultats" aria-live="polite"></div>
   </div>
 </section>
@@ -782,10 +881,13 @@ function avatarHTML(c,petit){
 function afficherCandidats(){
   const q=normaliser(recherche.value.trim());
   const fam=filtreFamille.value;
+  const ordreFamilles=Object.keys(FAMILLES);
   const liste=CANDIDATS.filter(c=>
     (!fam||c.famille===fam)&&
     (!q||normaliser(c.nom+" "+c.parti).includes(q))
-  );
+  ).sort((a,b)=>(ordreFamilles.indexOf(a.famille)-ordreFamilles.indexOf(b.famille))
+    ||((a.statut==="nonpublie")-(b.statut==="nonpublie"))
+    ||a.nom.localeCompare(b.nom));
   compteur.textContent=liste.length+" candidat"+(liste.length>1?"s":"")+" affiché"+(liste.length>1?"s":"");
   if(!liste.length){
     grille.innerHTML='<div class="vide">Aucun candidat ne correspond à ta recherche. Essaie un autre nom ou enlève le filtre.</div>';
@@ -796,9 +898,10 @@ function afficherCandidats(){
     const position=(c.positions&&c.positions[themeActif])
       ? '<p class="position">'+c.positions[themeActif]+'</p>'
       : '<p class="peu">Non connu à ce jour</p>';
-    return '<article class="cand"><div class="haut"><div class="identite">'+avatarHTML(c)+'<div><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
+    const inconnu=!(c.positions&&c.positions[themeActif]);
+    return '<article class="cand'+(inconnu?' cand-inconnu':'')+'"><div class="haut"><div class="identite">'+avatarHTML(c)+'<div><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
       +'<span class="famille '+f.classe+'">'+f.nom+'</span></div>'
-      +'<p class="statut"><span class="point '+s.point+'"></span>'+(c.statutTexte||s.texte)+'</p>'
+      +'<p class="statut"><span class="badge-statut b-'+c.statut+'">'+(c.statutTexte||s.texte)+'</span></p>'
       +position+'</article>';
   }).join("");
 }
@@ -806,32 +909,8 @@ recherche.addEventListener("input",afficherCandidats);
 filtreFamille.addEventListener("change",afficherCandidats);
 afficherCandidats();
 
-/* ===== Test ===== */
-const form=document.getElementById("form-test");
-THEMATIQUES.forEach((t,i)=>{
-  const fs=document.createElement("fieldset");
-  const props=PROPOSITIONS.map((p,idx)=>({p,idx})).filter(x=>x.p.theme===t.id);
-  fs.innerHTML="<legend><span class='n'>"+(i+1)+"</span>"+t.nom+"</legend>"
-    +'<div class="choix">'
-    +props.map(x=>'<label><input type="checkbox" name="prop" value="'+x.idx+'"><span>'+x.p.texte+"</span></label>").join("")
-    +"</div>";
-  form.appendChild(fs);
-});
-const compteurChoix=document.getElementById("compteur-choix");
-function majCompteur(){
-  const n=form.querySelectorAll("input:checked").length;
-  compteurChoix.textContent=n+" proposition"+(n>1?"s":"")+" cochée"+(n>1?"s":"");
-}
-form.addEventListener("change",majCompteur);
-document.getElementById("btn-reset").addEventListener("click",()=>{
-  form.querySelectorAll("input:checked").forEach(i=>i.checked=false);
-  document.getElementById("resultats").innerHTML="";
-  majCompteur();
-});
+/* ===== Test guidé : une thématique par écran, jauge en direct ===== */
 const COULEURS_RANG=["bg-lime","bg-jaune","bg-rose","bg-menthe","bg-violet"];
-/* Tendance de rattachement de chaque candidat, pour montrer les choix
-   possibles dans la position de l'utilisateur. Les candidats absents de
-   cette table n'ont pas de tendance identifiable publiquement à ce stade. */
 const TENDANCE_CANDIDATS={
  "Gauche radicale":["melenchon","roussel","arthaud","kazib","labib","branco"],
  "Gauche modérée":["glucksmann","batho","egger","markovic"],
@@ -841,17 +920,83 @@ const TENDANCE_CANDIDATS={
  "Extrême droite":["lepen","zemmour"]
 };
 const CITES=new Set(PROPOSITIONS.flatMap(p=>p.proches));
-document.getElementById("btn-resultats").addEventListener("click",()=>{
-  const coches=[...form.querySelectorAll("input:checked")].map(i=>PROPOSITIONS[+i.value]);
-  const zone=document.getElementById("resultats");
-  if(!coches.length){
-    zone.innerHTML='<div class="note"><b>Coche au moins une proposition.</b> Même une seule, celle qui compte le plus pour toi, et on te montre ta position et tes choix possibles.</div>';
-    zone.scrollIntoView({behavior:"smooth"});
+const choix=new Set();
+let ecran=0;
+const wizard=document.getElementById("wizard");
+const zoneResultats=document.getElementById("resultats");
+function tendanceDe(axe){return TENDANCES.find(t=>axe<t.max)||TENDANCES[TENDANCES.length-1];}
+function etatLive(){
+  const coches=[...choix].map(i=>PROPOSITIONS[i]);
+  if(!coches.length)return null;
+  const axe=coches.reduce((s,p)=>s+p.axe,0)/coches.length;
+  return {coches,axe,tendance:tendanceDe(axe),curseur:((axe+3)/6*100)};
+}
+function jaugeLiveHTML(){
+  const e=etatLive();
+  const libelle=e?e.tendance.nom:"Pas encore de tendance";
+  const curseur=e?e.curseur:50;
+  return '<div class="jauge-directe"><div class="libelle"><span>Ta position se dessine en direct</span>'
+    +'<span class="tendance-live" id="tendance-live" aria-live="polite">'+libelle+'</span></div>'
+    +'<div class="spectre" style="margin-top:14px"><div class="piste2"><div class="curseur" id="curseur-live" style="left:'+curseur+'%;transition:left .5s ease"></div></div>'
+    +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div>'
+    +'<p style="margin-top:10px;font-size:.9rem;color:#CFC8E8">'+(e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.")+'</p></div>';
+}
+function afficherEcran(focusTitre){
+  const t=THEMATIQUES[ecran];
+  const props=PROPOSITIONS.map((p,idx)=>({p,idx})).filter(x=>x.p.theme===t.id);
+  const dernier=ecran===THEMATIQUES.length-1;
+  wizard.innerHTML='<div class="ecran">'
+    +'<div class="wizard-top"><span class="wizard-etape">Thématique '+(ecran+1)+' sur '+THEMATIQUES.length+'</span>'
+    +'<span class="compteur" aria-live="polite">'+choix.size+' choix au total</span></div>'
+    +'<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="'+THEMATIQUES.length+'" aria-valuenow="'+(ecran+1)+'" aria-label="Progression du test"><div class="progress-in" style="width:'+((ecran+1)/THEMATIQUES.length*100)+'%"></div></div>'
+    +jaugeLiveHTML()
+    +'<h3 class="theme-titre" tabindex="-1" id="titre-ecran">'+t.nom+'</h3>'
+    +'<p class="consigne">Coche tout ce qui te parle sur ce sujet. Plusieurs choix possibles, ou aucun si rien ne te convainc.</p>'
+    +'<div class="cartes-choix" role="group" aria-label="Propositions : '+t.nom+'">'
+    +props.map(x=>'<button type="button" class="carte-choix" data-idx="'+x.idx+'" aria-pressed="'+choix.has(x.idx)+'"><span class="coche" aria-hidden="true"></span><span>'+x.p.texte+'</span></button>').join("")
+    +'</div>'
+    +'<div class="wizard-nav">'
+    +'<button type="button" class="btn btn-blanc" id="btn-prec" '+(ecran===0?"disabled":"")+'>Précédent</button>'
+    +'<span class="spacer"></span>'
+    +(dernier
+      ? '<button type="button" class="btn btn-violet" id="btn-resultats">Voir ma position et mes candidats</button>'
+      : '<button type="button" class="btn btn-violet" id="btn-suiv">Suivant : '+THEMATIQUES[ecran+1].nom+'</button>')
+    +'</div></div>';
+  wizard.querySelectorAll(".carte-choix").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const idx=+btn.dataset.idx;
+      if(choix.has(idx))choix.delete(idx);else choix.add(idx);
+      btn.setAttribute("aria-pressed",choix.has(idx));
+      const e=etatLive();
+      const tl=document.getElementById("tendance-live");
+      const cl=document.getElementById("curseur-live");
+      if(tl)tl.textContent=e?e.tendance.nom:"Pas encore de tendance";
+      if(cl)cl.style.left=(e?e.curseur:50)+"%";
+      const compteur=wizard.querySelector(".compteur");
+      if(compteur)compteur.textContent=choix.size+" choix au total";
+    });
+  });
+  const prec=document.getElementById("btn-prec");
+  if(prec)prec.addEventListener("click",()=>{if(ecran>0){ecran--;afficherEcran(true);}});
+  const suiv=document.getElementById("btn-suiv");
+  if(suiv)suiv.addEventListener("click",()=>{ecran++;afficherEcran(true);});
+  const res=document.getElementById("btn-resultats");
+  if(res)res.addEventListener("click",afficherResultats);
+  if(focusTitre){
+    const titre=document.getElementById("titre-ecran");
+    if(titre)titre.focus({preventScroll:true});
+    wizard.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function afficherResultats(){
+  const e=etatLive();
+  if(!e){
+    zoneResultats.innerHTML='<div class="note"><b>Coche au moins une proposition.</b> Même une seule, celle qui compte le plus pour toi, et on te montre ta position et tes candidats possibles.</div>';
+    zoneResultats.scrollIntoView({behavior:"smooth"});
     return;
   }
-  const axeMoyen=coches.reduce((s,p)=>s+p.axe,0)/coches.length;
-  const tendance=TENDANCES.find(t=>axeMoyen<t.max)||TENDANCES[TENDANCES.length-1];
-  const curseur=((axeMoyen+3)/6*100).toFixed(1);
+  const {coches,axe,tendance}=e;
+  const curseur=e.curseur.toFixed(1);
   const scores={};
   coches.forEach(p=>p.proches.forEach(id=>scores[id]=(scores[id]||0)+1));
   const evaluer=cand=>{
@@ -864,56 +1009,122 @@ document.getElementById("btn-resultats").addEventListener("click",()=>{
   const rangTop5={};top5.forEach((r,i)=>rangTop5[r.cand.id]=i+1);
   const idsPosition=TENDANCE_CANDIDATS[tendance.nom]||[];
   const choixPosition=tous.filter(r=>idsPosition.includes(r.cand.id)).sort(tri);
-  const aussiProches=tous.filter(r=>r.classable&&!idsPosition.includes(r.cand.id)&&r.pct>=30)
-    .sort(tri).slice(0,5);
+  const aussiProches=tous.filter(r=>r.classable&&!idsPosition.includes(r.cand.id)&&r.pct>=30).sort(tri).slice(0,5);
   const sansTendance=CANDIDATS.length-Object.values(TENDANCE_CANDIDATS).flat().length;
   const ligne=(r,i)=>{
     const st=STATUTS[r.cand.statut];
     const badge=rangTop5[r.cand.id]?'<span class="badge-top">Top 5 global n°'+rangTop5[r.cand.id]+'</span>':"";
-    const droite=r.classable
-      ? '<div class="compat">'+r.pct+' %</div>'
-      : '<div class="nonclassable">Non classable<br>Non connu à ce jour</div>';
-    const jauge=r.classable
-      ? '<div class="mini-piste"><div class="mini-jauge" style="width:'+r.pct+'%"></div></div>' : "";
-    return '<div class="rang"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'+avatarHTML(r.cand,true)
+    const droite=r.classable?'<div class="compat">'+r.pct+' %</div>':'<div class="nonclassable">Non classable<br>Non connu à ce jour</div>';
+    const jauge=r.classable?'<div class="mini-piste"><div class="mini-jauge" data-w="'+r.pct+'" style="width:0"></div></div>':"";
+    return '<div class="rang reveal"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'+avatarHTML(r.cand,true)
       +'<div><h4>'+r.cand.nom+badge+'</h4><p class="sous">'+r.cand.parti+' · '+FAMILLES[r.cand.famille].nom+'</p>'
-      +'<p class="statut"><span class="point '+st.point+'"></span>'+(r.cand.statutTexte||st.texte)+'</p>'
+      +'<p class="statut"><span class="badge-statut b-'+r.cand.statut+'">'+(r.cand.statutTexte||st.texte)+'</span></p>'
       +jauge+'</div>'+droite+'</div>';
   };
   const detail=THEMATIQUES.map(t=>{
     const duTheme=coches.filter(p=>p.theme===t.id);
-    if(!duTheme.length)return '<div class="card"><h4>'+t.nom+'</h4><p>Tu n\'as rien coché sur ce sujet. C\'est ton droit, mais c\'est aussi un sujet qui comptera en 2027.</p></div>';
-    const noms=[...new Set(duTheme.flatMap(p=>p.proches))].slice(0,4)
-      .map(id=>CANDIDATS.find(c=>c.id===id).nom).join(", ");
-    return '<div class="card"><h4>'+t.nom+'</h4><p>'+duTheme.length+' proposition'+(duTheme.length>1?"s":"")+' cochée'+(duTheme.length>1?"s":"")+'. Candidats proches sur ce sujet : '+noms+'.</p></div>';
+    if(!duTheme.length)return '<div class="card reveal"><h4>'+t.nom+'</h4><p>Tu n\'as rien coché sur ce sujet. C\'est ton droit, mais c\'est aussi un sujet qui comptera en 2027.</p></div>';
+    const items=duTheme.map(p=>{
+      const noms=p.proches.map(id=>CANDIDATS.find(c=>c.id===id).nom).join(", ");
+      return '<li>« '+p.texte+' »<span class="porteurs">Portée publiquement par : '+noms+'.</span></li>';
+    }).join("");
+    return '<div class="card reveal"><h4>'+t.nom+'</h4><p>'+duTheme.length+' choix coché'+(duTheme.length>1?"s":"")+' sur ce thème :</p><ul class="detail-choix">'+items+'</ul></div>';
   }).join("");
-  zone.innerHTML=
+  const textePartage="Mon orientation politique selon Cap 2027 : "+tendance.nom+". "
+    +"Les candidats qui pourraient me correspondre : "+top5.map(r=>r.cand.nom+" ("+r.pct+" %)").join(", ")+". "
+    +"Fais le test, thème par thème : https://xavlagrange.github.io/cap-2027/#test";
+  zoneResultats.innerHTML=
     '<h3 class="bloc-titre">1. Ta position politique</h3>'
-    +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ta tendance estimée</span>'
+    +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ton orientation politique</span>'
     +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
-    +'<p>D\'après les '+coches.length+' proposition'+(coches.length>1?"s":"")+' que tu as cochée'+(coches.length>1?"s":"")+', voici où tu te situes sur le spectre politique. C\'est une estimation pour t\'orienter, pas une étiquette définitive : tes idées peuvent pencher différemment selon les sujets, le détail est plus bas.</p>'
+    +'<p>D\'après les '+coches.length+' propositions que tu as cochées, voici où tu te situes sur le spectre politique. C\'est une estimation pour t\'orienter, pas une étiquette définitive : tes idées peuvent pencher différemment selon les sujets, le détail est plus bas.</p>'
     +'<div class="spectre"><div class="piste2"><div class="curseur" style="left:'+curseur+'%"></div></div>'
     +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div></div>'
-    +'<h3 class="bloc-titre">2. Tes choix possibles dans cette position</h3>'
-    +'<p class="bloc-sous">Les candidats rattachés à la tendance « '+tendance.nom+' », classés par compatibilité avec tes réponses. Tous y figurent, y compris à 0 %, et ceux dont le programme est « Non connu à ce jour » : ils ne sont pas classables faute de positions publiques documentées, ce qui est aussi une information avant de choisir.</p>'
+    +'<h3 class="bloc-titre">2. Les candidats qui pourraient te correspondre</h3>'
+    +'<p class="bloc-sous">Dans ta position « '+tendance.nom+' », classés par compatibilité avec tes choix, thème par thème. Tous y figurent, y compris à 0 %, et ceux dont le programme est « Non connu à ce jour » : non classables faute de positions publiques documentées, ce qui est aussi une information avant de choisir.</p>'
     +'<div class="top5">'+choixPosition.map(ligne).join("")+'</div>'
     +'<h3 class="bloc-titre">3. Aussi proches de tes idées</h3>'
-    +'<p class="bloc-sous">Des candidats hors de ta tendance, mais dont les positions publiques recoupent au moins 30 % de tes propositions cochées. Ta position n\'est pas une case fermée : voici les alternatives que tes idées rendent possibles.</p>'
-    +(aussiProches.length
-      ? '<div class="top5">'+aussiProches.map(ligne).join("")+'</div>'
-      : '<div class="note"><b>Aucune alternative marquée.</b> Aucun candidat hors de ta tendance ne recoupe au moins 30 % de tes réponses. Tes idées dessinent une position assez cohérente.</div>')
-    +'<h3 class="bloc-titre">Le détail, sujet par sujet</h3>'
+    +'<p class="bloc-sous">Hors de ta tendance, mais leurs positions publiques recoupent au moins 30 % de tes choix. Ta position n\'est pas une case fermée.</p>'
+    +(aussiProches.length?'<div class="top5">'+aussiProches.map(ligne).join("")+'</div>'
+      :'<div class="note"><b>Aucune alternative marquée.</b> Aucun candidat hors de ta tendance ne recoupe au moins 30 % de tes réponses. Tes idées dessinent une position assez cohérente.</div>')
+    +'<h3 class="bloc-titre">Le détail, thème par thème</h3>'
     +'<div class="detail">'+detail+"</div>"
-    +'<div class="note"><b>Comment lire ce résultat.</b> C\'est un outil pédagogique d\'orientation, pas une recommandation de vote. Le pourcentage mesure la part de tes propositions cochées que chaque candidat partage publiquement, au 18 décembre 2026. Le badge « Top 5 global » signale les cinq candidats les plus proches de tes réponses, toutes tendances confondues. '+sansTendance+' candidats déclarés n\'ont pas de tendance identifiable publiquement à ce stade, programme « Non connu à ce jour » : ils ne peuvent donc apparaître ni dans tes choix ni dans les alternatives, sans que cela dise quoi que ce soit de leurs idées. Avant de voter, vérifie thème par thème dans le comparateur, lis les programmes complets quand ils paraîtront, et regarde aussi la personnalité, l\'expérience et la capacité à gouverner.</div>'
-    +'<div class="test-actions"><button type="button" class="btn btn-lime" id="btn-recommencer">Recommencer le test</button>'
-    +'<a class="btn btn-blanc" href="#comparateur">Vérifier ces candidats thème par thème</a></div>';
+    +'<div class="note"><b>Comment lire ce résultat.</b> Outil pédagogique d\'orientation, pas une recommandation de vote. Le pourcentage mesure la part de tes choix cochés que chaque candidat partage publiquement, au 18 décembre 2026. '+sansTendance+' candidats déclarés n\'ont pas de tendance identifiable publiquement à ce stade, programme « Non connu à ce jour » : ils ne peuvent apparaître ni dans tes candidats ni dans les alternatives, sans que cela dise quoi que ce soit de leurs idées. Avant de voter, vérifie thème par thème dans le comparateur et lis les programmes complets quand ils paraîtront.</div>'
+    +'<div class="test-actions"><button type="button" class="btn btn-lime" id="btn-partager">Partager mon résultat</button>'
+    +'<button type="button" class="btn btn-blanc" id="btn-recommencer">Recommencer le test</button>'
+    +'<a class="btn btn-blanc" href="#comparateur">Vérifier ces candidats thème par thème</a>'
+    +'<span id="partage-retour" aria-live="polite"></span></div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    zoneResultats.querySelectorAll(".mini-jauge").forEach(j=>j.style.width=j.dataset.w+"%");
+    observerReveals(zoneResultats);
+  }));
   document.getElementById("btn-recommencer").addEventListener("click",()=>{
-    form.querySelectorAll("input:checked").forEach(i=>i.checked=false);
-    zone.innerHTML="";majCompteur();
-    document.getElementById("test").scrollIntoView({behavior:"smooth"});
+    choix.clear();ecran=0;zoneResultats.innerHTML="";afficherEcran(true);
   });
-  zone.scrollIntoView({behavior:"smooth"});
+  document.getElementById("btn-partager").addEventListener("click",async()=>{
+    const retour=document.getElementById("partage-retour");
+    try{
+      if(navigator.share){await navigator.share({title:"Cap 2027, mon orientation politique",text:textePartage,url:"https://xavlagrange.github.io/cap-2027/#test"});retour.textContent="";}
+      else{await navigator.clipboard.writeText(textePartage);retour.innerHTML='<span class="partage-ok">Résultat copié, colle-le où tu veux</span>';}
+    }catch(err){
+      try{await navigator.clipboard.writeText(textePartage);retour.innerHTML='<span class="partage-ok">Résultat copié, colle-le où tu veux</span>';}
+      catch(e2){retour.textContent=textePartage;}
+    }
+  });
+  zoneResultats.scrollIntoView({behavior:"smooth"});
+}
+afficherEcran(false);
+
+/* ===== Apparitions au scroll, compteurs et jauges promesses ===== */
+const observateur=new IntersectionObserver(entrees=>{
+  entrees.forEach(en=>{
+    if(!en.isIntersecting)return;
+    en.target.classList.add("visible");
+    en.target.querySelectorAll(".jauge[data-w]").forEach(j=>j.style.width=j.dataset.w+"%");
+    en.target.querySelectorAll("[data-count]").forEach(el=>{
+      const cible=+el.dataset.count;const prefixe=el.dataset.prefixe||"";
+      const debut=performance.now();
+      const pas=t=>{
+        const av=Math.min(1,(t-debut)/1100);
+        el.textContent=prefixe+Math.round(cible*av)+" %";
+        if(av<1)requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    });
+    observateur.unobserve(en.target);
+  });
+},{threshold:.18});
+function observerReveals(racine){
+  (racine||document).querySelectorAll(".reveal:not(.visible)").forEach(el=>observateur.observe(el));
+}
+document.querySelectorAll("section .card, section .etape, .president, .stat, .repere").forEach(el=>el.classList.add("reveal"));
+document.querySelectorAll(".president .jauge").forEach(j=>{
+  j.dataset.w=parseFloat(j.style.width)||0;j.style.width="0";
 });
+document.querySelectorAll(".president .pct, .repere .gros").forEach(el=>{
+  const m=el.textContent.match(/([>≈]?)\s*(\d+)\s*%/);
+  if(m){el.dataset.count=m[2];el.dataset.prefixe=m[1];}
+});
+/* Accordéon présidents sur mobile */
+document.querySelectorAll(".president").forEach((art,i)=>{
+  const titre=art.querySelector("h3");
+  const corps=document.createElement("div");corps.className="president-body";
+  let n=titre.nextSibling;
+  while(n){const suivant=n.nextSibling;corps.appendChild(n);n=suivant;}
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="president-toggle";
+  btn.textContent="Voir ses promesses et ses résultats";
+  btn.setAttribute("aria-expanded",i===0?"true":"false");
+  if(i===0)art.classList.add("ouvert");
+  btn.addEventListener("click",()=>{
+    const ouvert=art.classList.toggle("ouvert");
+    btn.setAttribute("aria-expanded",ouvert);
+    btn.textContent=ouvert?"Masquer le détail":"Voir ses promesses et ses résultats";
+    if(ouvert)observateur.observe(art);
+  });
+  art.appendChild(btn);art.appendChild(corps);
+});
+observerReveals(document);
 </script>
 </body>
 </html>
