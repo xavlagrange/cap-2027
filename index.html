@@ -488,6 +488,91 @@ h2{font-size:clamp(1.65rem,5.4vw,3.4rem)}
  .compteur-theme{width:100%;text-align:center}
 }
 [hidden]{display:none!important}
+
+/* ===== Correctif casses mobile constatées en test réel ===== */
+/* 1. Largeur : overflow-x sur html ET body, conteneur pleine largeur,
+      grilles en minmax(0,1fr) pour qu'aucun contenu ne force la page */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.wrap{width:100%}
+section,header,footer{max-width:100%}
+.hero-grid,.stats,.grid,.candidats,.cartes-choix,.choix,.detail,.etapes,.etapes-test,.mandats,footer .sources{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.etapes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.etapes-test{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartes-choix,.choix,.detail,footer .sources{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mandats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mandats.solo{grid-template-columns:minmax(0,1fr)}
+.candidats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-grid>*,.stats>*,.grid>*,.candidats>*,.cartes-choix>*,.detail>*,.etapes>*,.mandats>*{min-width:0}
+.marquee{max-width:100%}
+/* 2. Surlignages lisibles partout, y compris sur fond foncé */
+.surligne,.surligne-v,.surligne-l{color:var(--encre);border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.surligne{background:linear-gradient(transparent 52%,var(--jaune) 52%)}
+.surligne-v{background:linear-gradient(transparent 52%,#C9AFFF 52%)}
+.surligne-l{background:linear-gradient(transparent 52%,#CDEB8B 52%)}
+#test .surligne,#test .surligne-v,#test .surligne-l,footer .surligne,footer .surligne-v,footer .surligne-l{color:var(--encre)}
+#test .surligne{background:var(--jaune)}
+#test .surligne-v{background:#C9AFFF}
+#test .surligne-l,footer .surligne-l{background:#CDEB8B}
+footer .surligne{background:var(--jaune)}
+footer .surligne-v{background:#C9AFFF}
+/* 3. Comparateur : colonnes qui tiennent, nom jamais écrasé */
+.cand{min-width:0}
+.cand .haut{flex-wrap:wrap}
+.cand .identite{flex:1 1 220px;min-width:0}
+.cand .identite>div{min-width:0;flex:1}
+.cand h3{overflow-wrap:break-word}
+.famille{white-space:normal;max-width:100%}
+.onglets{max-width:100%}
+@media(max-width:1100px){
+  .candidats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cand .haut{flex-direction:column;gap:12px}
+  .famille{align-self:flex-start;transform:none}
+}
+@media(max-width:760px){
+  .candidats{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.g2,.g3,.g4,.etapes,.etapes-test,.cartes-choix,.choix,.detail,.mandats,footer .sources{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .onglets{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .onglet{flex:0 0 auto}
+  /* 5. Halo rose du test atténué, ne recouvre plus l'intro */
+  #test{background:radial-gradient(300px 300px at 105% -4%,rgba(255,122,198,.22),transparent 65%),radial-gradient(420px 420px at -15% 40%,rgba(108,43,217,.55),transparent 65%),var(--encre)}
+  .blob{display:none}
+}
+@media(max-width:430px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.stats{grid-template-columns:minmax(0,1fr)}}
+/* 4. Résultats : texte encre sur cartes blanches, ligne candidat robuste */
+.rang{color:var(--encre);grid-template-columns:48px 52px minmax(0,1fr) auto}
+.rang h4{color:var(--encre)}
+.detail .card,.note{color:var(--encre)}
+.statut .badge-statut{white-space:normal;text-align:left;line-height:1.35;max-width:100%}
+.rang .mini-piste{width:100%}
+@media(max-width:760px){
+  .rang{grid-template-columns:44px 52px minmax(0,1fr) auto;grid-template-areas:"place avatar info compat";align-items:center}
+  .rang .place{grid-area:place}
+  .rang .avatar,.rang .avatar-initiales{grid-area:avatar}
+  .rang>div:nth-of-type(2){grid-area:info;min-width:0}
+  .rang .compat,.rang .nonclassable{grid-area:compat;grid-column:auto;text-align:right;font-size:1.25rem;white-space:nowrap}
+  .rang .nonclassable{white-space:normal;font-size:.8rem;max-width:110px}
+}
+@media(max-width:430px){
+  .rang{grid-template-columns:40px 48px minmax(0,1fr);grid-template-areas:"place avatar compat" "info info info";row-gap:10px}
+  .rang .avatar,.rang .avatar-initiales{width:48px;height:48px}
+}
+/* 6. Étiquettes du spectre lisibles */
+.spectre .bornes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;font-size:.72rem}
+.spectre .bornes span{min-width:0}
+@media(max-width:760px){.spectre .bornes{font-size:.66rem;letter-spacing:.01em}}
+@media(max-width:360px){.spectre .bornes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spectre .bornes span:nth-child(2){display:none}}
+/* 8. Photos : jamais doublées par les initiales */
+.avatar-wrap{display:contents}
+.president-photo{display:block}
+
 </style>
 </head>
 <body>
@@ -1139,7 +1224,7 @@ function jaugeLiveHTML(){
     +'<span class="tendance-live" id="tendance-live" aria-live="polite">'+libelle+'</span></div>'
     +'<div class="spectre" style="margin-top:14px" role="img" aria-label="Spectre politique, de la gauche radicale à l\'extrême droite. Tendance provisoire : '+libelle+'"><div class="piste2" aria-hidden="true"><div class="curseur" id="curseur-live" style="left:'+curseur+'%;transition:left .5s ease"></div></div>'
     +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div>'
-    +'<p style="margin-top:10px;font-size:.9rem;color:#CFC8E8">'+(e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.")+'</p></div>';
+    +'<p id="texte-live" style="margin-top:10px;font-size:.9rem;color:#CFC8E8">'+(e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.")+'</p></div>';
 }
 function afficherEcran(focusTitre){
   wizard.classList.remove("masque");
@@ -1185,6 +1270,10 @@ function afficherEcran(focusTitre){
       const cl=document.getElementById("curseur-live");
       if(tl)tl.textContent=e?e.tendance.nom:"Pas encore de tendance";
       if(cl)cl.style.left=(e?e.curseur:50)+"%";
+      const tx=document.getElementById("texte-live");
+      if(tx)tx.textContent=e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.";
+      const sp=wizard.querySelector(".jauge-directe .spectre");
+      if(sp)sp.setAttribute("aria-label","Spectre politique, de la gauche radicale à l'extrême droite. Tendance provisoire : "+(e?e.tendance.nom:"Pas encore de tendance"));
       sauvegarder();
       majCompteurs();
     });
