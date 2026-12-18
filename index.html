@@ -212,6 +212,17 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
 .president .ecart b{color:var(--encre)}
 .source-promesses{margin-top:1.4rem;color:#6a6285;font-size:.92rem}
 @media(max-width:760px){.mandats{grid-template-columns:1fr}.president{padding:20px}}
+
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--encre);object-fit:cover;object-position:center 20%;background:var(--jaune);box-shadow:var(--ombre-sm)}
+.avatar-initiales{display:flex;align-items:center;justify-content:center;font-family:"Archivo Black",sans-serif;font-size:1.25rem;color:var(--encre)}
+.avatar-petit{width:52px;height:52px;font-size:1.05rem}
+.av-gauche{background:var(--corail);color:#fff}.av-centre{background:var(--jaune)}.av-droite{background:var(--bleu);color:#fff}
+.av-souverainiste{background:var(--violet2);color:#fff}.av-extreme-droite{background:var(--encre);color:var(--lime)}.av-autre{background:var(--menthe)}
+.cand .identite{display:flex;gap:14px;align-items:center;min-width:0}
+.rang{grid-template-columns:48px 52px 1fr auto}
+.credits-photos{margin-top:14px;font-size:.86rem;line-height:1.7}
+.credits-photos summary{cursor:pointer;font-weight:800}
+@media(max-width:760px){.rang{grid-template-columns:44px 52px 1fr}.rang .compat,.rang .nonclassable{grid-column:3}}
 </style>
 </head>
 <body>
@@ -444,7 +455,7 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
       <div class="source"><b>30 ans de promesses</b>Projet PARTIPOL, Sciences Po (Guinaudeau, Grossman et al.) : 921 promesses codées, 1995-2022, taux de réalisation partielle ou complète.</div>
       <div class="source"><b>Fonctionnement des institutions</b><a href="https://www.vie-publique.fr" rel="noopener">vie-publique.fr</a> et <a href="https://www.conseil-constitutionnel.fr" rel="noopener">conseil-constitutionnel.fr</a> pour les règles officielles, parrainages et calendrier.</div>
       <div class="source"><b>Suivi des candidatures et programmes</b><a href="https://dechiffrer2027.fr/en/candidats" rel="noopener">dechiffrer2027.fr</a>, candidats déclarés ou désignés et statut des programmes.</div>
-      <div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils sont signalés « Non connu à ce jour » dans les choix de ta position quand leur tendance est identifiable, ce n'est pas un jugement sur leurs idées.</div>
+      <div class="source"><b>Photos des candidats</b>Portraits libres de droits issus de <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> (licences Creative Commons ou domaine public), recadrés en miniature. Quand aucune photo libre vérifiable n'existe pour un candidat, un avatar à initiales la remplace : photo libre non connue à ce jour. <details class="credits-photos"><summary>Crédits photo détaillés</summary><ul><li>Jean-Luc Mélenchon : <a href="https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_2022_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Raphaël Glucksmann : <a href="https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg" rel="noopener">Harald Krichel</a>, CC BY-SA 4.0</li><li>Fabien Roussel : <a href="https://commons.wikimedia.org/wiki/File:Fabien_Roussel_10042023.jpeg" rel="noopener">NakaraZn</a>, CC0 1.0</li><li>Delphine Batho : <a href="https://commons.wikimedia.org/wiki/File:Delphine_Batho.png" rel="noopener">DeuxSevres79</a>, CC BY-SA 4.0</li><li>Nathalie Arthaud : <a href="https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg" rel="noopener">Kokluts</a>, CC BY-SA 4.0</li><li>Édouard Philippe : <a href="https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_2019_(cropped).jpg" rel="noopener">Jacques Paquier</a>, CC BY 2.0</li><li>Gabriel Attal : <a href="https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg" rel="noopener">Ismail Aissoub</a>, CC BY 4.0</li><li>Olivier Becht : <a href="https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg" rel="noopener">Palácio do Planalto (Ricardo Stuckert/PR)</a>, CC BY 2.0</li><li>Dominique de Villepin : <a href="https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg" rel="noopener">Georges Seguin (Okki)</a>, CC BY-SA 3.0</li><li>Bruno Retailleau : <a href="https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg" rel="noopener">Anthony Montardy</a>, CC BY 4.0</li><li>David Lisnard : <a href="https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg" rel="noopener">Grégor Sauvagère</a>, CC BY-SA 4.0</li><li>Xavier Bertrand : <a href="https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg" rel="noopener">Claudio Centonze / Union européenne, EC Audiovisual Service</a>, CC BY 4.0</li><li>Nicolas Dupont-Aignan : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg" rel="noopener">Debout la France</a>, CC BY-SA 4.0</li><li>Florian Philippot : <a href="https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg" rel="noopener">Films et documetnaires</a>, CC BY 4.0</li><li>François Asselineau : <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg" rel="noopener">Union Populaire Républicaine</a>, CC BY-SA 4.0</li><li>Marine Le Pen : <a href="https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg" rel="noopener">Vox España</a>, CC0 1.0</li><li>Éric Zemmour : <a href="https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg" rel="noopener">Anh De France</a>, CC0 1.0</li><li>Natacha Polony : <a href="https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jean Lassalle : <a href="https://commons.wikimedia.org/wiki/File:Jean_Lassalle_03_(cropped).jpg" rel="noopener">Antoine Lamielle</a>, CC BY-SA 4.0</li><li>Juan Branco : <a href="https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg" rel="noopener">Web Summit (Vaughn Ridley/Web Summit via Sportsfile)</a>, CC BY 2.0</li><li>Francis Lalanne : <a href="https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Teddy Riner : <a href="https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li></ul></details></div><div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils sont signalés « Non connu à ce jour » dans les choix de ta position quand leur tendance est identifiable, ce n'est pas un jugement sur leurs idées.</div>
     </div>
     <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le 18 avril 2027, second tour le 2 mai 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages avant le 12 mars 2027. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
   </div>
@@ -478,7 +489,7 @@ const PEU="Non connu à ce jour";
 /* positions : uniquement des orientations générales publiques, formulées prudemment.
    null = candidat peu documenté, aucune position fabriquée. */
 const CANDIDATS=[
-{id:"melenchon",nom:"Jean-Luc Mélenchon",parti:"La France insoumise",famille:"gauche",statut:"publie",statutTexte:"Programme publié : L'Avenir en commun",positions:{
+{id:"melenchon",nom:"Jean-Luc Mélenchon",parti:"La France insoumise",famille:"gauche",statut:"publie",statutTexte:"Programme publié : L'Avenir en commun",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Luc%20M%C3%A9lenchon%202022%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend une relance par la dépense publique, la taxation renforcée des hauts revenus et des grandes fortunes, et le blocage de certains prix.",
  travail:"Propose la retraite à 60 ans, l'augmentation du Smic et la réduction du temps de travail.",
  ecolo:"Défend une planification écologique, la sortie des énergies fossiles et du nucléaire à terme.",
@@ -487,7 +498,7 @@ const CANDIDATS=[
  sante:"Défend le renforcement de l'hôpital public et de l'école publique, avec des recrutements massifs d'enseignants et de soignants.",
  europe:"Propose de désobéir aux règles européennes jugées contraires au programme, et un non-alignement international.",
  insti:"Propose une VIe République, une assemblée constituante et le référendum d'initiative citoyenne."}},
-{id:"glucksmann",nom:"Raphaël Glucksmann",parti:"Place publique, candidat commun PS / Place publique / GRS",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Révolution écologique, les premiers 100 jours",positions:{
+{id:"glucksmann",nom:"Raphaël Glucksmann",parti:"Place publique, candidat commun PS / Place publique / GRS",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Révolution écologique, les premiers 100 jours",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Rapha%C3%ABl%20Glucksmann-1040795%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend une social-démocratie européenne : investissement public, justice fiscale et régulation des grandes entreprises.",
  travail:"Défend le dialogue social, la revalorisation des bas salaires et une réforme des retraites négociée plutôt qu'imposée.",
  ecolo:"Place la sortie des énergies fossiles et la transition écologique au cœur de ses premières propositions.",
@@ -496,7 +507,7 @@ const CANDIDATS=[
  sante:"Défend le service public de santé et l'investissement dans l'éducation et la recherche.",
  europe:"Pro-européen assumé : défense européenne commune et soutien à l'Ukraine face à la Russie.",
  insti:"Défend la démocratie représentative, la proportionnelle et la lutte contre l'ingérence étrangère."}},
-{id:"roussel",nom:"Fabien Roussel",parti:"Parti communiste français",famille:"gauche",statut:"premieres",positions:{
+{id:"roussel",nom:"Fabien Roussel",parti:"Parti communiste français",famille:"gauche",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Fabien%20Roussel%2010042023.jpeg?width=200",positions:{
  eco:"Défend la réindustrialisation, les services publics et la taxation du capital.",
  travail:"Défend la retraite à 60 ans, l'augmentation des salaires et le plein emploi par l'industrie.",
  ecolo:"Défend un mix énergétique incluant le nucléaire public et les renouvelables, au nom de la souveraineté.",
@@ -505,7 +516,7 @@ const CANDIDATS=[
  sante:"Défend l'hôpital public, la Sécurité sociale et l'école de la République.",
  europe:"Critique des traités européens actuels, favorable à une Europe sociale et des nations.",
  insti:"Défend la proportionnelle et le renforcement du Parlement."}},
-{id:"batho",nom:"Delphine Batho",parti:"Génération écologie",famille:"gauche",statut:"premieres",positions:{
+{id:"batho",nom:"Delphine Batho",parti:"Génération écologie",famille:"gauche",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Delphine%20Batho.png?width=200",positions:{
  eco:"Défend une économie de la sobriété et la reconversion écologique des activités polluantes.",
  travail:"Défend la réduction du temps de travail et la protection des travailleurs face aux transitions.",
  ecolo:"Écologie radicale : décroissance des consommations matérielles, protection du vivant, sortie des fossiles.",
@@ -514,7 +525,7 @@ const CANDIDATS=[
  sante:"Met en avant la « pleine santé » : prévention, alimentation, environnement sain.",
  europe:"Défend une Europe écologique et la coopération internationale sur le climat.",
  insti:"Défend une démocratie plus directe et les droits de la nature."}},
-{id:"arthaud",nom:"Nathalie Arthaud",parti:"Lutte ouvrière",famille:"gauche",statut:"nonpublie",positions:{
+{id:"arthaud",nom:"Nathalie Arthaud",parti:"Lutte ouvrière",famille:"gauche",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Nathalie%20Arthaud%20%28LO%29%2019-05-2024.jpg?width=200",positions:{
  eco:"Défend l'expropriation des grandes entreprises et des banques, au service des travailleurs.",
  travail:"Défend l'interdiction des licenciements, l'augmentation générale des salaires et la retraite à 60 ans.",
  ecolo:"Dénonce la responsabilité des grandes entreprises dans la crise écologique.",
@@ -523,7 +534,7 @@ const CANDIDATS=[
  sante:"Défend des services publics gratuits et de qualité, santé et éducation en tête.",
  europe:"Internationaliste : solidarité des travailleurs par-delà les frontières, critique de l'UE capitaliste.",
  insti:"Défend le contrôle des élus par les travailleurs et la démocratie directe dans les entreprises."}},
-{id:"kazib",nom:"Anasse Kazib",parti:"Révolution permanente",famille:"gauche",statut:"premieres",positions:{
+{id:"kazib",nom:"Anasse Kazib",parti:"Révolution permanente",famille:"gauche",statut:"premieres",photo:null,positions:{
  eco:"Défend l'expropriation des grandes fortunes et la planification démocratique de l'économie.",
  travail:"Défend la retraite à 60 ans, l'augmentation des salaires et la réduction du temps de travail.",
  ecolo:"Défend une écologie anticapitaliste et la planification de la transition.",
@@ -532,8 +543,8 @@ const CANDIDATS=[
  sante:"Défend l'investissement massif dans l'hôpital et l'école publics.",
  europe:"Internationaliste, critique de l'Union européenne et de l'OTAN.",
  insti:"Défend une assemblée constituante et la démocratie directe."}},
-{id:"labib",nom:"Selma Labib",parti:"NPA-Révolutionnaires",famille:"gauche",statut:"nonpublie",positions:null},
-{id:"philippe",nom:"Édouard Philippe",parti:"Horizons",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : Croire en nous, volume 1",positions:{
+{id:"labib",nom:"Selma Labib",parti:"NPA-Révolutionnaires",famille:"gauche",statut:"nonpublie",photo:null,positions:null},
+{id:"philippe",nom:"Édouard Philippe",parti:"Horizons",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : Croire en nous, volume 1",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89douard%20Philippe%202019%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend la maîtrise des dépenses publiques, la compétitivité des entreprises et la baisse des charges.",
  travail:"Défend le travail, la réforme des retraites et l'augmentation du taux d'emploi.",
  ecolo:"Défend une transition écologique pragmatique, appuyée sur le nucléaire et l'innovation.",
@@ -542,7 +553,7 @@ const CANDIDATS=[
  sante:"Défend la réforme de l'hôpital et de l'école, avec plus d'autonomie locale.",
  europe:"Pro-européen, favorable à une Europe forte et à la défense commune.",
  insti:"Défend les institutions de la Ve République et la décentralisation."}},
-{id:"attal",nom:"Gabriel Attal",parti:"Renaissance",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : livret de 74 engagements",positions:{
+{id:"attal",nom:"Gabriel Attal",parti:"Renaissance",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : livret de 74 engagements",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Gabriel%20Attal%202025%20%28close%20crop%29.jpg?width=200",positions:{
  eco:"Défend le soutien aux entreprises, l'innovation et la maîtrise des finances publiques.",
  travail:"Défend le plein emploi, la formation et la réforme de l'assurance chômage.",
  ecolo:"Défend la transition écologique par l'innovation et le nucléaire.",
@@ -551,8 +562,8 @@ const CANDIDATS=[
  sante:"Défend la prévention en santé et le renforcement des fondamentaux à l'école.",
  europe:"Pro-européen, défense de la souveraineté européenne.",
  insti:"Défend les institutions actuelles et la simplification administrative."}},
-{id:"becht",nom:"Olivier Becht",parti:"Apparenté Ensemble pour la République",famille:"centre",statut:"nonpublie",positions:null},
-{id:"villepin",nom:"Dominique de Villepin",parti:"La France humaniste",famille:"centre",statut:"publie",statutTexte:"Programme publié : Réussir à nouveau, 258 propositions",positions:{
+{id:"becht",nom:"Olivier Becht",parti:"Apparenté Ensemble pour la République",famille:"centre",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Olivier%20Becht%202023%20%28cropped%29.jpg?width=200",positions:null},
+{id:"villepin",nom:"Dominique de Villepin",parti:"La France humaniste",famille:"centre",statut:"publie",statutTexte:"Programme publié : Réussir à nouveau, 258 propositions",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Dominique%20de%20Villepin%20%282010%29.jpg?width=200",positions:{
  eco:"Défend un État stratège, la réindustrialisation et la justice fiscale.",
  travail:"Défend le dialogue social et une réforme des retraites concertée.",
  ecolo:"Défend une transition écologique planifiée et la souveraineté énergétique.",
@@ -561,7 +572,7 @@ const CANDIDATS=[
  sante:"Défend le service public, l'hôpital et l'école de la République.",
  europe:"Défend une Europe politique et une diplomatie française indépendante, voix singulière dans le monde.",
  insti:"Défend la Ve République et un rééquilibrage en faveur du Parlement."}},
-{id:"retailleau",nom:"Bruno Retailleau",parti:"Les Républicains",famille:"droite",statut:"premieres",statutTexte:"Premières propositions : Mon projet pour la France",positions:{
+{id:"retailleau",nom:"Bruno Retailleau",parti:"Les Républicains",famille:"droite",statut:"premieres",statutTexte:"Premières propositions : Mon projet pour la France",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Bruno%20Retailleau%20-%20Ministre%20de%20l%27Int%C3%A9rieur%20fran%C3%A7ais%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend la baisse des impôts et des charges, la réduction des dépenses publiques et la liberté d'entreprendre.",
  travail:"Défend le travail, la réforme des retraites et la lutte contre l'assistanat.",
  ecolo:"Défend le nucléaire et une écologie de l'innovation, contre les contraintes jugées excessives.",
@@ -570,7 +581,7 @@ const CANDIDATS=[
  sante:"Défend la réforme de l'hôpital et l'autorité à l'école.",
  europe:"Défend une Europe des nations et le contrôle des frontières extérieures.",
  insti:"Défend les institutions, l'autorité de l'État et la décentralisation."}},
-{id:"lisnard",nom:"David Lisnard",parti:"Nouvelle Énergie",famille:"droite",statut:"publie",statutTexte:"Programme publié sur le site de Nouvelle Énergie",positions:{
+{id:"lisnard",nom:"David Lisnard",parti:"Nouvelle Énergie",famille:"droite",statut:"publie",statutTexte:"Programme publié sur le site de Nouvelle Énergie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/David%20Lisnard%20en%202026.jpg?width=200",positions:{
  eco:"Libéral assumé : baisse des impôts, réduction du poids de l'État, soutien aux entrepreneurs et aux classes moyennes.",
  travail:"Défend la liberté du travail, la réforme des retraites et la baisse des charges.",
  ecolo:"Défend une écologie de la responsabilité et de l'innovation, appuyée sur le nucléaire.",
@@ -579,7 +590,7 @@ const CANDIDATS=[
  sante:"Défend la liberté de choix, la réforme de l'hôpital et l'autonomie des établissements scolaires.",
  europe:"Défend une Europe recentrée sur ses missions essentielles et la souveraineté des États.",
  insti:"Défend la décentralisation, la simplification et la responsabilité des élus locaux."}},
-{id:"bertrand",nom:"Xavier Bertrand",parti:"Nous France",famille:"droite",statut:"nonpublie",positions:{
+{id:"bertrand",nom:"Xavier Bertrand",parti:"Nous France",famille:"droite",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Xavier%20Bertrand%20-%202025%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend le soutien aux entreprises et aux territoires, et la maîtrise des dépenses publiques.",
  travail:"Défend la valeur travail, la formation professionnelle et la réforme des retraites.",
  ecolo:"Défend une transition écologique pragmatique et le nucléaire.",
@@ -588,7 +599,7 @@ const CANDIDATS=[
  sante:"Défend l'accès aux soins dans les territoires et la lutte contre les déserts médicaux.",
  europe:"Défend une Europe protectrice des frontières et des industries.",
  insti:"Défend la décentralisation et le rôle des régions."}},
-{id:"dupontaignan",nom:"Nicolas Dupont-Aignan",parti:"Debout la France",famille:"souverainiste",statut:"premieres",positions:{
+{id:"dupontaignan",nom:"Nicolas Dupont-Aignan",parti:"Debout la France",famille:"souverainiste",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas%20Dupont-Aignan%2C%20homme%20politique%20fran%C3%A7ais.jpg?width=200",positions:{
  eco:"Défend le protectionnisme, la réindustrialisation et la baisse des charges pour les PME.",
  travail:"Défend la retraite à 60 ans pour les carrières longues et la préférence nationale à l'emploi.",
  ecolo:"Défend le nucléaire et la souveraineté énergétique, critique des contraintes européennes.",
@@ -597,7 +608,7 @@ const CANDIDATS=[
  sante:"Défend l'hôpital public et la souveraineté sanitaire.",
  europe:"Souverainiste : sortie de l'euro et des traités européens actuels, Europe des nations.",
  insti:"Défend le référendum et le renforcement de la souveraineté populaire."}},
-{id:"philippot",nom:"Florian Philippot",parti:"Les Patriotes",famille:"souverainiste",statut:"premieres",positions:{
+{id:"philippot",nom:"Florian Philippot",parti:"Les Patriotes",famille:"souverainiste",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Florian%20Philippot.jpg?width=200",positions:{
  eco:"Défend la sortie de l'euro, le protectionnisme et la relance par la souveraineté monétaire.",
  travail:"Défend la retraite à 60 ans et la protection des travailleurs français.",
  ecolo:"Critique des politiques climatiques européennes, défense du nucléaire.",
@@ -606,7 +617,7 @@ const CANDIDATS=[
  sante:"Défend l'hôpital public et critique la gestion sanitaire européenne.",
  europe:"Frexit : sortie de l'Union européenne et de l'OTAN.",
  insti:"Défend le référendum d'initiative citoyenne et la souveraineté du peuple."}},
-{id:"asselineau",nom:"François Asselineau",parti:"Union populaire républicaine",famille:"souverainiste",statut:"nonpublie",positions:{
+{id:"asselineau",nom:"François Asselineau",parti:"Union populaire républicaine",famille:"souverainiste",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois%20ASSELINEAU.jpg?width=200",positions:{
  eco:"Défend la sortie de l'euro et la reprise du contrôle de la monnaie et du budget.",
  travail:"Défend la protection de l'emploi par la souveraineté économique.",
  ecolo:"Défend une écologie nationale, critique des normes européennes.",
@@ -615,7 +626,7 @@ const CANDIDATS=[
  sante:"Défend le service public de santé à la française.",
  europe:"Sortie de l'Union européenne, de l'euro et de l'OTAN, au nom de la souveraineté.",
  insti:"Défend la Constitution de 1958 et le référendum."}},
-{id:"lepen",nom:"Marine Le Pen",parti:"Rassemblement national",famille:"extreme-droite",statut:"premieres",statutTexte:"Plans thématiques publiés, pas de programme complet à ce stade",positions:{
+{id:"lepen",nom:"Marine Le Pen",parti:"Rassemblement national",famille:"extreme-droite",statut:"premieres",statutTexte:"Plans thématiques publiés, pas de programme complet à ce stade",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Marine%20Le%20Pen%20%C3%A0%20Mormant-sur-Vernisson%20le%209%20juin%202025.jpg?width=200",positions:{
  eco:"Défend la préférence nationale, la baisse de la TVA sur l'énergie et la protection des entreprises françaises.",
  travail:"Défend la retraite à 60 ans pour ceux qui ont commencé tôt et la priorité nationale à l'emploi.",
  ecolo:"Défend le nucléaire, critique l'éolien et les contraintes écologiques européennes.",
@@ -624,7 +635,7 @@ const CANDIDATS=[
  sante:"Défend l'hôpital public et la priorité d'accès aux soins pour les Français.",
  europe:"Défend une Europe des nations, la primauté du droit français et la fin de la libre circulation incontrôlée.",
  insti:"Défend le référendum, la proportionnelle et l'inscription de la préférence nationale dans la Constitution."}},
-{id:"zemmour",nom:"Éric Zemmour",parti:"Reconquête",famille:"extreme-droite",statut:"premieres",positions:{
+{id:"zemmour",nom:"Éric Zemmour",parti:"Reconquête",famille:"extreme-droite",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20d%27%C3%89ric%20Zemmour%2C%20avril%202022.jpg?width=200",positions:{
  eco:"Défend la baisse des impôts, la liberté d'entreprendre et la réduction de l'État providence.",
  travail:"Défend le travail, la réforme des retraites et la fin des aides jugées incitatives à l'inactivité.",
  ecolo:"Critique l'écologie punitive, défend le nucléaire et l'indépendance énergétique.",
@@ -633,7 +644,7 @@ const CANDIDATS=[
  sante:"Défend la réforme de l'hôpital et la priorité nationale dans l'accès aux aides.",
  europe:"Défend la souveraineté nationale contre les institutions européennes.",
  insti:"Défend l'autorité de l'État et la primauté de la Constitution sur les traités."}},
-{id:"polony",nom:"Natacha Polony",parti:"Nous sommes la France",famille:"autre",statut:"premieres",positions:{
+{id:"polony",nom:"Natacha Polony",parti:"Nous sommes la France",famille:"autre",statut:"premieres",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Natacha%20Polony%20Cannes%202015.jpg?width=200",positions:{
  eco:"Défend la souveraineté économique, la réindustrialisation et la critique du libre-échange.",
  travail:"Défend la valeur travail et la protection des métiers et des savoir-faire.",
  ecolo:"Défend une écologie de la sobriété et des territoires, critique de la mondialisation.",
@@ -642,7 +653,7 @@ const CANDIDATS=[
  sante:"Défend le service public et l'école de la transmission des savoirs.",
  europe:"Critique de l'Union européenne actuelle, défense de la souveraineté.",
  insti:"Défend les institutions républicaines et la laïcité."}},
-{id:"lassalle",nom:"Jean Lassalle",parti:"Résistons",famille:"autre",statut:"nonpublie",positions:{
+{id:"lassalle",nom:"Jean Lassalle",parti:"Résistons",famille:"autre",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Jean%20Lassalle%2003%20%28cropped%29.jpg?width=200",positions:{
  eco:"Défend les territoires ruraux, l'agriculture et les petites entreprises.",
  travail:"Défend l'emploi local et la dignité du travail manuel et agricole.",
  ecolo:"Défend les paysages, la ruralité et une écologie de terrain.",
@@ -651,7 +662,7 @@ const CANDIDATS=[
  sante:"Défend l'accès aux soins et le maintien des hôpitaux de proximité.",
  europe:"Critique de la bureaucratie européenne, défense des nations et des territoires.",
  insti:"Défend la démocratie de proximité et le rôle des maires."}},
-{id:"branco",nom:"Juan Branco",parti:"Les Ruches",famille:"autre",statut:"publie",statutTexte:"Programme publié : La Voie",positions:{
+{id:"branco",nom:"Juan Branco",parti:"Les Ruches",famille:"autre",statut:"publie",statutTexte:"Programme publié : La Voie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/2019%20-%20Centre%20Stage%20-%20Day%202%20VJR21625%20%2849024215596%29.jpg?width=200",positions:{
  eco:"Défend la lutte contre la corruption et les privilèges, la taxation des grandes fortunes.",
  travail:"Défend les droits des travailleurs et la réduction des inégalités.",
  ecolo:"Défend une transition écologique radicale.",
@@ -660,8 +671,8 @@ const CANDIDATS=[
  sante:"Défend le service public de santé et d'éducation.",
  europe:"Critique des institutions européennes et de la diplomatie française actuelle.",
  insti:"Défend une refonte démocratique profonde, tirage au sort et démocratie directe."}},
-{id:"lalanne",nom:"Francis Lalanne",parti:"France Libre",famille:"autre",statut:"nonpublie",positions:null},
-{id:"egger",nom:"Clara Egger",parti:"Solution démocratique",famille:"autre",statut:"publie",statutTexte:"Programme publié le 5 novembre 2026",positions:{
+{id:"lalanne",nom:"Francis Lalanne",parti:"France Libre",famille:"autre",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Lalanne%202021%20%28cropped%29.jpg?width=200",positions:null},
+{id:"egger",nom:"Clara Egger",parti:"Solution démocratique",famille:"autre",statut:"publie",statutTexte:"Programme publié le 5 novembre 2026",photo:null,positions:{
  eco:"Défend une économie au service du bien commun et la lutte contre les inégalités.",
  travail:"Défend le partage du travail et la protection sociale.",
  ecolo:"Défend une transition écologique démocratique.",
@@ -670,18 +681,18 @@ const CANDIDATS=[
  sante:"Défend le service public de santé et d'éducation.",
  europe:"Défend une Europe démocratique et sociale.",
  insti:"Cœur de son projet : démocratie directe, référendum d'initiative citoyenne, assemblées citoyennes."}},
-{id:"mikolajczak",nom:"Antoine Mikolajczak",parti:"Equinoxe",famille:"autre",statut:"premieres",positions:null},
-{id:"markovic",nom:"Mira Markovic",parti:"Parti animaliste",famille:"autre",statut:"nonpublie",positions:{
+{id:"mikolajczak",nom:"Antoine Mikolajczak",parti:"Equinoxe",famille:"autre",statut:"premieres",photo:null,positions:null},
+{id:"markovic",nom:"Mira Markovic",parti:"Parti animaliste",famille:"autre",statut:"nonpublie",photo:null,positions:{
  ecolo:"Défend les droits des animaux, la fin de l'élevage intensif et la protection du vivant."}},
-{id:"mlekuz",nom:"Manolo Mlekuz",parti:"Trajectoire",famille:"autre",statut:"nonpublie",positions:null},
-{id:"legendre",nom:"Jean-François Legendre",parti:"À nous maintenant",famille:"autre",statut:"nonpublie",positions:null},
-{id:"durif",nom:"Sylvain Durif",parti:"Sans parti",famille:"autre",statut:"nonpublie",positions:null},
-{id:"mathieu",nom:"Benoît Mathieu",parti:"Indépendant",famille:"autre",statut:"nonpublie",positions:null},
-{id:"riner",nom:"Teddy Riner",parti:"Sans parti, société civile",famille:"autre",statut:"nonpublie",positions:null},
-{id:"billetdoux",nom:"Augustin Billetdoux",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",positions:null},
-{id:"cheve",nom:"Joël Chevé",parti:"La France adulte",famille:"autre",statut:"nonpublie",positions:null},
-{id:"collovati",nom:"Christian Collovati",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",positions:null},
-{id:"rohou",nom:"Erwan Rohou",parti:"Mouvement écologiste indépendant",famille:"autre",statut:"nonpublie",positions:null}
+{id:"mlekuz",nom:"Manolo Mlekuz",parti:"Trajectoire",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"legendre",nom:"Jean-François Legendre",parti:"À nous maintenant",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"durif",nom:"Sylvain Durif",parti:"Sans parti",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"mathieu",nom:"Benoît Mathieu",parti:"Indépendant",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"riner",nom:"Teddy Riner",parti:"Sans parti, société civile",famille:"autre",statut:"nonpublie",photo:"https://commons.wikimedia.org/wiki/Special:FilePath/Teddy%20Riner%20Cannes%202016.jpg?width=200",positions:null},
+{id:"billetdoux",nom:"Augustin Billetdoux",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"cheve",nom:"Joël Chevé",parti:"La France adulte",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"collovati",nom:"Christian Collovati",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",photo:null,positions:null},
+{id:"rohou",nom:"Erwan Rohou",parti:"Mouvement écologiste indépendant",famille:"autre",statut:"nonpublie",photo:null,positions:null}
 ];
 </script>
 <script>
@@ -759,6 +770,15 @@ const recherche=document.getElementById("recherche");
 const filtreFamille=document.getElementById("filtre-famille");
 const compteur=document.getElementById("compteur");
 function normaliser(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+
+function initiales(nom){const m=nom.replace(/^(Jean-Luc|Jean-François)/,x=>x[0]).split(/[ -]+/).filter(x=>/^[A-ZÀ-Þ]/.test(x));return (m[0][0]+(m.length>1?m[m.length-1][0]:"")).toUpperCase();}
+function avatarHTML(c,petit){
+  const cls="avatar"+(petit?" avatar-petit":"");
+  const ini='<span class="'+cls+' avatar-initiales av-'+c.famille+'" aria-hidden="true">'+initiales(c.nom)+'</span>';
+  if(!c.photo)return ini;
+  return '<span class="avatar-wrap" style="display:contents">'+ini.replace('aria-hidden="true"','hidden aria-hidden="true"')
+    +'<img class="'+cls+'" src="'+c.photo+'" alt="'+c.nom+'" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span>';
+}
 function afficherCandidats(){
   const q=normaliser(recherche.value.trim());
   const fam=filtreFamille.value;
@@ -776,7 +796,7 @@ function afficherCandidats(){
     const position=(c.positions&&c.positions[themeActif])
       ? '<p class="position">'+c.positions[themeActif]+'</p>'
       : '<p class="peu">Non connu à ce jour</p>';
-    return '<article class="cand"><div class="haut"><div><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div>'
+    return '<article class="cand"><div class="haut"><div class="identite">'+avatarHTML(c)+'<div><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
       +'<span class="famille '+f.classe+'">'+f.nom+'</span></div>'
       +'<p class="statut"><span class="point '+s.point+'"></span>'+(c.statutTexte||s.texte)+'</p>'
       +position+'</article>';
@@ -855,7 +875,7 @@ document.getElementById("btn-resultats").addEventListener("click",()=>{
       : '<div class="nonclassable">Non classable<br>Non connu à ce jour</div>';
     const jauge=r.classable
       ? '<div class="mini-piste"><div class="mini-jauge" style="width:'+r.pct+'%"></div></div>' : "";
-    return '<div class="rang"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'
+    return '<div class="rang"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'+avatarHTML(r.cand,true)
       +'<div><h4>'+r.cand.nom+badge+'</h4><p class="sous">'+r.cand.parti+' · '+FAMILLES[r.cand.famille].nom+'</p>'
       +'<p class="statut"><span class="point '+st.point+'"></span>'+(r.cand.statutTexte||st.texte)+'</p>'
       +jauge+'</div>'+droite+'</div>';
