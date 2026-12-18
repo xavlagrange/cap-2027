@@ -757,6 +757,31 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
 .compteur-diagnostics b{font-family:"Archivo Black",sans-serif;font-size:1.25rem;color:var(--violet)}
 .compteur-diagnostics .point-live{width:11px;height:11px;border-radius:50%;background:#0E9F4E;border:2px solid var(--encre);flex:none}
 .resultat-compteur{margin-top:1.2rem}
+
+/* ===== Cartes comparateur compactes : hauteur strictement au contenu =====
+   Cause des cartes geantes : l'ancien en-tete .haut en flex-wrap, combine
+   a .identite en flex:1 1 220px et au badge famille flex:none, faisait
+   passer les elements sur plusieurs lignes flex dont les lignes vides
+   et les alignements repartissaient la hauteur ; la carte en flex column
+   sans align-content explicite laissait ensuite les vides se creer entre
+   en-tete, badges et texte. Markup restructure en 3 rangees nettes. */
+.candidats{align-items:start!important;grid-auto-rows:min-content!important}
+.cand{display:grid!important;grid-template-rows:auto auto auto!important;align-content:start!important;align-items:start!important;row-gap:8px!important;height:auto!important;min-height:0!important;max-height:none!important}
+.cand>*{margin:0!important;min-width:0}
+.cand .identite{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
+.cand .identite-texte{min-width:0;flex:1 1 auto}
+.cand .badges-cand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cand .badges-cand .famille{transform:none}
+.cand .badges-cand .statut{display:inline-flex}
+@media(max-width:760px){
+ .cand{row-gap:7px!important;padding:14px!important}
+ .cand .identite{gap:10px!important}
+ .cand h3{font-size:1.02rem!important}
+ .cand .position,.cand .peu{font-size:.92rem!important}
+}
+/* Compteur diagnostics bien visible dans le hero */
+#compteur-hero{font-size:1.02rem;padding:10px 18px}
+#compteur-hero b{font-size:1.45rem}
 </style>
 </head>
 <body>
@@ -789,7 +814,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
       <a class="btn btn-lime" href="#comparateur">Compare les 35 candidats</a>
     </div>
-    <p class="compteur-diagnostics" id="compteur-hero" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics d'orientation réalisés</span></span></p>
+    <p class="compteur-diagnostics" id="compteur-hero" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés</span></span></p>
 </div>
     <aside class="apercu" aria-label="Exemple de résultat du test">
       <p class="mini-titre">Ton résultat, en avant-goût</p>
@@ -1470,9 +1495,9 @@ function afficherCandidats(){
       ? '<p class="position">'+c.positions[themeActif]+'</p>'
       : '<p class="peu">Non connu à ce jour</p>';
     const inconnu=!(c.positions&&c.positions[themeActif]);
-    return '<article class="cand'+(inconnu?' cand-inconnu':'')+'"><div class="haut"><div class="identite">'+avatarHTML(c)+'<div><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
-      +'<span class="famille '+f.classe+'">'+f.nom+'</span></div>'
-      +'<p class="statut"><span class="badge-statut b-'+c.statut+'">'+(c.statutTexte||s.texte)+'</span></p>'
+    return '<article class="cand'+(inconnu?' cand-inconnu':'')+'"><div class="identite">'+avatarHTML(c)+'<div class="identite-texte"><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
+      +'<div class="badges-cand"><span class="famille '+f.classe+'">'+f.nom+'</span>'
+      +'<span class="statut"><span class="badge-statut b-'+c.statut+'">'+(c.statutTexte||s.texte)+'</span></span></div>'
       +position+'</article>';
   }).join("");
 }
@@ -1643,7 +1668,7 @@ function afficherResultats(){
   const textePartage="Mon orientation politique selon Cap 2027 : "+tendance.nom+". "
     +"Les candidats qui pourraient me correspondre : "+top5.map(r=>r.cand.nom+" ("+r.pct+" %)").join(", ")+". "
     +"Fais le test, thème par thème : https://xavlagrange.github.io/cap-2027/#test";
-  zoneResultats.innerHTML=entete+'<p class="compteur-diagnostics resultat-compteur" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics d\'orientation réalisés</span>, le tien compris</span></p>'+noteLimite
+  zoneResultats.innerHTML=entete+'<p class="compteur-diagnostics resultat-compteur" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés</span>, le tien compris</span></p>'+noteLimite
     +'<h3 class="bloc-titre">1. Ton orientation politique</h3>'
     +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ton orientation politique</span>'
     +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
@@ -1707,7 +1732,7 @@ function afficherCompteur(){
     el.textContent=compteurValeur===null?"…":compteurValeur.toLocaleString("fr-FR");
   });
   document.querySelectorAll("[data-compteur-libelle]").forEach(el=>{
-    el.textContent=compteurLocal?"diagnostics réalisés sur cet appareil":"diagnostics d'orientation réalisés";
+    el.textContent=compteurLocal?"diagnostics réalisés sur cet appareil":"diagnostics réalisés";
   });
 }
 async function lireCompteur(){
