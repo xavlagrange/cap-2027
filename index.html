@@ -637,6 +637,46 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   box-shadow:0 0 0 6px var(--jaune)}
 .famille,.statut .badge-statut,.rang .badge-top,.pastille{line-height:1.25}
 #retour-haut{color:var(--encre)}
+
+/* === Fonctionnement expliqué === */
+.a-quoi{font-weight:700;color:#5b5478;max-width:760px;margin:.55rem 0 0;font-size:1rem}
+#comment-marche{background:linear-gradient(180deg,#EAF7D2,transparent 75%)}
+.marche-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:2.2rem}
+.marche{background:var(--blanc);border:3px solid var(--encre);border-radius:var(--rayon);padding:22px;box-shadow:var(--ombre-sm)}
+.marche .num{font-family:"Archivo Black",sans-serif;font-size:1.6rem;width:48px;height:48px;border:3px solid var(--encre);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.marche h3{font-size:1.12rem;margin-bottom:.4rem}
+.marche p{color:#3d3654;font-size:.95rem}
+.pas-fait{margin-top:2rem;background:var(--encre);color:#FFF7EA;border:3px solid #000;border-radius:var(--rayon);padding:24px 26px;box-shadow:var(--ombre-sm)}
+.pas-fait h3{color:#fff;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.25rem;margin-bottom:.8rem}
+.pas-fait ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1.6rem}
+.pas-fait li{padding-left:1.5rem;position:relative;color:#E4DEF5}
+.pas-fait li::before{content:"✕";position:absolute;left:0;color:var(--lime);font-weight:900}
+.pas-fait b{color:#fff}
+.explication-calcul{margin-top:2.2rem;background:#FFFDF8;color:var(--encre);border:3px solid #000;border-radius:24px;box-shadow:8px 8px 0 rgba(0,0,0,.45);padding:24px 26px}
+.explication-calcul h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.2rem;margin-bottom:.8rem}
+.explication-calcul ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.8rem}
+.explication-calcul li{color:#3d3654;padding-left:1.4rem;position:relative}
+.explication-calcul li::before{content:"→";position:absolute;left:0;font-weight:900;color:var(--violet)}
+.explication-calcul b{color:var(--encre)}
+.legende-spectre{margin-top:1.4rem;background:#221B38;color:#FFF7EA;border:3px solid #000;border-radius:20px;padding:6px 22px}
+.legende-spectre summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+.legende-spectre ul{list-style:none;display:grid;gap:.65rem;padding:0 0 18px}
+.legende-spectre li{color:#E4DEF5}
+.legende-spectre b{color:#fff}
+.legende-spectre .puce{display:inline-block;width:14px;height:14px;border:2px solid #000;border-radius:50%;margin-right:9px;vertical-align:-2px}
+.rappel-calcul{margin-top:1.4rem;background:#FFFDF8;color:var(--encre);border:3px solid var(--encre);border-radius:18px;padding:18px 22px;box-shadow:var(--ombre-sm)}
+.rappel-calcul b{text-transform:uppercase}
+.rappel-calcul .legende-spectre{margin-top:1rem}
+.aide-comparateur{margin-top:1.8rem;background:#FFF3D6;border:3px solid var(--encre);border-radius:var(--rayon);padding:18px 22px;box-shadow:var(--ombre-sm);max-width:900px}
+.aide-comparateur h3{font-size:1.05rem;margin-bottom:.6rem}
+.aide-comparateur ul{list-style:none;display:grid;gap:.45rem;color:#3d3654}
+.faq{margin-top:2.4rem;display:grid;gap:12px;max-width:860px}
+.faq h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.3rem;color:#fff}
+.faq details{border:2px solid #453d63;border-radius:16px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:800;color:#fff;padding:14px 0;min-height:44px}
+.faq p{color:#D8D2E8;padding:0 0 16px}
+@media(max-width:980px){.marche-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.marche-grid,.pas-fait ul,.explication-calcul ul{grid-template-columns:minmax(0,1fr)}.pas-fait,.explication-calcul{padding:20px}}
 </style>
 </head>
 <body>
@@ -645,6 +685,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
     <a class="logo" href="#accueil">Cap <b>2027</b></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="nav-links" id="menu">
+      <li><a href="#comment-marche">Comment ça marche</a></li>
       <li><a href="#promesses">30 ans de promesses</a></li>
       <li><a href="#etat">L'État, en clair</a></li>
       <li><a href="#comparateur">Comparer les 35</a></li>
@@ -692,10 +733,35 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   </div>
 </header>
 
+
+<section id="comment-marche">
+  <div class="wrap">
+    <span class="eyebrow">Le mode d'emploi</span>
+    <h2>Comment <span class="surligne-l">ça marche ?</span></h2>
+    <p class="a-quoi">Quatre étapes, quelques minutes. Le but : situer ta position politique, puis découvrir les choix de candidats possibles dans cette position.</p>
+    <div class="marche-grid">
+      <article class="marche"><div class="num bg-lime">1</div><h3>Tu coches tes idées</h3><p>Thème par thème : économie, écologie, immigration, sécurité… <b>Plusieurs choix possibles par thème</b>, un seul, ou aucun : tu peux passer un thème qui ne te dit rien.</p></article>
+      <article class="marche"><div class="num bg-jaune">2</div><h3>Ta position se dessine</h3><p>À chaque idée cochée, un curseur bouge <b>en direct</b> sur le spectre politique, de la gauche radicale à l'extrême droite. Tu vois ta tendance apparaître au fil de tes réponses.</p></article>
+      <article class="marche"><div class="num bg-rose">3</div><h3>Ta page de résultats</h3><p>À la fin, une page te donne <b>ton orientation politique</b> et <b>les candidats qui pourraient te correspondre</b>, classés par compatibilité avec tes choix.</p></article>
+      <article class="marche"><div class="num bg-menthe">4</div><h3>Tu vérifies par toi-même</h3><p>Dans le comparateur, tu lis ce que chaque candidat propose, thème par thème. Et avec les 30 ans de promesses, tu gardes ton esprit critique : promettre et faire, ce n'est pas pareil.</p></article>
+    </div>
+    <div class="pas-fait">
+      <h3>Ce que ce site ne fait pas</h3>
+      <ul>
+        <li><b>Il ne te dit pas pour qui voter.</b> Il t'oriente, la décision reste la tienne.</li>
+        <li><b>Il ne connaît pas tes réponses.</b> Tout reste dans ton navigateur : rien n'est envoyé, rien n'est collecté.</li>
+        <li><b>Il n'invente pas de programmes.</b> Un candidat sans programme connu affiche « Non connu à ce jour » et n'est pas classé dans le test.</li>
+        <li><b>La liste n'est pas définitive.</b> La liste officielle des candidats n'existera qu'au printemps 2027, après les 500 parrainages d'élus.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="promesses">
   <div class="wrap">
     <span class="eyebrow">30 ans de promesses</span>
     <h2>Ils promettent. <span class="surligne-v">Après, il se passe quoi ?</span></h2>
+    <p class="a-quoi">À quoi ça sert : apprendre à lire une promesse de campagne avec recul, en regardant ce que les présidents d'avant ont vraiment fait.</p>
     <p class="lead">Des chercheurs de Sciences Po (projet PARTIPOL) ont suivi <b>921 promesses</b> des présidents élus entre 1995 et 2022, une par une : tenue, partiellement tenue, ou abandonnée. Résultat : environ <b>60 %</b> de réalisation en moyenne. Ni « ils mentent tous », ni « tout est tenu ». La vérité est entre les deux, et elle dépend beaucoup du contexte : majorité au Parlement, crises, cohabitation.</p>
 
 <div class="repere"><div class="gros">≈60 %</div><p><b>Le repère à garder en tête.</b> Sur les mandats mesurés entre 1995 et 2022, environ 60 % des promesses présidentielles sont réalisées, partiellement ou complètement. Voici le détail, président par président, avec le pourcentage quand l’étude le publie, et l’aveu clair quand elle ne le publie pas.</p></div>
@@ -760,6 +826,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   <div class="wrap">
     <span class="eyebrow">L'État, en clair</span>
     <h2>Qui décide <span class="surligne-l">de quoi</span>, au juste ?</h2>
+    <p class="a-quoi">À quoi ça sert : comprendre qui peut vraiment appliquer un programme, et pourquoi un président seul ne peut pas tout.</p>
     <p class="lead">Le président ne fait pas tout, loin de là. Voici les pièces du puzzle, en langage normal. Comprendre ça, c'est comprendre pourquoi un programme peut être bloqué, amendé ou appliqué.</p>
 
     <div class="grid g4">
@@ -831,8 +898,19 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   <div class="wrap">
     <span class="eyebrow">Le comparateur</span>
     <h2>35 candidats. <span class="surligne">8 sujets.</span> À toi de comparer.</h2>
+    <p class="a-quoi">À quoi ça sert : vérifier, sujet par sujet, ce que chaque candidat propose vraiment, avant de trancher.</p>
     <p class="lead">Une fois ta position située, vérifie ici, thème par thème, ce que proposent les candidats de ta position, et aussi ceux des autres positions, pour comparer avant de trancher. Choisis un sujet, lis ce que chaque candidat défend publiquement. Quand un programme n'est pas publié ou qu'un candidat est peu documenté, on te le dit franchement au lieu d'inventer. Positions synthétisées au 18 décembre 2026, à vérifier sur les sites officiels des candidats.</p>
 
+
+    <div class="aide-comparateur">
+      <h3>Comment lire les cartes des candidats</h3>
+      <ul>
+        <li><span class="point p-vert" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille verte, programme publié :</b> le candidat a publié son programme complet, on peut le lire et le comparer.</li>
+        <li><span class="point p-jaune" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille jaune, premières propositions :</b> il a publié des idées ou des plans, mais pas encore son programme complet.</li>
+        <li><span class="point p-gris" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille grise, « Non connu à ce jour » :</b> aucun programme public connu pour l'instant. On n'invente rien à sa place.</li>
+        <li>Choisis un <b>sujet</b> avec les boutons ci-dessous : chaque carte affiche alors ce que le candidat propose sur ce sujet précis. « Non connu à ce jour » sur un sujet veut dire qu'il ne l'a pas couvert publiquement.</li>
+      </ul>
+    </div>
     <div class="outils">
       <input type="search" id="recherche" placeholder="Chercher un candidat, un parti…" aria-label="Chercher un candidat ou un parti">
       <select id="filtre-famille" aria-label="Filtrer par famille politique">
@@ -856,12 +934,27 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   <div class="wrap">
     <span class="eyebrow">Le test d'orientation</span>
     <h2>Quelle est <span class="surligne-v">ta position</span>, et quels choix dans cette position ?</h2>
+    <p class="a-quoi" style="color:#CFC8E8">À quoi ça sert : partir de tes idées, pas des étiquettes, pour découvrir ton orientation et les candidats proches de tes choix.</p>
     <p class="lead">32 propositions, 8 sujets. Coche tout ce qui te parle, plusieurs choix par sujet si tu veux, ou rien du tout sur un sujet qui ne te dit rien. À la fin : ta position politique estimée, les choix de vote possibles dans cette position, et les candidats d'autres positions aussi proches de tes idées. Tes réponses restent dans ton navigateur, rien n'est envoyé.</p>
     <div class="etapes-test">
       <div class="etape"><div class="num bg-lime">1</div><h3>Coche tes idées</h3><p>Thème par thème : économie, écologie, immigration, sécurité… Plusieurs choix possibles par sujet.</p></div>
       <div class="etape"><div class="num bg-jaune">2</div><h3>Découvre ta position politique</h3><p>Ta tendance estimée, de la gauche radicale à l'extrême droite, située sur un spectre.</p></div>
       <div class="etape"><div class="num bg-rose">3</div><h3>Vois les choix possibles dans ta position</h3><p>Les candidats de ta tendance classés par compatibilité avec tes réponses, plus les alternatives proches.</p></div>
     </div>
+
+    <div class="explication-calcul">
+      <h3>Comment ton résultat est calculé, en très simple</h3>
+      <ul>
+        <li><b>Chaque idée a une place.</b> Chaque proposition que tu coches est située sur un axe, de la gauche radicale à l'extrême droite.</li>
+        <li><b>Ta tendance, c'est une moyenne.</b> On fait la moyenne de la place de tes choix : ça place le curseur et donne ton orientation estimée.</li>
+        <li><b>Le pourcentage d'un candidat</b>, c'est la part de tes choix qu'il défend publiquement. Tu coches 10 idées, il en défend 7 : il est à 70 %.</li>
+        <li><b>Plus tu coches, plus c'est fiable.</b> Un seul choix, ou des choix opposés, donnent un résultat fragile : le site te le dit franchement sur ta page de résultats.</li>
+      </ul>
+    </div>
+    <details class="legende-spectre">
+      <summary>Le spectre politique, c'est quoi ? Les 6 tendances expliquées</summary>
+      <ul><li><span class="puce" style="background:#B91C1C"></span><b>Gauche radicale :</b> changer le système en profondeur, redistribution forte, services publics, rupture avec les règles actuelles.</li><li><span class="puce" style="background:#FF5A4E"></span><b>Gauche modérée :</b> justice sociale et écologie, dans un cadre démocratique et européen.</li><li><span class="puce" style="background:#FFC531"></span><b>Centre :</b> équilibre, réformes pragmatiques, institutions stables, Europe, sans rupture brutale.</li><li><span class="puce" style="background:#B8E62E"></span><b>Centre-droit :</b> travail, entreprise, autorité de l'État, immigration contrôlée.</li><li><span class="puce" style="background:#2D7DFF"></span><b>Droite :</b> ordre, baisse des impôts, souveraineté, fermeté sur l'immigration.</li><li><span class="puce" style="background:#1E3A8A"></span><b>Extrême droite :</b> préférence nationale, immigration très réduite, souveraineté identitaire.</li></ul>
+    </details>
     <div id="wizard" class="wizard"></div>
     <div id="resultats" aria-live="polite"></div>
   </div>
@@ -871,6 +964,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   <div class="wrap">
     <span class="eyebrow">Sources et méthode</span>
     <h2>On ne te demande pas de nous croire. <span class="surligne-l">Vérifie.</span></h2>
+    <p class="a-quoi" style="color:#B9B2CC">À quoi ça sert : montrer d'où viennent les informations et comment le test calcule, pour que tu puisses contrôler.</p>
     <p style="max-width:760px;color:#D8D2E8">Ce site est un outil pédagogique indépendant, sans lien avec un parti ou un candidat. Les positions sont des synthèses prudentes des programmes et déclarations publiques connues au 18 décembre 2026. Aucune mesure chiffrée n'est attribuée à un candidat sans source publique. Quand l'information manque, c'est écrit.</p>
     <div class="sources">
       <div class="source"><b>Liste des 35 candidats déclarés</b>Hémicycle, candidatures déclarées au 14 décembre 2026. <a href="https://hemicycle-france.fr/presidentielle-2027/candidats-declares" rel="noopener">hemicycle-france.fr</a></div>
@@ -893,6 +987,15 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
     <div class="editeur">
       <p style="max-width:640px;color:#D8D2E8"><b style="color:#fff">Qui publie ce site ?</b> Cap 2027 est un site indépendant d'information citoyenne, sans affiliation à un parti, un candidat ou une institution. Il ne recommande aucun vote. Dernière mise à jour des données : 18 décembre 2026.</p>
       <a class="btn btn-lime" href="mailto:xav.lagrange@gmail.com?subject=Cap%202027%20%3A%20signaler%20une%20erreur&body=Bonjour%2C%0A%0AJe%20signale%20une%20erreur%20sur%20Cap%202027%20%3A%0A%0APage%20ou%20candidat%20concern%C3%A9%20%3A%0AErreur%20constat%C3%A9e%20%3A%0ASource%20qui%20le%20prouve%20%3A%0A">Signaler une erreur</a>
+    </div>
+
+    <div class="faq">
+      <h3>Questions fréquentes</h3>
+      <details><summary>C'est quoi, une orientation politique ?</summary><p>C'est la famille d'idées dont tu es le plus proche : plutôt pour plus de redistribution et de services publics, plutôt pour moins d'impôts et plus d'ordre, plutôt au centre… Ce n'est pas une étiquette définitive ni une carte de parti. Tes idées peuvent mélanger plusieurs familles selon les sujets, et c'est normal.</p></details>
+      <details><summary>Pourquoi plusieurs candidats dans ma tendance ?</summary><p>Parce qu'une même tendance compte souvent plusieurs candidats, avec des nuances différentes. Le test les classe selon la part de tes choix que chacun défend publiquement. À toi ensuite de les comparer thème par thème dans le comparateur pour voir ce qui les distingue.</p></details>
+      <details><summary>Que veut dire « Non connu à ce jour » ?</summary><p>Que le candidat n'a pas encore publié de programme, ou pas de position publique connue sur ce sujet, au 18 décembre 2026. On préfère l'écrire plutôt qu'inventer. Ces candidats ne sont pas classés dans le test, faute d'information, ce qui ne dit rien de leurs idées.</p></details>
+      <details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Non. Le calcul se fait dans ton navigateur, sur ton appareil. Tes réponses sont seulement sauvegardées localement pour que tu puisses reprendre le test. Rien n'est envoyé, rien n'est collecté, il n'y a pas de compte.</p></details>
+      <details><summary>Le site est-il lié à un parti ?</summary><p>Non. Cap 2027 est un site indépendant d'information citoyenne, sans affiliation à un parti, un candidat ou une institution. Il ne recommande aucun vote : il t'aide à situer ta position et à découvrir tes choix possibles, puis tu décides.</p></details>
     </div>
     <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le 18 avril 2027, second tour le 2 mai 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages avant le 12 mars 2027. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
   </div>
@@ -1428,6 +1531,7 @@ function afficherResultats(){
     +'<h3 class="bloc-titre">Le détail, thème par thème</h3>'
     +'<div class="detail">'+detail+"</div>"
     +'<div class="note"><b>Comment lire ce résultat.</b> Outil pédagogique d\'orientation, pas une recommandation de vote. Le pourcentage mesure la part de tes choix cochés que chaque candidat partage publiquement, au 18 décembre 2026. '+sansTendance+' candidats déclarés n\'ont pas de tendance identifiable publiquement à ce stade, programme « Non connu à ce jour » : ils ne peuvent apparaître ni dans tes candidats ni dans les alternatives, sans que cela dise quoi que ce soit de leurs idées. Avant de voter, vérifie thème par thème dans le comparateur et lis les programmes complets quand ils paraîtront.</div>'
++'<div class="rappel-calcul"><b>Rappel, comment ce résultat est calculé.</b> Chaque idée cochée a une place sur l\'axe gauche-droite, ta tendance est la moyenne de tes choix. Le pourcentage d\'un candidat, c\'est la part de tes choix qu\'il défend publiquement. Plus tu coches d\'idées, plus le résultat est fiable ; un seul choix ou des choix opposés donnent un résultat fragile.<details class="legende-spectre"><summary>Les 6 tendances du spectre, expliquées</summary><ul><li><span class="puce" style="background:#B91C1C"></span><b>Gauche radicale :</b> changer le système en profondeur, redistribution forte, services publics, rupture avec les règles actuelles.</li><li><span class="puce" style="background:#FF5A4E"></span><b>Gauche modérée :</b> justice sociale et écologie, dans un cadre démocratique et européen.</li><li><span class="puce" style="background:#FFC531"></span><b>Centre :</b> équilibre, réformes pragmatiques, institutions stables, Europe, sans rupture brutale.</li><li><span class="puce" style="background:#B8E62E"></span><b>Centre-droit :</b> travail, entreprise, autorité de l\'État, immigration contrôlée.</li><li><span class="puce" style="background:#2D7DFF"></span><b>Droite :</b> ordre, baisse des impôts, souveraineté, fermeté sur l\'immigration.</li><li><span class="puce" style="background:#1E3A8A"></span><b>Extrême droite :</b> préférence nationale, immigration très réduite, souveraineté identitaire.</li></ul></details></div>'
     +'<div class="test-actions"><button type="button" class="btn btn-lime" id="btn-partager">Partager mon résultat</button>'
      +'<button type="button" class="btn btn-blanc" id="btn-modifier">Modifier mes réponses</button>'
     +'<button type="button" class="btn btn-blanc" id="btn-imprimer">Imprimer mon résultat</button>'
