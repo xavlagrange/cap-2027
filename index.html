@@ -731,6 +731,32 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
      ligne, point d'interrogation jamais orphelin ni debordant */
   .hero h1{font-size:clamp(1.62rem,8.4vw,2.6rem)}
 }
+
+/* ===== Contenu, compteur, cartes resserrees ===== */
+.candidats{align-items:start!important;grid-auto-rows:auto!important}
+.cand{align-self:start!important;height:auto!important;min-height:0!important;justify-content:flex-start!important;gap:.4rem!important;padding:16px!important}
+.cand .haut{gap:8px!important;align-items:flex-start!important}
+.cand .identite{gap:10px!important;align-items:center!important}
+.cand .avatar{width:56px!important;height:56px!important;flex:none}
+.cand h3{font-size:1.05rem;line-height:1.15;margin:0}
+.cand .parti{font-size:.84rem;line-height:1.3;margin:2px 0 0}
+.cand .statut{margin:2px 0 0!important}
+.cand .position,.cand .peu{margin:2px 0 0!important;line-height:1.45}
+@media(max-width:760px){
+ .candidats{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .cand{padding:14px!important}
+ .cand .haut{flex-direction:row!important;flex-wrap:wrap}
+ .cand .avatar{width:52px!important;height:52px!important}
+ .famille{font-size:.72rem;padding:4px 9px}
+}
+#retour-haut{width:40px;height:40px;right:10px;bottom:10px;font-size:1rem}
+#retour-haut.visible{opacity:.55}
+#retour-haut:hover,#retour-haut:focus-visible{opacity:1}
+body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;transform:translateY(12px)}
+.compteur-diagnostics{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--encre);border:3px solid var(--encre);border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:var(--ombre-sm);margin-top:18px}
+.compteur-diagnostics b{font-family:"Archivo Black",sans-serif;font-size:1.25rem;color:var(--violet)}
+.compteur-diagnostics .point-live{width:11px;height:11px;border-radius:50%;background:#0E9F4E;border:2px solid var(--encre);flex:none}
+.resultat-compteur{margin-top:1.2rem}
 </style>
 </head>
 <body>
@@ -758,11 +784,12 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <span class="sticker st-rose">Fait pour les 18-30 ans</span>
     </div>
     <h1><span class="mot">Tu ne sais pas</span> <span class="mot">où tu te situes</span> <span class="mot surligne">politiquement&nbsp;?</span></h1>
-    <p class="lead">Coche tes idées, découvre ta tendance, puis les candidats qui correspondent à ta position. Cap 2027 t'aide d'abord à <b>situer ta position politique</b>, ensuite à <b>découvrir les choix de vote possibles dans cette position</b>, parmi les 35 candidats déclarés pour 2027. Et pour décider en connaissance de cause : ce que les présidents d'avant ont vraiment fait de leurs promesses, et comment l'État fonctionne. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
+    <p class="lead">Coche tes idées, <b>plusieurs choix possibles par thématique</b>, découvre ta tendance, puis les candidats qui correspondent à ta position. Cap 2027 t'aide d'abord à <b>situer ta position politique</b>, ensuite à <b>découvrir les choix de vote possibles dans cette position</b>, parmi les 35 candidats déclarés pour 2027. Et pour décider en connaissance de cause : ce que les présidents d'avant ont vraiment fait de leurs promesses, et comment l'État fonctionne. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
     <div class="btns">
       <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
       <a class="btn btn-lime" href="#comparateur">Compare les 35 candidats</a>
     </div>
+    <p class="compteur-diagnostics" id="compteur-hero" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics d'orientation réalisés</span></span></p>
 </div>
     <aside class="apercu" aria-label="Exemple de résultat du test">
       <p class="mini-titre">Ton résultat, en avant-goût</p>
@@ -803,7 +830,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <h3>Ce que ce site ne fait pas</h3>
       <ul>
         <li><b>Il ne te dit pas pour qui voter.</b> Il t'oriente, la décision reste la tienne.</li>
-        <li><b>Il ne connaît pas tes réponses.</b> Tout reste dans ton navigateur : rien n'est envoyé, rien n'est collecté.</li>
+        <li><b>Il ne connaît pas tes réponses.</b> Tout reste dans ton navigateur : aucune réponse n'est envoyée ni collectée. Seul un compteur anonyme de diagnostics terminés est incrémenté, sans tes choix.</li>
         <li><b>Il n'invente pas de programmes.</b> Un candidat sans programme connu affiche « Non connu à ce jour » et n'est pas classé dans le test.</li>
         <li><b>La liste n'est pas définitive.</b> La liste officielle des candidats n'existera qu'au printemps 2027, après les 500 parrainages d'élus.</li>
       </ul>
@@ -1019,13 +1046,13 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
     <span class="eyebrow">Sources et méthode</span>
     <h2>On ne te demande pas de nous croire. <span class="surligne-l">Vérifie.</span></h2>
     <p class="a-quoi" style="color:#B9B2CC">À quoi ça sert : montrer d'où viennent les informations et comment le test calcule, pour que tu puisses contrôler.</p>
-    <p style="max-width:760px;color:#D8D2E8">Ce site est un outil pédagogique indépendant, sans lien avec un parti ou un candidat. Les positions sont des synthèses prudentes des programmes et déclarations publiques connues au 18 décembre 2026. Aucune mesure chiffrée n'est attribuée à un candidat sans source publique. Quand l'information manque, c'est écrit.</p>
+    <p style="max-width:760px;color:#D8D2E8">Ce site est un outil pédagogique indépendant, sans lien avec un parti ou un candidat. Les positions sont des synthèses prudentes des programmes et déclarations publiques connues au 18 décembre 2026, audit candidat par candidat et thème par thème : 215 positions documentées affichées, 65 mentions « Non connu à ce jour ». Aucune mesure chiffrée n'est attribuée à un candidat sans source publique. Quand l'information manque, c'est écrit.</p>
     <div class="sources">
       <div class="source"><b>Liste des 35 candidats déclarés</b>Hémicycle, candidatures déclarées au 14 décembre 2026. <a href="https://hemicycle-france.fr/presidentielle-2027/candidats-declares" rel="noopener">hemicycle-france.fr</a></div>
-      <div class="source"><b>Programmes et mesures par thème</b>Jeu de données ouvert publié sur data.gouv.fr, suivi des programmes de la présidentielle 2027. <a href="https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president" rel="noopener">data.gouv.fr</a></div>
+      <div class="source"><b>Programmes et mesures par thème</b>Jeu de données ouvert « Programmes présidentielle 2027 » de Swipe Your President, mesures par thème, données au 14 décembre 2026, croisé avec les programmes et sites officiels des candidats et partis. <a href="https://www.data.gouv.fr/datasets/programmes-presidentielle-2027-qui-a-publie-son-programme-quand-et-les-mesures-par-theme-swipe-your-president" rel="noopener">data.gouv.fr</a></div>
       <div class="source"><b>30 ans de promesses</b>Projet PARTIPOL, Sciences Po (Guinaudeau, Grossman et al.) : 921 promesses codées, 1995-2022, taux de réalisation partielle ou complète.</div>
       <div class="source"><b>Fonctionnement des institutions</b><a href="https://www.vie-publique.fr" rel="noopener">vie-publique.fr</a> et <a href="https://www.conseil-constitutionnel.fr" rel="noopener">conseil-constitutionnel.fr</a> pour les règles officielles, parrainages et calendrier.</div>
-      <div class="source"><b>Suivi des candidatures et programmes</b><a href="https://dechiffrer2027.fr/en/candidats" rel="noopener">dechiffrer2027.fr</a>, candidats déclarés ou désignés et statut des programmes.</div>
+      <div class="source"><b>Suivi des candidatures et programmes</b><a href="https://dechiffrer2027.fr/en/candidats" rel="noopener">dechiffrer2027.fr</a>, candidats déclarés ou désignés et statut des programmes, consulté pour l'audit du 18 décembre 2026. Quand les observatoires divergent sur le statut d'un programme, la formulation la plus prudente est retenue sur les cartes.</div>
       <div class="source"><b>Photos des candidats et des présidents</b>Portraits libres de droits issus de <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> (licences Creative Commons ou domaine public), recadrés en miniature. Quand aucune photo libre vérifiable n'existe pour un candidat, un avatar à initiales la remplace : photo libre non connue à ce jour. <details class="credits-photos"><summary>Crédits photo détaillés</summary><ul><li>Jean-Luc Mélenchon : <a href="https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_2022_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Raphaël Glucksmann : <a href="https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg" rel="noopener">Harald Krichel</a>, CC BY-SA 4.0</li><li>Fabien Roussel : <a href="https://commons.wikimedia.org/wiki/File:Fabien_Roussel_10042023.jpeg" rel="noopener">NakaraZn</a>, CC0 1.0</li><li>Delphine Batho : <a href="https://commons.wikimedia.org/wiki/File:Delphine_Batho.png" rel="noopener">DeuxSevres79</a>, CC BY-SA 4.0</li><li>Nathalie Arthaud : <a href="https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg" rel="noopener">Kokluts</a>, CC BY-SA 4.0</li><li>Édouard Philippe : <a href="https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_2019_(cropped).jpg" rel="noopener">Jacques Paquier</a>, CC BY 2.0</li><li>Gabriel Attal : <a href="https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg" rel="noopener">Ismail Aissoub</a>, CC BY 4.0</li><li>Olivier Becht : <a href="https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg" rel="noopener">Palácio do Planalto (Ricardo Stuckert/PR)</a>, CC BY 2.0</li><li>Dominique de Villepin : <a href="https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg" rel="noopener">Georges Seguin (Okki)</a>, CC BY-SA 3.0</li><li>Bruno Retailleau : <a href="https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg" rel="noopener">Anthony Montardy</a>, CC BY 4.0</li><li>David Lisnard : <a href="https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg" rel="noopener">Grégor Sauvagère</a>, CC BY-SA 4.0</li><li>Xavier Bertrand : <a href="https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg" rel="noopener">Claudio Centonze / Union européenne, EC Audiovisual Service</a>, CC BY 4.0</li><li>Nicolas Dupont-Aignan : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg" rel="noopener">Debout la France</a>, CC BY-SA 4.0</li><li>Florian Philippot : <a href="https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg" rel="noopener">Films et documetnaires</a>, CC BY 4.0</li><li>François Asselineau : <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg" rel="noopener">Union Populaire Républicaine</a>, CC BY-SA 4.0</li><li>Marine Le Pen : <a href="https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg" rel="noopener">Vox España</a>, CC0 1.0</li><li>Éric Zemmour : <a href="https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg" rel="noopener">Anh De France</a>, CC0 1.0</li><li>Natacha Polony : <a href="https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jean Lassalle : <a href="https://commons.wikimedia.org/wiki/File:Jean_Lassalle_03_(cropped).jpg" rel="noopener">Antoine Lamielle</a>, CC BY-SA 4.0</li><li>Juan Branco : <a href="https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg" rel="noopener">Web Summit (Vaughn Ridley/Web Summit via Sportsfile)</a>, CC BY 2.0</li><li>Francis Lalanne : <a href="https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Teddy Riner : <a href="https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jacques Chirac : <a href="https://commons.wikimedia.org/wiki/File:Jacques_Chirac_(1997)_(cropped).jpg" rel="noopener">Christian Lambiotte / European Communities, 1997</a>, CC BY 4.0</li><li>Nicolas Sarkozy : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Sarkozy_in_2010.jpg" rel="noopener">European People's Party</a>, CC BY 2.0</li><li>François Hollande : <a href="https://commons.wikimedia.org/wiki/File:Francois_Hollande_2005.jpg" rel="noopener">Kenji-Baptiste OIKAWA</a>, CC BY-SA 3.0</li><li>Emmanuel Macron : <a href="https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2021.jpg" rel="noopener">Заеднички изјави за медиуми пред работната вечера во Париз со претседателот на Франција Емануел Макрон (Flickr)</a>, CC0 1.0</li></ul></details></div><div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils sont signalés « Non connu à ce jour » dans les choix de ta position quand leur tendance est identifiable, ce n'est pas un jugement sur leurs idées.</div>
     </div>
     <div class="methode">
@@ -1036,7 +1063,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
         <li><b>Les candidats proposés :</b> d'abord ceux de ta tendance, classés par pourcentage, puis ceux d'autres tendances qui recoupent au moins 30 % de tes choix.</li>
         <li><b>Les limites :</b> seules les positions publiques documentées comptent. Un candidat sans programme connu est « Non connu à ce jour » et non classable : ce n'est pas un jugement sur ses idées, c'est un manque d'information. Le résultat dépend entièrement des propositions proposées et de tes choix, il oriente, il ne décide pas à ta place.</li>
       </ol>
-      <p>Tes réponses sont calculées dans ton navigateur et sauvegardées localement sur ton appareil pour que tu puisses reprendre le test. Rien n'est envoyé ni collecté.</p>
+      <p>Tes réponses sont calculées dans ton navigateur et sauvegardées localement sur ton appareil pour que tu puisses reprendre le test. Aucune réponse n'est envoyée ni collectée : quand ta page de résultats s'affiche, seul un compteur anonyme de diagnostics est incrémenté de 1, sans aucune de tes réponses, pour afficher le nombre total de diagnostics réalisés.</p>
     </div>
     <div class="editeur">
       <p style="max-width:640px;color:#D8D2E8"><b style="color:#fff">Qui publie ce site ?</b> Cap 2027 est un site indépendant d'information citoyenne, sans affiliation à un parti, un candidat ou une institution. Il ne recommande aucun vote. Dernière mise à jour des données : 18 décembre 2026.</p>
@@ -1049,7 +1076,8 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <details><summary>C'est quoi, une orientation politique ?</summary><p>C'est la famille d'idées dont tu es le plus proche : plutôt pour plus de redistribution et de services publics, plutôt pour moins d'impôts et plus d'ordre, plutôt au centre… Ce n'est pas une étiquette définitive ni une carte de parti. Tes idées peuvent mélanger plusieurs familles selon les sujets, et c'est normal.</p></details>
       <details><summary>Pourquoi plusieurs candidats dans ma tendance ?</summary><p>Parce qu'une même tendance compte souvent plusieurs candidats, avec des nuances différentes. Le test les classe selon la part de tes choix que chacun défend publiquement. À toi ensuite de les comparer thème par thème dans le comparateur pour voir ce qui les distingue.</p></details>
       <details><summary>Que veut dire « Non connu à ce jour » ?</summary><p>Que le candidat n'a pas encore publié de programme, ou pas de position publique connue sur ce sujet, au 18 décembre 2026. On préfère l'écrire plutôt qu'inventer. Ces candidats ne sont pas classés dans le test, faute d'information, ce qui ne dit rien de leurs idées.</p></details>
-      <details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Non. Le calcul se fait dans ton navigateur, sur ton appareil. Tes réponses sont seulement sauvegardées localement pour que tu puisses reprendre le test. Rien n'est envoyé, rien n'est collecté, il n'y a pas de compte.</p></details>
+      <details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Non. Le calcul se fait dans ton navigateur, sur ton appareil. Tes réponses sont seulement sauvegardées localement pour que tu puisses reprendre le test. Aucune réponse n'est envoyée ni collectée, il n'y a pas de compte. Quand ta page de résultats s'affiche, seul un compteur anonyme est incrémenté de 1 pour afficher le nombre de diagnostics réalisés, sans aucune de tes réponses.</p></details>
+      <details><summary>Puis-je cocher plusieurs choix par thématique ?</summary><p>Oui, et c'est même recommandé : sur chaque thématique, coche toutes les idées qui te parlent, plusieurs choix en même temps. Tu peux aussi n'en cocher qu'une, ou aucune et passer le thème. Plus tu coches d'idées, plus ton orientation et tes candidats compatibles sont fiables.</p></details>
       <details><summary>Le site est-il lié à un parti ?</summary><p>Non. Cap 2027 est un site indépendant d'information citoyenne, sans affiliation à un parti, un candidat ou une institution. Il ne recommande aucun vote : il t'aide à situer ta position et à découvrir tes choix possibles, puis tu décides.</p></details>
     </div>
     <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le 18 avril 2027, second tour le 2 mai 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages avant le 12 mars 2027. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
@@ -1085,210 +1113,256 @@ const PEU="Non connu à ce jour";
 /* positions : uniquement des orientations générales publiques, formulées prudemment.
    null = candidat peu documenté, aucune position fabriquée. */
 const CANDIDATS=[
-{id:"melenchon",nom:"Jean-Luc Mélenchon",parti:"La France insoumise",famille:"gauche",statut:"publie",statutTexte:"Programme publié : L'Avenir en commun",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg/500px-Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg",positions:{
- eco:"Défend une relance par la dépense publique, la taxation renforcée des hauts revenus et des grandes fortunes, et le blocage de certains prix.",
- travail:"Propose la retraite à 60 ans, l'augmentation du Smic et la réduction du temps de travail.",
- ecolo:"Défend une planification écologique, la sortie des énergies fossiles et du nucléaire à terme.",
- immig:"Défend l'accueil des migrants et la régularisation des sans-papiers, contre les politiques de fermeture des frontières.",
- secu:"Propose de refonder la police, de lutter contre les violences policières et de développer la prévention.",
- sante:"Défend le renforcement de l'hôpital public et de l'école publique, avec des recrutements massifs d'enseignants et de soignants.",
- europe:"Propose de désobéir aux règles européennes jugées contraires au programme, et un non-alignement international.",
- insti:"Propose une VIe République, une assemblée constituante et le référendum d'initiative citoyenne."}},
+{id:"melenchon",nom:"Jean-Luc Mélenchon",parti:"La France insoumise",famille:"gauche",statut:"publie",statutTexte:"Programme publié : L'Avenir en commun (6 novembre 2026)",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg/500px-Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg",positions:{
+ eco:"Révolution fiscale : impôt sur le revenu à 14 tranches, ISF rétabli avec volet climatique, taxe Zucman de 2 % sur les patrimoines de plus de 100 M€, héritage maximal de 12 M€.",
+ travail:"SMIC à 1 700 € net, salaires indexés sur l'inflation, 6e semaine de congés payés, négociation vers les 32 heures. Retraite à 60 ans après 40 annuités, pension minimale au niveau du SMIC.",
+ ecolo:"Planification écologique et « règle verte » : sortie des fossiles avant 2050, 100 % renouvelables au plus tard en 2060, fermeture progressive des centrales nucléaires.",
+ immig:"Régularisation des travailleurs, étudiants et parents d'enfants scolarisés sans papiers, carte de séjour de dix ans comme référence, fermeture des centres de rétention, vote des résidents étrangers aux élections locales.",
+ secu:"Police de proximité rétablie, démantèlement des BAC et de la BRAV-M, autorité indépendante à la place de l'IGPN, légalisation du cannabis.",
+ sante:"« 100 % Sécu » : soins prescrits remboursés à 100 %, urgences et maternités à moins de 30 minutes. Moins de 19 élèves par classe, cantine gratuite, fin de Parcoursup.",
+ europe:"Désobéissance aux règles européennes incompatibles avec le programme, sortie des traités de libre-échange, sortie du commandement intégré de l'OTAN.",
+ insti:"VIe République par une assemblée constituante, référendum d'initiative citoyenne, révocation des élus, proportionnelle."}},
 {id:"glucksmann",nom:"Raphaël Glucksmann",parti:"Place publique, candidat commun PS / Place publique / GRS",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Révolution écologique, les premiers 100 jours",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Rapha%C3%ABl_Glucksmann-1040795_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040795_%28cropped%29.jpg",positions:{
- eco:"Défend une social-démocratie européenne : investissement public, justice fiscale et régulation des grandes entreprises.",
- travail:"Défend le dialogue social, la revalorisation des bas salaires et une réforme des retraites négociée plutôt qu'imposée.",
- ecolo:"Place la sortie des énergies fossiles et la transition écologique au cœur de ses premières propositions.",
- immig:"Défend une politique d'asile européenne et l'accueil encadré, dans le respect des droits humains.",
- secu:"Défend l'État de droit, une police de proximité et des moyens pour la justice.",
- sante:"Défend le service public de santé et l'investissement dans l'éducation et la recherche.",
- europe:"Pro-européen assumé : défense européenne commune et soutien à l'Ukraine face à la Russie.",
- insti:"Défend la démocratie représentative, la proportionnelle et la lutte contre l'ingérence étrangère."}},
-{id:"roussel",nom:"Fabien Roussel",parti:"Parti communiste français",famille:"gauche",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Fabien_Roussel_10042023.jpeg/500px-Fabien_Roussel_10042023.jpeg",positions:{
- eco:"Défend la réindustrialisation, les services publics et la taxation du capital.",
- travail:"Défend la retraite à 60 ans, l'augmentation des salaires et le plein emploi par l'industrie.",
- ecolo:"Défend un mix énergétique incluant le nucléaire public et les renouvelables, au nom de la souveraineté.",
- immig:"Défend une immigration régulée et l'intégration par le travail et les services publics.",
- secu:"Défend des moyens pour la police et la justice, et la lutte contre les trafics.",
- sante:"Défend l'hôpital public, la Sécurité sociale et l'école de la République.",
- europe:"Critique des traités européens actuels, favorable à une Europe sociale et des nations.",
- insti:"Défend la proportionnelle et le renforcement du Parlement."}},
-{id:"batho",nom:"Delphine Batho",parti:"Génération écologie",famille:"gauche",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Delphine_Batho.png/500px-Delphine_Batho.png",positions:{
- eco:"Défend une économie de la sobriété et la reconversion écologique des activités polluantes.",
- travail:"Défend la réduction du temps de travail et la protection des travailleurs face aux transitions.",
- ecolo:"Écologie radicale : décroissance des consommations matérielles, protection du vivant, sortie des fossiles.",
- immig:"Défend l'accueil et la protection des exilés climatiques et politiques.",
- secu:"Défend la prévention et la justice environnementale.",
- sante:"Met en avant la « pleine santé » : prévention, alimentation, environnement sain.",
- europe:"Défend une Europe écologique et la coopération internationale sur le climat.",
- insti:"Défend une démocratie plus directe et les droits de la nature."}},
-{id:"arthaud",nom:"Nathalie Arthaud",parti:"Lutte ouvrière",famille:"gauche",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg",positions:{
- eco:"Défend l'expropriation des grandes entreprises et des banques, au service des travailleurs.",
- travail:"Défend l'interdiction des licenciements, l'augmentation générale des salaires et la retraite à 60 ans.",
- ecolo:"Dénonce la responsabilité des grandes entreprises dans la crise écologique.",
- immig:"Défend la libre circulation et l'égalité des droits pour tous les travailleurs, quelle que soit leur nationalité.",
- secu:"Dénonce les politiques sécuritaires et les violences d'État.",
- sante:"Défend des services publics gratuits et de qualité, santé et éducation en tête.",
- europe:"Internationaliste : solidarité des travailleurs par-delà les frontières, critique de l'UE capitaliste.",
- insti:"Défend le contrôle des élus par les travailleurs et la démocratie directe dans les entreprises."}},
-{id:"kazib",nom:"Anasse Kazib",parti:"Révolution permanente",famille:"gauche",statut:"premieres",photo:null,positions:{
- eco:"Défend l'expropriation des grandes fortunes et la planification démocratique de l'économie.",
- travail:"Défend la retraite à 60 ans, l'augmentation des salaires et la réduction du temps de travail.",
- ecolo:"Défend une écologie anticapitaliste et la planification de la transition.",
- immig:"Défend l'ouverture des frontières et la régularisation de tous les sans-papiers.",
- secu:"Dénonce les violences policières et les politiques sécuritaires.",
- sante:"Défend l'investissement massif dans l'hôpital et l'école publics.",
- europe:"Internationaliste, critique de l'Union européenne et de l'OTAN.",
- insti:"Défend une assemblée constituante et la démocratie directe."}},
-{id:"labib",nom:"Selma Labib",parti:"NPA-Révolutionnaires",famille:"gauche",statut:"nonpublie",photo:null,positions:null},
+ eco:"Taxation du 1 % des plus gros héritages pour baisser la CSG sur les salaires : gain annoncé de 85 à 150 € nets par mois sous 4 000 € nets. Dette stabilisée en 2032 annoncée.",
+ travail:"SMIC à 1 700 € net annoncé, abrogation de la réforme des retraites de 2023 (retour à 62 ans), refus d'un retour général à 60 ans, réforme négociée avec les partenaires sociaux.",
+ ecolo:"200 Md€ d'investissement public sur le quinquennat pour sortir des fossiles, nucléaire prolongé et nouveaux réacteurs, renouvelables doublés d'ici 2035, 1 million de voitures électriques en leasing social.",
+ immig:"Convention citoyenne sur l'immigration, régularisation de travailleurs sans papiers, abrogation de la loi immigration de 2024, répartition européenne des demandeurs d'asile.",
+ secu:"Maires libres de décider de l'armement de la police municipale et de la vidéosurveillance dans un cadre légal, lutte contre le blanchiment de l'argent du narcotrafic.",
+ sante:"Éducation : loi de programmation sur cinq ans, enseignants revalorisés d'au moins 10 %, baisse des effectifs en primaire, remplacement de Parcoursup, service civique obligatoire de dix mois. Volet santé du programme annoncé dans un second livret, non publié à ce stade.",
+ europe:"Grand emprunt européen, fin du droit de veto dans l'UE, parapluie nucléaire français étendu aux partenaires européens, aide militaire accrue à l'Ukraine.",
+ insti:"Proportionnelle intégrale aux législatives, suppression du 49.3, motion de censure constructive, référendum d'initiative citoyenne généralisé."}},
+{id:"roussel",nom:"Fabien Roussel",parti:"Parti communiste français",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Vivre mieux ! En 20 mesures",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Fabien_Roussel_10042023.jpeg/500px-Fabien_Roussel_10042023.jpeg",positions:{
+ eco:"SMIC à 1 700 € net, carburant plafonné à 1,60 €/litre, TVA énergie à 5,5 %, ISF rétabli, 80 Md€ de recettes nouvelles par an annoncés, pôle public bancaire et énergétique.",
+ travail:"Retraite à 60 ans à taux plein, aucune pension sous le SMIC, salaires +5 % indexés sur l'inflation, réduction du temps de travail vers 32 heures, interdiction des licenciements boursiers.",
+ ecolo:"Plan climat de 500 Md€ sur cinq ans, relance du nucléaire, 1 million de véhicules électriques français à moins de 10 000 €, sortie du marché européen de l'électricité.",
+ secu:"Loi intégrale contre les violences sexuelles et sexistes, réouverture de commissariats et services publics fermés, opposition aux peines planchers automatiques.",
+ sante:"Plus de soignants à l'hôpital, refus de la hausse des franchises médicales, remboursement à 100 % des soins prescrits. École et jeunesse présentées comme priorité.",
+ europe:"Rupture avec les règles budgétaires européennes, refus du Mercosur, sortie du marché européen de l'électricité et du commandement intégré de l'OTAN.",
+ insti:"« Parité sociale » au Parlement et nouvelle République sociale et démocratique avec moins de pouvoir présidentiel."}},
+{id:"batho",nom:"Delphine Batho",parti:"Génération écologie",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Priorités, pleine santé et sécurité climatique",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Delphine_Batho.png/500px-Delphine_Batho.png",positions:{
+ eco:"Décroissance différenciée : remplacer l'objectif de croissance du PIB par une empreinte écologique et un indice de santé sociale, relocalisations et économie circulaire.",
+ ecolo:"Sortie des pesticides en cinq ans, retrait immédiat des pesticides CMR et perturbateurs endocriniens, aides agricoles conditionnées au bio et à l'agroécologie, décroissance énergétique, parc nucléaire actuel conservé avec travaux de sûreté.",
+ secu:"Ministère régalien de la sécurité civile, « sécurité sociale climatique », recrutement de 20 000 pompiers professionnels et 50 000 volontaires annoncé.",
+ sante:"« Pleine santé » : régulation de l'installation des médecins, centres de santé contre les déserts médicaux, Nutri-Score obligatoire, interdiction de la publicité pour les produits nocifs, classes vertes.",
+ europe:"Effort de défense assumé, soutien à l'Ukraine et « dissuasion citoyenne » face à une agression russe.",
+ insti:"« République terrestre » : fin du présidentialisme, décentralisation, loi de séparation des lobbies et de l'État, états généraux des Outre-mer."}},
+{id:"arthaud",nom:"Nathalie Arthaud",parti:"Lutte ouvrière",famille:"gauche",statut:"nonpublie",statutTexte:"Pas de programme de gouvernement publié : programme de lutte de Lutte ouvrière",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/500px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg",positions:{
+ eco:"Expropriation sans indemnité des grands actionnaires et groupes, en commençant par le pétrole et l'armement, confiscation de leurs bénéfices pour les hôpitaux et les écoles, levée du secret bancaire.",
+ travail:"Aucun salaire, pension ni allocation sous 2 200 € net, augmentations de 300 à 500 € indexées sur les prix, interdiction des licenciements, baisse du temps de travail sans perte de salaire.",
+ immig:"Régularisation de tous les sans-papiers et droit de circuler, vivre et travailler où l'on souhaite.",
+ sante:"Embauches massives à l'hôpital et moyens massifs dans l'éducation, financés par la confiscation des profits des grands groupes."}},
+{id:"kazib",nom:"Anasse Kazib",parti:"Révolution permanente",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Notre programme, premières mesures",photo:null,positions:{
+ eco:"SMIC à 2 000 € net, salaires +500 € indexés sur l'inflation, gel des loyers et expropriation des logements vides, suppression des aides publiques aux grandes entreprises, expropriation des banques et secteurs stratégiques.",
+ travail:"Semaine de 28 heures sans baisse de salaire, interdiction des licenciements, fin de la sous-traitance, CDI pour tous. Retraite à 60 ans, 55 ans pour les métiers pénibles, sans condition d'annuités.",
+ ecolo:"Planification écologique par l'expropriation des secteurs stratégiques, énergie, transports, banques et santé, sous contrôle des travailleurs.",
+ immig:"Régularisation de tous les sans-papiers, abrogation des lois sécuritaires et de la loi de 2004 sur les signes religieux à l'école.",
+ secu:"Dissolution des corps spéciaux de police et abrogation des lois sécuritaires.",
+ sante:"Gratuité de la santé, de l'éducation et des transports, classes limitées à 15 élèves, suppression de Parcoursup, revenu étudiant à hauteur du SMIC.",
+ europe:"« Pas un euro pour la guerre » : démantèlement de l'industrie d'armement et fermeture des bases militaires françaises à l'étranger.",
+ insti:"Fin de la Ve République : suppression du président, du Sénat et du Conseil constitutionnel, assemblée unique élue pour deux ans, élus révocables payés au salaire médian."}},
+{id:"labib",nom:"Selma Labib",parti:"NPA-Révolutionnaires",famille:"gauche",statut:"nonpublie",statutTexte:"Pas de programme publié : tract de campagne de septembre 2026",photo:null,positions:{
+ eco:"Expropriation des grandes entreprises, annulation de la dette, fin des subventions au patronat, refus des baisses de dépenses publiques.",
+ travail:"Hausse générale des salaires, pensions et allocations indexées sur les prix, interdiction des licenciements, baisse du temps de travail sans perte de salaire, abrogation de la réforme des retraites de 2023.",
+ immig:"Égalité des droits entre Français et étrangers, ouverture des frontières et régularisation des sans-papiers.",
+ secu:"« Pas un euro pour les guerres impérialistes », démantèlement des bases de l'OTAN.",
+ sante:"Défense des services publics de santé et d'éducation contre les coupes, retrait de Parcoursup.",
+ insti:"Pouvoir et contrôle de la société par les travailleurs et travailleuses.",
+ ecolo:"Interdiction de nouveaux élevages intensifs, opposition à la réautorisation de l'acétamipride et aux mégabassines.",
+ europe:"Refus de l'argent et des soldats pour les « guerres impérialistes », refus du réarmement et du futur porte-avions."}},
 {id:"philippe",nom:"Édouard Philippe",parti:"Horizons",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : Croire en nous, volume 1",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%C3%89douard_Philippe_2019_%28cropped%29.jpg/500px-%C3%89douard_Philippe_2019_%28cropped%29.jpg",positions:{
- eco:"Défend la maîtrise des dépenses publiques, la compétitivité des entreprises et la baisse des charges.",
- travail:"Défend le travail, la réforme des retraites et l'augmentation du taux d'emploi.",
- ecolo:"Défend une transition écologique pragmatique, appuyée sur le nucléaire et l'innovation.",
- immig:"Défend une immigration contrôlée et une intégration exigeante.",
- secu:"Défend l'autorité de l'État, des moyens pour la police et la justice.",
- sante:"Défend la réforme de l'hôpital et de l'école, avec plus d'autonomie locale.",
- europe:"Pro-européen, favorable à une Europe forte et à la défense commune.",
- insti:"Défend les institutions de la Ve République et la décentralisation."}},
+ eco:"Déficit sous 2,5 % du PIB en fin de quinquennat, règle d'or budgétaire par référendum, aucun nouvel impôt pendant cinq ans, 250 000 postes de fonctionnaires en moins, baisse de 50 Md€ des impôts de production.",
+ travail:"Sortie négociée des 35 heures, heures au-delà exonérées d'impôt et de cotisations, chômage indemnisé 12 mois maximum avant 50 ans, trois jours de carence pour tous. Retraite portée progressivement à 65 ans et 45 annuités, capitalisation collective obligatoire.",
+ ecolo:"Relance du nucléaire avec 8 EPR supplémentaires en plus des 6 prévus, renouvelables et électrification, fonds d'adaptation au changement climatique de 2 Md€ par an.",
+ immig:"Immigration légale divisée par deux, suspension du regroupement familial pendant le quinquennat, quotas d'immigration de travail, dénonciation de l'accord franco-algérien de 1968, rétablissement de la double peine.",
+ secu:"« État d'urgence narco » dans les zones les plus touchées, peines planchers rétablies, courtes peines dès la première infraction, suppression du juge d'application des peines, 30 000 places de prison.",
+ sante:"14 000 médecins formés par an, 20 000 assistants médicaux, semaine annuelle de chaque médecin en zone sous-dotée. Enseignants +20 % en moyenne sur le quinquennat, écoles publiques autonomes, recentrage sur lire, écrire, compter.",
+ europe:"Soutien plein à l'Ukraine, armements « made in Europe », service national obligatoire rétabli, réservistes de 45 000 à 250 000.",
+ insti:"Dissolution de l'Assemblée dès l'élection, une vingtaine d'ordonnances dès juillet 2027, président qui « préside et non gouverne », référendum sur la règle d'or budgétaire."}},
 {id:"attal",nom:"Gabriel Attal",parti:"Renaissance",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : livret de 74 engagements",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",positions:{
- eco:"Défend le soutien aux entreprises, l'innovation et la maîtrise des finances publiques.",
- travail:"Défend le plein emploi, la formation et la réforme de l'assurance chômage.",
- ecolo:"Défend la transition écologique par l'innovation et le nucléaire.",
- immig:"Défend le contrôle de l'immigration et l'intégration par la langue et le travail.",
- secu:"Défend le durcissement des réponses pénales et la lutte contre le narcotrafic.",
- sante:"Défend la prévention en santé et le renforcement des fondamentaux à l'école.",
- europe:"Pro-européen, défense de la souveraineté européenne.",
- insti:"Défend les institutions actuelles et la simplification administrative."}},
-{id:"becht",nom:"Olivier Becht",parti:"Apparenté Ensemble pour la République",famille:"centre",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg",positions:null},
+ eco:"150 Md€ d'économies sur le quinquennat, déficit sous 3 % avant 2032, règle d'or constitutionnelle par référendum, aucune hausse d'impôts pendant cinq ans, suppression de la CSG sur les revenus d'activité dès l'été 2027.",
+ travail:"Chômage indemnisé 15 mois au plus, suppression du plafond d'heures supplémentaires, semaine de quatre jours sans réduction d'heures là où c'est possible. Retraites : suppression de l'âge légal, régime universel par points, pilier de capitalisation, 1 000 € placés à chaque naissance.",
+ ecolo:"Baisse des émissions portée à 5 % par an d'ici 2030, nucléaire et renouvelables, voiture propre par TVA réduite et leasing social, prix de l'électricité stables cinq ans.",
+ immig:"« Accueillir moins pour accueillir mieux » : système à points inspiré du Canada, quotas limitatifs votés par le Parlement, réduction du regroupement familial.",
+ secu:"« Tu casses, tu répares », responsabilité des deux parents, reconnaissance faciale contre les casseurs, suppression du juge d'application des peines et des remises automatiques.",
+ sante:"Réponse médicale en 48 heures, assistant médical IA pour chaque Français, dépistage des polluants éternels. Moins de 20 élèves par classe en primaire, enseignants +200 à 500 € nets par mois, brevet obligatoire pour le lycée.",
+ europe:"« États-Unis d'Europe » avec un noyau de huit à dix pays volontaires, Trésor européen, parapluie nucléaire étendu, refus du Mercosur.",
+ insti:"Une journée référendaire par an, règle d'or budgétaire dans la Constitution, collectivité unique par territoire, maire renforcé."}},
+{id:"becht",nom:"Olivier Becht",parti:"Apparenté Ensemble pour la République",famille:"centre",statut:"publie",statutTexte:"Programme publié : Le Projet France, les 5 refondations",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/500px-Olivier_Becht_2023_%28cropped%29.jpg",positions:{
+ eco:"Fonds souverain « Fonds Marianne » visant un cinquième de l'épargne nationale, baisse de 3 % de toutes les dépenses publiques sans hausse des taux d'impôt, suppression de la moitié des normes et procédures en deux ans.",
+ travail:"CDI universel garanti par l'État et portable d'un employeur à l'autre, « bouclier travail » laissant au salarié au moins 60 % de toute hausse de revenu. Retraite par points, âge de départ choisi après durée minimale, réforme soumise à référendum.",
+ ecolo:"Carburants de synthèse produits en France, près de 150 Md€ investis sur 20 ans, neutralité carbone visée dès 2045, mix nucléaire, renouvelables et stockage.",
+ immig:"Reprise du contrôle de la politique migratoire, fin de « l'immigration subie », regroupement familial limité hors UE, asile limité dans le temps et demandes déposées à l'étranger, reconduites renforcées.",
+ secu:"Grand plan de sécurité, longues détentions pour les personnes menaçant la société, centres de redressement encadrés par d'anciens militaires, 10 000 policiers supplémentaires.",
+ sante:"Médecin traitant et pharmacie à moins de 30 minutes, consultation sous 48 heures, spécialiste à moins d'une heure. Suppression de Parcoursup remplacé par une épreuve complémentaire au bac, enseignants revalorisés.",
+ europe:"Confédération européenne avec 6 à 10 pays volontaires, capitale à Strasbourg-Kehl, compétente pour défense, énergie et innovation.",
+ insti:"RIC avec signatures de 2 % des électeurs, fusion volontaire de départements en « Provinces » aux compétences élargies, 10 Md€ pour les investissements territoriaux."}},
 {id:"villepin",nom:"Dominique de Villepin",parti:"La France humaniste",famille:"centre",statut:"publie",statutTexte:"Programme publié : Réussir à nouveau, 258 propositions",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dominique_de_Villepin_%282010%29.jpg/500px-Dominique_de_Villepin_%282010%29.jpg",positions:{
- eco:"Défend un État stratège, la réindustrialisation et la justice fiscale.",
- travail:"Défend le dialogue social et une réforme des retraites concertée.",
- ecolo:"Défend une transition écologique planifiée et la souveraineté énergétique.",
- immig:"Défend une politique d'immigration maîtrisée et humaniste, fidèle à la tradition d'asile.",
- secu:"Défend l'autorité républicaine et des moyens pour la justice.",
- sante:"Défend le service public, l'hôpital et l'école de la République.",
- europe:"Défend une Europe politique et une diplomatie française indépendante, voix singulière dans le monde.",
- insti:"Défend la Ve République et un rééquilibrage en faveur du Parlement."}},
+ eco:"Déficit ramené à 2,9 % en 2031, « big bang fiscal » : suppression des niches en cinq ans, passage de plus de 400 taxes à neuf impôts, ISF rétabli dans un impôt unique sur le patrimoine, successions exonérées jusqu'à 1 M€ en ligne directe.",
+ travail:"Transfert de plus de 200 Md€ de cotisations vers une CSG élargie sur dix ans, +200 € nets par mois en moyenne annoncés. Retraites : un an de concertation puis référendum si nécessaire, système à trois étages obligatoires.",
+ ecolo:"Prix unique du carbone avec dividende climat redistribué, électricité à 95 % au prix de production du parc français, nouveau nucléaire, éolien en mer industrialisé, phytosanitaires réduits de moitié d'ici 2030.",
+ immig:"Livre blanc en un an puis loi pluriannuelle fixant des objectifs annuels par catégorie, enregistrement biométrique obligatoire, suspension de l'élargissement de l'espace Schengen.",
+ secu:"Politique pénale concentrée sur violences sexuelles, narcotrafic, délinquance des mineurs et corruption, Parquet national contre les violences faites aux femmes et aux enfants.",
+ sante:"« Bouclier sanitaire » plafonnant le reste à charge annuel selon les revenus, dépenses de prévention +50 % sur le quinquennat, maisons de santé contre les déserts médicaux. Personnels scolaires revalorisés d'au moins 10 %, objectif +20 points PISA.",
+ europe:"Europe souveraine par pactes de pays volontaires : Conseil de sécurité européen à cinq États, agence européenne d'innovation de défense, agence de souveraineté énergétique.",
+ insti:"Référendum citoyen dès 5 millions de signatures, droit de vote à 16 ans et obligation de vote, motion de défiance constructive, charte des droits sociaux dans la Constitution."}},
 {id:"retailleau",nom:"Bruno Retailleau",parti:"Les Républicains",famille:"droite",statut:"premieres",statutTexte:"Premières propositions : Mon projet pour la France",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg",positions:{
- eco:"Défend la baisse des impôts et des charges, la réduction des dépenses publiques et la liberté d'entreprendre.",
- travail:"Défend le travail, la réforme des retraites et la lutte contre l'assistanat.",
- ecolo:"Défend le nucléaire et une écologie de l'innovation, contre les contraintes jugées excessives.",
- immig:"Défend une forte restriction de l'immigration et le durcissement des conditions d'accès aux aides.",
- secu:"Défend la fermeté pénale, le soutien aux forces de l'ordre et la lutte contre le narcotrafic.",
- sante:"Défend la réforme de l'hôpital et l'autorité à l'école.",
- europe:"Défend une Europe des nations et le contrôle des frontières extérieures.",
- insti:"Défend les institutions, l'autorité de l'État et la décentralisation."}},
-{id:"lisnard",nom:"David Lisnard",parti:"Nouvelle Énergie",famille:"droite",statut:"publie",statutTexte:"Programme publié sur le site de Nouvelle Énergie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",positions:{
- eco:"Libéral assumé : baisse des impôts, réduction du poids de l'État, soutien aux entrepreneurs et aux classes moyennes.",
- travail:"Défend la liberté du travail, la réforme des retraites et la baisse des charges.",
- ecolo:"Défend une écologie de la responsabilité et de l'innovation, appuyée sur le nucléaire.",
- immig:"Défend la maîtrise de l'immigration et l'assimilation républicaine.",
- secu:"Défend l'ordre public, la fermeté pénale et le soutien aux maires et à la police municipale.",
- sante:"Défend la liberté de choix, la réforme de l'hôpital et l'autonomie des établissements scolaires.",
- europe:"Défend une Europe recentrée sur ses missions essentielles et la souveraineté des États.",
- insti:"Défend la décentralisation, la simplification et la responsabilité des élus locaux."}},
+ eco:"197 Md€ d'économies en cinq ans, déficit sous 3 % du PIB en 2031, 51 Md€ rendus aux ménages et entreprises, baisse de 30 Md€ des prélèvements sur les entreprises, 400 000 agents publics partant à la retraite non remplacés.",
+ travail:"Heures supplémentaires exonérées de cotisations, aides non contributives plafonnées à 70 % du Smic, chômage supprimé après trois refus d'offres raisonnables. Retraite dès 63 ans avec décote, taux plein à 65 ans, part de capitalisation.",
+ ecolo:"Nucléaire comme socle, huit EPR2 supplémentaires après les six premiers, fin du soutien public aux nouvelles installations éoliennes et photovoltaïques.",
+ immig:"Révision constitutionnelle ouvrant le référendum aux questions migratoires, suppression du droit du sol par référendum, cinq ans de résidence et d'activité exigés pour les prestations familiales.",
+ secu:"Référendum sur la justice pénale, peines planchers et courtes peines rétablies, encadrement strict du juge de l'application des peines, régime d'exception contre le narcotrafic.",
+ sante:"4 Md€ d'économies sur les arrêts maladie d'ici 2032. École : examen d'entrée en sixième, groupes de niveau, 1 000 établissements publics « libres », enseignants +135 à 300 € nets par mois.",
+ europe:"Maintien dans l'UE et l'euro, primauté du droit national pour les « intérêts fondamentaux », opposition à l'accord UE-Mercosur.",
+ insti:"Règle d'or budgétaire dans la Constitution par référendum, référendum de l'article 11 élargi à tout le champ de la loi, seuil du référendum d'initiative partagée abaissé à 2,5 millions de signatures."}},
+{id:"lisnard",nom:"David Lisnard",parti:"Nouvelle Énergie",famille:"droite",statut:"publie",statutTexte:"Programme publié : Le programme de Nouvelle Énergie pour 2027",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",positions:{
+ eco:"80 Md€ d'économies la première année, 200 Md€ en rythme de croisière, dépense publique sous 50 % du PIB en dix ans, baisse de 40 Md€ des impôts de production, impôt sur les sociétés à 20 %.",
+ travail:"Baisse de 120 Md€ des cotisations sociales, environ 400 € nets de plus par mois en moyenne annoncés. Retraite mixte avec capitalisation collective obligatoire, socle de répartition dès 65 ans, minimum vieillesse à 1 000 €.",
+ ecolo:"Nucléaire abondant, réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs, rémunération des services environnementaux des agriculteurs plutôt que contraintes supplémentaires.",
+ immig:"Titres de séjour divisés par huit, rétention administrative jusqu'à 24 mois, suppression de l'AME remplacée par une aide d'urgence, asile traité dans les consulats, retour sur l'accord franco-algérien de 1968.",
+ secu:"Effectifs des juridictions correctionnelles doublés, peines planchers rétablies, fin des réductions de peine automatiques, armement possible des polices municipales volontaires.",
+ sante:"Étudiants en médecine doublés d'ici 2030, suppression des ARS, maisons de santé pluridisciplinaires. Enseignants +20 % en cinq ans, libre choix de l'établissement, chefs d'établissement autonomes pour recruter.",
+ europe:"Réforme de l'UE sans la quitter, traité de démocratisation revoyant les compétences, référendum quand des règles supranationales empêchent la souveraineté, sortie de la CEDH en dernier recours.",
+ insti:"Contraintes administratives divisées par deux, référendum d'initiative populaire, décentralisation massive vers une quarantaine ou cinquantaine de provinces et le bloc communal, après référendum."}},
 {id:"bertrand",nom:"Xavier Bertrand",parti:"Nous France",famille:"droite",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/500px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",positions:{
- eco:"Défend le soutien aux entreprises et aux territoires, et la maîtrise des dépenses publiques.",
- travail:"Défend la valeur travail, la formation professionnelle et la réforme des retraites.",
- ecolo:"Défend une transition écologique pragmatique et le nucléaire.",
- immig:"Défend le contrôle de l'immigration et l'intégration républicaine.",
- secu:"Défend l'autorité de l'État et des moyens pour la sécurité.",
- sante:"Défend l'accès aux soins dans les territoires et la lutte contre les déserts médicaux.",
- europe:"Défend une Europe protectrice des frontières et des industries.",
- insti:"Défend la décentralisation et le rôle des régions."}},
-{id:"dupontaignan",nom:"Nicolas Dupont-Aignan",parti:"Debout la France",famille:"souverainiste",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg/500px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg",positions:{
- eco:"Défend le protectionnisme, la réindustrialisation et la baisse des charges pour les PME.",
- travail:"Défend la retraite à 60 ans pour les carrières longues et la préférence nationale à l'emploi.",
- ecolo:"Défend le nucléaire et la souveraineté énergétique, critique des contraintes européennes.",
- immig:"Défend l'arrêt de l'immigration de masse et la préférence nationale.",
- secu:"Défend la fermeté pénale et le soutien aux forces de l'ordre.",
- sante:"Défend l'hôpital public et la souveraineté sanitaire.",
- europe:"Souverainiste : sortie de l'euro et des traités européens actuels, Europe des nations.",
- insti:"Défend le référendum et le renforcement de la souveraineté populaire."}},
-{id:"philippot",nom:"Florian Philippot",parti:"Les Patriotes",famille:"souverainiste",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Florian_Philippot.jpg/500px-Florian_Philippot.jpg",positions:{
- eco:"Défend la sortie de l'euro, le protectionnisme et la relance par la souveraineté monétaire.",
- travail:"Défend la retraite à 60 ans et la protection des travailleurs français.",
- ecolo:"Critique des politiques climatiques européennes, défense du nucléaire.",
- immig:"Défend l'arrêt de l'immigration et la préférence nationale.",
- secu:"Défend la fermeté et la souveraineté des lois françaises.",
- sante:"Défend l'hôpital public et critique la gestion sanitaire européenne.",
- europe:"Frexit : sortie de l'Union européenne et de l'OTAN.",
- insti:"Défend le référendum d'initiative citoyenne et la souveraineté du peuple."}},
-{id:"asselineau",nom:"François Asselineau",parti:"Union populaire républicaine",famille:"souverainiste",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg",positions:{
- eco:"Défend la sortie de l'euro et la reprise du contrôle de la monnaie et du budget.",
- travail:"Défend la protection de l'emploi par la souveraineté économique.",
- ecolo:"Défend une écologie nationale, critique des normes européennes.",
- immig:"Défend le contrôle national des frontières.",
- secu:"Défend la souveraineté des lois et de la justice françaises.",
- sante:"Défend le service public de santé à la française.",
- europe:"Sortie de l'Union européenne, de l'euro et de l'OTAN, au nom de la souveraineté.",
- insti:"Défend la Constitution de 1958 et le référendum."}},
+ eco:"Orientations déclarées, sans programme publié : réduire les dépenses publiques de 20 Md€ par an pendant cinq ans sans créer de nouveaux impôts, opposition à la taxe Zucman.",
+ travail:"Âge légal de retraite repoussé si l'espérance de vie augmente, 65 ans d'ici 2032 évoqué sans curseur arrêté, étage de capitalisation obligatoire, refus de la désindexation des pensions.",
+ immig:"« Traité de Calais » européen proposé en octobre 2026 : asile instruit à la frontière, quotas migratoires annuels votés par le Parlement après révision constitutionnelle par référendum.",
+ secu:"Durcissement pénal annoncé, référendum envisagé sur les peines planchers, sans mesures chiffrées publiées.",
+ europe:"« Europe des nations » et traité européen sur l'asile proposé.",
+ insti:"Un seul mandat de cinq ans pour lui-même, puis septennat unique non renouvelable proposé par référendum, « République des territoires »."}},
+{id:"dupontaignan",nom:"Nicolas Dupont-Aignan",parti:"Debout la France",famille:"souverainiste",statut:"premieres",statutTexte:"Premières propositions : Projet 2027, livrets thématiques",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg/500px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg",positions:{
+ eco:"Environ 130 Md€ d'économies, déficit sous 3 % d'ici 2032, TVA à 0 % sur les produits de première nécessité, carburant -40 centimes par litre, 75 % de la commande publique réservée aux produits fabriqués en France.",
+ travail:"Exonération de charges pendant un an pour le premier emploi d'un jeune de moins de 26 ans, salaires +8 % jusqu'à trois Smic via baisse des cotisations, capital de 10 000 € par nouveau-né placé jusqu'à 60 ans pour la retraite.",
+ ecolo:"Nucléaire maintenu à au moins 70 % de la production électrique, sortie du marché européen de l'électricité, suppression des ZFE, interdiction des importations agricoles ne respectant pas les normes françaises.",
+ immig:"Sortie de Schengen et contrôles aux frontières avec 10 000 agents, suppression du droit du sol par référendum, naturalisation après dix ans de résidence, suppression de l'AME, regroupement familial strictement limité.",
+ secu:"10 000 policiers et gendarmes supplémentaires nets en cinq ans, 40 000 places de prison, majorité pénale abaissée à 16 ans, peines planchers pour les agressions de policiers.",
+ sante:"Arrêt des fermetures de maternités, accès garanti à un hôpital avec urgences, suppression des ARS. Suppression de Parcoursup, baccalauréat « égalitaire » rétabli.",
+ europe:"Référendum sur l'appartenance à l'UE et sortie de l'UE annoncée, refus de l'accord UE-Mercosur, sortie de l'OTAN.",
+ insti:"Référendum d'initiative citoyenne pour voter des lois."}},
+{id:"philippot",nom:"Florian Philippot",parti:"Les Patriotes",famille:"souverainiste",statut:"premieres",statutTexte:"Premières propositions : Grandes orientations pour un projet patriote",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Florian_Philippot.jpg/500px-Florian_Philippot.jpg",positions:{
+ eco:"Sortie de l'euro et nouveau franc à parité initiale 1 pour 1, sortie du marché européen de l'électricité et monopole public d'EDF rétabli, TVA carburants ramenée à 5,5 % après sortie de l'UE.",
+ travail:"Fin de l'immigration de travail et du régime des travailleurs détachés.",
+ ecolo:"Moratoire définitif sur l'éolien et démantèlement des éoliennes installées, investissement dans le nucléaire de nouvelle génération et l'hydroélectricité, circuits courts et protection animale.",
+ immig:"Sortie de Schengen et de la CEDH, contrôles permanents aux frontières, flux migratoires « extrêmement limités », dissolution de Frontex, refus du pacte migratoire européen.",
+ secu:"Peines planchers rétablies, suppression des réductions automatiques de peine, excuse de minorité seulement si le juge la motive spécialement.",
+ sante:"Suppression des ARS et du Conseil de l'ordre des médecins, centres de santé locaux, sortie de l'OMS. Moitié du temps scolaire du primaire consacrée au français, fin du collège unique dès 14 ans.",
+ europe:"Frexit par l'article 50 dès une victoire, sorties de l'euro, de Schengen, de la CEDH, de l'OTAN et de l'OMS, arrêt du soutien financier et militaire à l'Ukraine.",
+ insti:"RIC sur tout sujet, révision de la Constitution uniquement par référendum, inéligibilité à vie des élus condamnés définitivement pour corruption."}},
+{id:"asselineau",nom:"François Asselineau",parti:"Union populaire républicaine",famille:"souverainiste",statut:"nonpublie",statutTexte:"Pas de programme 2027 publié",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/500px-Fran%C3%A7ois_ASSELINEAU.jpg",positions:{
+ europe:"Déclarations de décembre 2026 centrées sur la sortie de l'UE par l'article 50, de l'euro et de l'OTAN, sans programme 2027 publié.",
+ eco:"Sortie de l'euro et monnaie nationale, contrôle des mouvements de capitaux, renationalisation de la dette avec financement possible du Trésor par la Banque de France, grand emprunt national évoqué.",
+ immig:"Rétablissement des contrôles aux frontières sur les personnes, les marchandises et les capitaux, grand référendum sur l'immigration évoqué.",
+ insti:"Référendum d'initiative citoyenne, suppression des régions, réduction du nombre de députés et sénateurs, budget de la présidence divisé par deux."}},
 {id:"lepen",nom:"Marine Le Pen",parti:"Rassemblement national",famille:"extreme-droite",statut:"premieres",statutTexte:"Plans thématiques publiés, pas de programme complet à ce stade",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg/500px-Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg",positions:{
- eco:"Défend la préférence nationale, la baisse de la TVA sur l'énergie et la protection des entreprises françaises.",
- travail:"Défend la retraite à 60 ans pour ceux qui ont commencé tôt et la priorité nationale à l'emploi.",
- ecolo:"Défend le nucléaire, critique l'éolien et les contraintes écologiques européennes.",
- immig:"Défend l'arrêt de l'immigration, la préférence nationale et le durcissement du droit d'asile.",
- secu:"Défend la fermeté pénale, la présomption de légitime défense pour les policiers et la lutte contre l'islamisme.",
- sante:"Défend l'hôpital public et la priorité d'accès aux soins pour les Français.",
- europe:"Défend une Europe des nations, la primauté du droit français et la fin de la libre circulation incontrôlée.",
- insti:"Défend le référendum, la proportionnelle et l'inscription de la préférence nationale dans la Constitution."}},
-{id:"zemmour",nom:"Éric Zemmour",parti:"Reconquête",famille:"extreme-droite",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",positions:{
- eco:"Défend la baisse des impôts, la liberté d'entreprendre et la réduction de l'État providence.",
- travail:"Défend le travail, la réforme des retraites et la fin des aides jugées incitatives à l'inactivité.",
- ecolo:"Critique l'écologie punitive, défend le nucléaire et l'indépendance énergétique.",
- immig:"Défend l'immigration zéro, la remigration et la défense de l'identité française.",
- secu:"Défend la fermeté pénale maximale et le soutien inconditionnel aux forces de l'ordre.",
- sante:"Défend la réforme de l'hôpital et la priorité nationale dans l'accès aux aides.",
- europe:"Défend la souveraineté nationale contre les institutions européennes.",
- insti:"Défend l'autorité de l'État et la primauté de la Constitution sur les traités."}},
-{id:"polony",nom:"Natacha Polony",parti:"Nous sommes la France",famille:"autre",statut:"premieres",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg",positions:{
- eco:"Défend la souveraineté économique, la réindustrialisation et la critique du libre-échange.",
- travail:"Défend la valeur travail et la protection des métiers et des savoir-faire.",
- ecolo:"Défend une écologie de la sobriété et des territoires, critique de la mondialisation.",
- immig:"Défend la maîtrise de l'immigration et l'assimilation républicaine.",
- secu:"Défend l'autorité républicaine et la laïcité.",
- sante:"Défend le service public et l'école de la transmission des savoirs.",
- europe:"Critique de l'Union européenne actuelle, défense de la souveraineté.",
- insti:"Défend les institutions républicaines et la laïcité."}},
+ eco:"Contre-budget d'octobre 2026 : 140 Md€ d'économies d'ici 2032, déficit sous 3 % en 2030, baisse nette d'impôts de 30 Md€ sur le quinquennat, TVA énergie et carburants ramenée à 5,5 %, suppression d'impôts de production.",
+ travail:"Âge légal de retraite ramené à 62 ans avec 42 annuités, départ à 60 ans après 40 annuités pour ceux ayant commencé avant 20 ans, pensions réindexées sur l'inflation, hausse de salaires de 10 % exonérée de cotisations patronales jusqu'à trois Smic.",
+ ecolo:"Nucléaire prioritaire, arrêt des projets éoliens et suppression des tarifs de rachat des énergies intermittentes, suppression des ZFE, rejet d'une écologie « punitive ».",
+ immig:"Référendum constitutionnel dès la victoire : fin du droit du sol et du regroupement familial, priorité nationale pour logements sociaux et APL, prestations de solidarité après cinq ans de travail en France, AME remplacée par une aide d'urgence vitale.",
+ europe:"Europe des nations, contribution nette de la France au budget européen fortement réduite, « stopper » le Pacte vert, aucun nouvel élargissement, pas de Frexit annoncé.",
+ insti:"Règle d'or budgétaire dans la Constitution par référendum dans les douze mois, référendum constitutionnel sur l'immigration via l'article 11.",
+ secu:"« Tolérance zéro » annoncée en octobre 2026, peines planchers pour la récidive, le trafic de stupéfiants et les violences sur forces de l'ordre et élus, sans chiffrage d'effectifs ni de places de prison à ce stade.",
+ sante:"Éducation : exclusion des élèves de plus de 16 ans auteurs de dégradations ou de menaces annoncée en octobre 2026. Volet santé 2027 non publié à ce stade."}},
+{id:"zemmour",nom:"Éric Zemmour",parti:"Reconquête",famille:"extreme-droite",statut:"premieres",statutTexte:"Premières propositions : Nos priorités pour les Français",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",positions:{
+ eco:"« Dépenser moins pour taxer moins » : suppression de la CSG sur les revenus du travail présentée comme +10 % de revenus pour les actifs, baisse de 40 centimes des taxes sur les carburants, fin des droits de succession et de l'impôt sur la fortune.",
+ travail:"Aides sociales non contributives, allocations familiales et logement social réservés aux Français. Âge légal de retraite relevé progressivement à 64 voire 65 ans d'ici 2030 selon ses déclarations, part de capitalisation introduite, sans projet détaillé publié.",
+ immig:"Arrêt de l'immigration légale et illégale, « remigration » des étrangers en situation irrégulière, délinquants et chômeurs de longue durée, suppression de l'AME, fin du regroupement familial et du droit du sol.",
+ secu:"Peines planchers, loi anti-casseurs, fin des aménagements de peine et de l'excuse de minorité, amendes prélevées sur salaires et aides sociales, 100 000 places de prison en 24 mois.",
+ sante:"Suppression des ARS et du numerus clausus, missions élargies des infirmiers et pharmaciens. Éducation : fin du collège unique, examens d'entrée en sixième et en seconde, français et mathématiques renforcés.",
+ ecolo:"Six EPR d'ici 2035 et quatorze d'ici 2045 annoncés en septembre 2026, fin des financements de l'éolien.",
+ insti:"Référendum sur la politique migratoire annoncé en novembre 2026."}},
+{id:"polony",nom:"Natacha Polony",parti:"Nous sommes la France",famille:"autre",statut:"premieres",statutTexte:"Premières propositions : 15 mesures pour changer la France",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/500px-Natacha_Polony_Cannes_2015.jpg",positions:{
+ eco:"Salaires nets +250 € par mois jusqu'à 4 500 € brut par bascule de cotisations vers une CSG élargie, fonds souverain d'au moins 400 Md€ pour l'industrie, déficit sous 3 % du PIB d'ici 2032, taxe sur les gains de l'IA et de la robotisation.",
+ travail:"Aides aux entreprises conditionnées à une production en France, gel des loyers plafonnés pendant cinq ans, désindexation des pensions supérieures à 2 500 € par mois.",
+ ecolo:"Grand Plan Eau avec réutilisation des eaux usées multipliée par dix d'ici 2030, clauses miroirs sur les importations, renationalisation d'EDF et soutien au nucléaire, taxe flottante sur les carburants.",
+ immig:"« Grand Plan immigration » pour maîtriser les flux et réussir l'intégration, méthode dite inspirée du modèle danois, distinction entre étrangers respectant les règles et ceux qui les enfreignent.",
+ secu:"Peines de prison immédiates dès la première condamnation pour violence ou narcotrafic, lutte contre la pédocriminalité et l'inceste comme grande cause du quinquennat.",
+ sante:"20 000 médecins déployés dans les déserts médicaux via un service territorial obligatoire de trois ans, 200 000 places en crèche. Écoles normales recréées, enseignants +20 % au moins, certifications nationales anonymes.",
+ europe:"Refus des politiques européennes contraires aux intérêts vitaux de la France, suspension possible de la contribution au budget européen, préférence communautaire, pas de sortie de l'UE annoncée.",
+ insti:"Référendum d'initiative citoyenne en trois formes, hors lois de finances, réforme de l'État et de l'administration territoriale annoncée."}},
 {id:"lassalle",nom:"Jean Lassalle",parti:"Résistons",famille:"autre",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jean_Lassalle_03_%28cropped%29.jpg/500px-Jean_Lassalle_03_%28cropped%29.jpg",positions:{
- eco:"Défend les territoires ruraux, l'agriculture et les petites entreprises.",
- travail:"Défend l'emploi local et la dignité du travail manuel et agricole.",
- ecolo:"Défend les paysages, la ruralité et une écologie de terrain.",
- immig:"Défend une politique d'accueil maîtrisée et l'intégration locale.",
- secu:"Défend la présence de l'État et des services publics dans les territoires.",
- sante:"Défend l'accès aux soins et le maintien des hôpitaux de proximité.",
- europe:"Critique de la bureaucratie européenne, défense des nations et des territoires.",
- insti:"Défend la démocratie de proximité et le rôle des maires."}},
-{id:"branco",nom:"Juan Branco",parti:"Les Ruches",famille:"autre",statut:"publie",statutTexte:"Programme publié : La Voie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/500px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",positions:{
- eco:"Défend la lutte contre la corruption et les privilèges, la taxation des grandes fortunes.",
- travail:"Défend les droits des travailleurs et la réduction des inégalités.",
- ecolo:"Défend une transition écologique radicale.",
- immig:"Défend les droits humains et l'accueil des exilés.",
- secu:"Dénonce les violences d'État et défend les libertés publiques.",
- sante:"Défend le service public de santé et d'éducation.",
- europe:"Critique des institutions européennes et de la diplomatie française actuelle.",
- insti:"Défend une refonte démocratique profonde, tirage au sort et démocratie directe."}},
-{id:"lalanne",nom:"Francis Lalanne",parti:"France Libre",famille:"autre",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg",positions:null},
-{id:"egger",nom:"Clara Egger",parti:"Solution démocratique",famille:"autre",statut:"publie",statutTexte:"Programme publié le 5 novembre 2026",photo:null,positions:{
- eco:"Défend une économie au service du bien commun et la lutte contre les inégalités.",
- travail:"Défend le partage du travail et la protection sociale.",
- ecolo:"Défend une transition écologique démocratique.",
- immig:"Défend l'accueil et les droits des migrants.",
- secu:"Défend la prévention et les libertés publiques.",
- sante:"Défend le service public de santé et d'éducation.",
- europe:"Défend une Europe démocratique et sociale.",
- insti:"Cœur de son projet : démocratie directe, référendum d'initiative citoyenne, assemblées citoyennes."}},
-{id:"mikolajczak",nom:"Antoine Mikolajczak",parti:"Equinoxe",famille:"autre",statut:"premieres",photo:null,positions:null},
-{id:"markovic",nom:"Mira Markovic",parti:"Parti animaliste",famille:"autre",statut:"nonpublie",photo:null,positions:{
- ecolo:"Défend les droits des animaux, la fin de l'élevage intensif et la protection du vivant."}},
-{id:"mlekuz",nom:"Manolo Mlekuz",parti:"Trajectoire",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"legendre",nom:"Jean-François Legendre",parti:"À nous maintenant",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"durif",nom:"Sylvain Durif",parti:"Sans parti",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"mathieu",nom:"Benoît Mathieu",parti:"Indépendant",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"riner",nom:"Teddy Riner",parti:"Sans parti, société civile",famille:"autre",statut:"nonpublie",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Teddy_Riner_Cannes_2016.jpg/500px-Teddy_Riner_Cannes_2016.jpg",positions:null},
-{id:"billetdoux",nom:"Augustin Billetdoux",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"cheve",nom:"Joël Chevé",parti:"La France adulte",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"collovati",nom:"Christian Collovati",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",photo:null,positions:null},
-{id:"rohou",nom:"Erwan Rohou",parti:"Mouvement écologiste indépendant",famille:"autre",statut:"nonpublie",photo:null,positions:null}
+ travail:"Déclaration d'octobre 2026, sans programme 2027 publié : rémunération légale d'un SMIC pour la personne s'occupant du foyer et de l'éducation des enfants."}},
+{id:"branco",nom:"Juan Branco",parti:"Les Ruches",famille:"autre",statut:"publie",statutTexte:"Programme publié : La Voie, programme intégral",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg/500px-2019_-_Centre_Stage_-_Day_2_VJR21625_%2849024215596%29.jpg",positions:{
+ eco:"Baisse des prélèvements sauf pour les 10 % les plus aisés, suppression de 267 taxes à faible rendement, ISF rétabli, fin des droits de succession pour 90 % des foyers, contrôle des changes et des capitaux, 75 % des marchés publics réservés aux entreprises françaises.",
+ travail:"SMIC plancher à 1 500 € net, RSA déconditionné dès 18 ans, minima sociaux fusionnés en revenu minimal universel, syndicalisation obligatoire, alignement de tous les régimes de retraite sans âge de départ fixé.",
+ ecolo:"Fin de la dépendance aux fossiles importés, construction de 14 EPR2, nationalisation de la distribution d'électricité et de l'eau, interdiction en cinq ans des pesticides CMR de catégorie 1, suppression des ZFE.",
+ immig:"Régularisation des sans-papiers selon des critères d'intégration avec obligations de « service à la nation », asile traité dans les consulats, attractivité pour les étrangers très qualifiés, doublement des douaniers.",
+ secu:"Police de proximité, suppression des BAC et dissolution des BRAV-M, récépissé de contrôle d'identité, référendum entre dépénalisation des drogues et justice d'exception anti-narcotrafic, arrêt des livraisons d'armes à l'Ukraine.",
+ sante:"Sécurité sociale intégrale sans complémentaires, reste à charge plafonné, régulation de l'installation des médecins. École recentrée sur les fondamentaux, fin de Parcoursup, universités gratuites, budgets de recherche +30 %.",
+ europe:"Référendum sur la sortie de l'UE, de l'euro, du Conseil de l'Europe et de Schengen, création d'une « Union des peuples européens », blocage des traités de libre-échange, intégration aux BRICS.",
+ insti:"Mesures de rupture par référendum dans les six mois, RIC en toutes matières, élus révocables et mandat impératif, suppression du poste de Premier ministre, assemblée constituante un tiers tirée au sort, suppression du 49.3, vote obligatoire."}},
+{id:"lalanne",nom:"Francis Lalanne",parti:"France Libre",famille:"autre",statut:"publie",statutTexte:"Programme publié : Le Projet 2027, nos propositions",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Lalanne_2021_%28cropped%29.jpg/500px-Lalanne_2021_%28cropped%29.jpg",positions:{
+ eco:"Baisse radicale des impôts et des taxes sur les carburants, gratuité des transports publics, baisse drastique des charges pour TPE, PME et artisans, nationalisation des entreprises à vocation sociale, salaire des élus aligné sur le salaire moyen.",
+ ecolo:"Souveraineté alimentaire, refonte agricole sur les revendications des petits exploitants, liberté de cultiver et d'élever pour se nourrir.",
+ secu:"Refonte de la justice sur l'indépendance et la séparation des pouvoirs, effectifs renforcés contre la pédocriminalité et les trafics, caméras consultables par huissiers dans les audiences et sur les policiers en intervention.",
+ sante:"Fin du pass et des obligations médicales, interdiction constitutionnelle de discrimination selon le statut médical. Éducation des enfants par la famille, État limité à l'instruction.",
+ europe:"Frexit organisé, sortie de l'OTAN, retour au franc et reprise en main de la Banque de France, retrait des troupes françaises des territoires en guerre, amitié franco-russe via les BRICS.",
+ insti:"RIC en toutes matières dans la Constitution, assemblée constituante, transparence des décisions gouvernementales, blocage des lobbys, liberté d'expression totale par abrogation des « lois liberticides »."}},
+{id:"egger",nom:"Clara Egger",parti:"Solution démocratique",famille:"autre",statut:"publie",statutTexte:"Programme publié le 5 novembre 2026 : Solution démocratique",photo:null,positions:{
+ eco:"Budget annuel soumis à référendum, aucun déficit sans consentement explicite des électeurs, possibilité pour les citoyens de proposer un budget alternatif, stabilité des lois pour travailleurs et entrepreneurs.",
+ travail:"Grandes réformes des retraites expliquées et soumises à référendum, sans âge ni durée de cotisation fixés, enquête publique sur les régimes spéciaux des hauts fonctionnaires et responsables politiques.",
+ ecolo:"Respect de l'Accord de Paris, bilans des politiques environnementales, référendum sur les grandes politiques environnementales et sur la place du nucléaire, sans prise de position présidentielle.",
+ immig:"Bilan de trente ans de politiques migratoires la première année, référendum sur les grandes décisions migratoires si assez de Français le demandent, accueil respectueux des personnes installées légalement.",
+ secu:"Sécurité laissée au gouvernement responsable devant le Parlement, confiance citoyens-police-gendarmerie-armée, article 16 réservé aux menaces graves et immédiates, validation citoyenne des mesures d'urgence.",
+ sante:"Accès aux soins garanti, bilans publics réguliers, référendum sur les grandes décisions de santé. Éducation évaluée sur son efficacité, comparaisons internationales, commission sur les modèles universitaires étrangers.",
+ europe:"Aucun traité engageant durablement la France ratifié sans accord des Français, négociation de clauses de retrait, respect d'un éventuel vote de sortie de l'UE.",
+ insti:"RIC constituant dans la Constitution, seuil de 700 000 signatures en 18 mois, référendum obligatoire sur toute révision constitutionnelle, opposition au 49.3 sauf urgence exceptionnelle."}},
+{id:"mikolajczak",nom:"Antoine Mikolajczak",parti:"Equinoxe",famille:"autre",statut:"premieres",statutTexte:"Premières propositions : Renouer avec notre avenir, programme synthétique",photo:null,positions:{
+ eco:"Relocalisation des productions agricoles et industrielles, protection des secteurs stratégiques, commande publique privilégiant la souveraineté, aides aux entreprises conditionnées, prix minimum d'importation, financement par l'épargne et une Caisse nationale de la transition énergétique.",
+ ecolo:"Chambre citoyenne pour l'écologie, 150 citoyens tirés au sort avec droit de veto suspensif, contribution carbone redistributive, économie de sobriété et circulaire, « en finir avec la démesure ».",
+ sante:"Prévention d'abord : environnement sain, alimentation de qualité, activité physique, accès aux soins de proximité. « Heure du territoire » à l'école, pôle universitaire et de formation dans chaque « pays » à l'horizon 2040.",
+ insti:"Remplacement des départements par 350 « pays » bassins de vie, assemblées de pays élues à la proportionnelle avec citoyens tirés au sort, mandat présidentiel unique de sept ans, limite de deux mandats par fonction.",
+ travail:"Formation et compétences dans les secteurs vitaux ou stratégiques, attention à la pénibilité des métiers essentiels dans les règles de retraite, réforme des retraites annoncée mais non publiée."}},
+{id:"markovic",nom:"Mira Markovic",parti:"Parti animaliste",famille:"autre",statut:"nonpublie",statutTexte:"Pas de programme présidentiel publié : communiqué de candidature",photo:null,positions:{
+ ecolo:"Candidature monothématique protection animale : ministère indépendant de la Condition animale, sortie de l'élevage intensif, fin de la chasse et de la corrida, intégration des animaux aux plans de secours ORSEC.",
+ insti:"Création d'un ministère indépendant de la Condition animale.",
+ eco:"Suppression des subventions à l'élevage, à la pêche et à la chasse, crédit d'impôt pour la stérilisation et l'identification des animaux de compagnie.",
+ secu:"Intégration des animaux aux plans de secours ORSEC et fonds national d'urgence pour les animaux.",
+ sante:"Nutri-Score obligatoire sur tous les produits, sans exemption.",
+ europe:"Réinscription de la révision européenne de la législation sur le bien-être animal."}},
+{id:"mlekuz",nom:"Manolo Mlekuz",parti:"Trajectoire",famille:"autre",statut:"publie",statutTexte:"Programme publié : Trajectoire, refonte institutionnelle",photo:null,positions:{
+ insti:"Référendum d'initiative constituante couplé au premier tour des législatives, assemblée constituante tirée au sort, États généraux de la démocratie, référendum constituant en décembre 2028, VIe République le 1er janvier 2029, démission de la présidence une fois le processus terminé."}},
+{id:"legendre",nom:"Jean-François Legendre",parti:"À nous maintenant",famille:"autre",statut:"publie",statutTexte:"Programme publié : manifeste 64 %, alternative citoyenne",photo:null,positions:{
+ eco:"Budgets à l'équilibre, emprunt public réservé à l'investissement, réduction des niches fiscales et des aides aux entreprises, lutte contre la spéculation et l'optimisation fiscale, relocalisation de productions stratégiques.",
+ travail:"Ajustement équitable des prestations sociales, prélèvements ou montant des retraites dans l'effort budgétaire, sans paramètre précis.",
+ ecolo:"Réduction des produits phytosanitaires, reboisement et désimperméabilisation, réparation et recyclage, nucléaire maintenu au centre de la production électrique, opposition à la privatisation des barrages et au Mercosur.",
+ immig:"Retour dans leur pays des personnes sans titre de séjour, encadrement de l'aide médicale et du regroupement familial.",
+ secu:"Durcissement des peines et application stricte des sanctions, opposition à une économie de guerre, exploration de drones militaires.",
+ sante:"Réduction des remboursements d'actes médicaux et médicaments dans l'effort budgétaire. Éducation : activités pratiques, alimentation saine, prévention des addictions, enseignants associés à la réforme.",
+ europe:"Renégociation des règles européennes jugées nuisibles aux États membres, contestation du Mercosur, préférence locale.",
+ insti:"Référendums d'initiative citoyenne et gouvernementale, assemblée citoyenne, vote en ligne pour les consultations, maires au rôle central."}},
+{id:"durif",nom:"Sylvain Durif",parti:"Sans parti",famille:"autre",statut:"nonpublie",statutTexte:"Pas de programme recensé par les observatoires",photo:null,positions:null},
+{id:"mathieu",nom:"Benoît Mathieu",parti:"Indépendant",famille:"autre",statut:"publie",statutTexte:"Programme publié : tirage au sort, RIC, nouvelle Constitution",photo:null,positions:{
+ insti:"Présidence de transition : boîtes à idées dans toutes les mairies, nouvelle Constitution rédigée par 500 citoyens tirés au sort, neuf mois de délibération en douze sessions, référendum article 11 au début et à la fin du processus."}},
+{id:"riner",nom:"Teddy Riner",parti:"Sans parti, société civile",famille:"autre",statut:"nonpublie",statutTexte:"Pas de programme publié : 10 engagements prioritaires, 30 novembre 2026",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Teddy_Riner_Cannes_2016.jpg/500px-Teddy_Riner_Cannes_2016.jpg",positions:{
+ eco:"Stabiliser puis réduire la dette en dépensant moins et en investissant mieux, baisser les charges sur les salaires plutôt que relever le SMIC, simplification administrative, endettement principalement auprès des Français.",
+ travail:"« Récompenser l'effort », augmenter le salaire net en réduisant l'écart brut-net, positions déclarées plutôt favorables à une hausse du temps de travail et à une part de capitalisation dans les retraites, sans paramètre.",
+ ecolo:"Transition écologique comme opportunité pour les industries, les emplois et les territoires, sans laisser personne de côté, sans mesure précise publiée.",
+ secu:"Garantir la sécurité de tous, affirmer l'autorité, donner à la justice les moyens de son efficacité, construction de nouvelles places de prison.",
+ sante:"En finir avec les déserts médicaux, simplifier l'accès aux soins, réinvestir dans les hôpitaux. Réinvestir dans l'enseignement, valoriser les professeurs, préparer les jeunes aux métiers de demain.",
+ europe:"Renforcer la voix de la France dans les institutions européennes, transparence financière sur le soutien à l'Ukraine et proposition de demander aux Français s'il faut continuer le soutien financier et militaire.",
+ insti:"Simplifier et diminuer le nombre de règles, sans réforme institutionnelle détaillée publiée."}},
+{id:"billetdoux",nom:"Augustin Billetdoux",parti:"Sans parti déclaré",famille:"autre",statut:"nonpublie",statutTexte:"Pas de programme publié : déclaration de candidature",photo:null,positions:{
+ eco:"« Capitalisme de service public », remise à plat de la fiscalité et des aides aux entreprises dès le début du mandat, aides publiques conditionnées aux pratiques des entreprises, ISF climatique, révision des tranches et de la fiscalité des successions.",
+ ecolo:"Planification écologique fixée par l'État avec liberté des moyens, protectionnisme environnemental, conditionnalité des subventions agricoles, interdiction de certaines publicités."}},
+{id:"cheve",nom:"Joël Chevé",parti:"La France adulte",famille:"autre",statut:"publie",statutTexte:"Programme publié : la Remontée Citoyenne",photo:null,positions:{
+ secu:"Rétrocontrôle citoyen de la force publique : signalement d'excès ou d'abus déclenchant vérification.",
+ insti:"« Remontée Citoyenne » : canal public unifié avec droit permanent de saisine en sept types de requêtes, réponse motivée et traçable obligatoire, expérimentation en 2028 sur environ 10 % de la population, inscription constitutionnelle envisagée en 2030."}},
+{id:"collovati",nom:"Christian Collovati",parti:"Sans parti déclaré",famille:"autre",statut:"publie",statutTexte:"Programme publié : Le peuple français d'abord",photo:null,positions:{
+ eco:"Baisse des impôts pour tous selon les économies réalisées, pas de retour de l'ISF, commandes publiques réservées aux produits français, suppression des subventions aux associations, à la presse et aux entreprises, baisse des loyers de 30 %, suppression de la loi SRU.",
+ travail:"Fin des 35 heures et retour aux 39 heures, baisse des cotisations. Retraites sans âge de départ, 172 trimestres pour une pension nominale, décote en cas de départ anticipé, complément par capitalisation individuelle.",
+ ecolo:"Fin des néonicotinoïdes et contrôle des produits importés, végétalisation des villes, pas de taxes supplémentaires sur les carburants, suppression des subventions aux éoliennes, souveraineté alimentaire.",
+ immig:"Immigration « proche de 0 », contrôles aux frontières, fin du regroupement familial et du droit d'asile, suppression de l'AME, prestations sociales réservées aux Français.",
+ secu:"Référendum sur le rétablissement de la peine de mort pour les crimes de sang, enfermement des trafiquants de drogue en attente de jugement, casseurs remboursant les dégâts et perdant leurs droits sociaux, interdiction des signes religieux dans l'espace public.",
+ sante:"Médecins diplômés orientés vers les déserts médicaux sous peine de rembourser leur scolarité, suppression des ARS. Dictée quotidienne et sport dès le primaire, exclusion de 10 jours en cas de mauvais comportement, interdiction du téléphone portable à l'école.",
+ europe:"Suspension de tous les traités et décisions de l'UE jusqu'à fin 2027, sortie du marché européen de l'électricité, suspension des accords type Mercosur.",
+ insti:"Suppression ou mise en sommeil d'agences après audit, réduction du nombre de députés et sénateurs, modification de la Constitution par référendum sur la peine de mort."}},
+{id:"rohou",nom:"Erwan Rohou",parti:"Mouvement écologiste indépendant",famille:"autre",statut:"publie",statutTexte:"Programme publié : Le projet politique du MEI pour 2027",photo:null,positions:{
+ eco:"Relocalisation des productions essentielles, soutien aux TPE et PME, valorisation des métiers manuels et techniques, économie de la réparation et de la durée, maîtrise des finances publiques, refus d'une croissance matérielle indéfinie.",
+ travail:"Formation tout au long de la vie, retraites par répartition préservées avec règles tenant compte de la durée de cotisation, des situations individuelles et de l'équilibre financier, sans âge fixé.",
+ ecolo:"Protection du vivant comme condition préalable, Défenseur de l'Environnement, restauration des milieux naturels, sobriété et efficacité énergétiques, renouvelables de proximité, nucléaire admis comme production pilotable décarbonée sous sûreté absolue, priorité au ferroviaire du quotidien.",
+ sante:"Accès aux soins pour tous sur tout le territoire, alimentation de qualité, éducation contre la reproduction des inégalités, logement digne garanti, missions d'intérêt général pour les jeunes.",
+ europe:"Europe politique et autonomie stratégique européenne, coopération internationale fondée sur le droit, ONU renforcée, résilience alimentaire, énergétique et industrielle.",
+ insti:"Représentation plus proportionnelle, RIC encadré, participation des habitants aux décisions locales, transparence de la vie publique, usagers associés à la gouvernance des organismes sociaux."}}
 ];
 </script>
 <script>
@@ -1298,36 +1372,36 @@ const CANDIDATS=[
 const PROPOSITIONS=[
 {theme:"eco",texte:"Taxer beaucoup plus les très hauts revenus et les grandes fortunes pour financer les services publics.",axe:-3,proches:["melenchon","arthaud","kazib","roussel","branco"]},
 {theme:"eco",texte:"Baisser les impôts et les charges des entreprises pour créer de l'emploi.",axe:2,proches:["lisnard","retailleau","zemmour","philippe","attal"]},
-{theme:"eco",texte:"Protéger l'industrie française par des barrières douanières, même si certains prix augmentent.",axe:2,proches:["dupontaignan","philippot","lepen","polony","asselineau"]},
-{theme:"eco",texte:"Investir massivement dans l'innovation et les entreprises, en gardant les finances publiques sous contrôle.",axe:0,proches:["attal","philippe","glucksmann","villepin","bertrand"]},
-{theme:"travail",texte:"Retraite à 60 ans pour tout le monde, financée par les cotisations et les hauts revenus.",axe:-3,proches:["melenchon","arthaud","kazib","roussel","philippot"]},
-{theme:"travail",texte:"Travailler plus longtemps est nécessaire pour financer les retraites.",axe:2,proches:["philippe","attal","retailleau","lisnard","zemmour"]},
-{theme:"travail",texte:"Augmenter fortement le Smic et les bas salaires, quitte à contraindre les entreprises.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","batho"]},
+{theme:"eco",texte:"Protéger l'industrie française par des barrières douanières, même si certains prix augmentent.",axe:2,proches:["dupontaignan","branco","polony","lalanne"]},
+{theme:"eco",texte:"Investir massivement dans l'innovation et les entreprises, en gardant les finances publiques sous contrôle.",axe:0,proches:["attal","philippe","glucksmann","villepin","becht"]},
+{theme:"travail",texte:"Retraite à 60 ans pour tout le monde, financée par les cotisations et les hauts revenus.",axe:-3,proches:["melenchon","roussel","labib"]},
+{theme:"travail",texte:"Travailler plus longtemps est nécessaire pour financer les retraites.",axe:2,proches:["philippe","retailleau","lisnard"]},
+{theme:"travail",texte:"Augmenter fortement le Smic et les bas salaires, quitte à contraindre les entreprises.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","labib"]},
 {theme:"travail",texte:"Priorité d'emploi aux Français plutôt qu'aux étrangers.",axe:3,proches:["lepen","zemmour","dupontaignan"]},
-{theme:"ecolo",texte:"Sortir vite des énergies fossiles, même si ça change nos modes de vie.",axe:-2,proches:["batho","glucksmann","melenchon","egger","branco"]},
+{theme:"ecolo",texte:"Sortir vite des énergies fossiles, même si ça change nos modes de vie.",axe:-2,proches:["batho","glucksmann","melenchon","branco"]},
 {theme:"ecolo",texte:"Le nucléaire est indispensable pour une électricité propre et pas chère.",axe:1,proches:["roussel","philippe","attal","retailleau","lisnard","lepen","dupontaignan"]},
-{theme:"ecolo",texte:"Stop aux contraintes écologiques qui pénalisent les automobilistes et les agriculteurs.",axe:3,proches:["zemmour","lepen","philippot","dupontaignan"]},
-{theme:"ecolo",texte:"Protéger les animaux et mettre fin à l'élevage intensif.",axe:-1,proches:["markovic","batho","egger"]},
-{theme:"immig",texte:"Accueillir dignement les migrants et régulariser les sans-papiers.",axe:-3,proches:["melenchon","arthaud","kazib","batho","branco","egger"]},
+{theme:"ecolo",texte:"Stop aux contraintes écologiques qui pénalisent les automobilistes et les agriculteurs.",axe:3,proches:["lepen","philippot","dupontaignan","collovati"]},
+{theme:"ecolo",texte:"Protéger les animaux et mettre fin à l'élevage intensif.",axe:-1,proches:["markovic","batho","philippot"]},
+{theme:"immig",texte:"Accueillir dignement les migrants et régulariser les sans-papiers.",axe:-3,proches:["melenchon","arthaud","kazib","labib"]},
 {theme:"immig",texte:"Réduire fortement l'immigration et durcir l'accès aux aides sociales.",axe:3,proches:["lepen","zemmour","retailleau","dupontaignan","philippot"]},
-{theme:"immig",texte:"Immigration contrôlée, intégration exigeante par la langue et le travail.",axe:1,proches:["philippe","attal","bertrand","lisnard","villepin","polony"]},
-{theme:"immig",texte:"Politique d'asile européenne commune, dans le respect des droits humains.",axe:-1,proches:["glucksmann","villepin","batho"]},
-{theme:"secu",texte:"Peines plus lourdes et tolérance zéro face à la délinquance.",axe:3,proches:["zemmour","lepen","retailleau","attal"]},
-{theme:"secu",texte:"Priorité à la prévention, à l'éducation et à la police de proximité.",axe:-2,proches:["glucksmann","melenchon","batho","egger"]},
-{theme:"secu",texte:"Dénoncer les violences policières et refonder la police.",axe:-3,proches:["melenchon","kazib","arthaud","branco"]},
-{theme:"secu",texte:"Plus de moyens pour la justice et les forces de l'ordre, dans le respect de l'État de droit.",axe:0,proches:["villepin","philippe","bertrand","glucksmann","lassalle"]},
+{theme:"immig",texte:"Immigration contrôlée, intégration exigeante par la langue et le travail.",axe:1,proches:["philippe","attal","lisnard","villepin","polony","becht"]},
+{theme:"immig",texte:"Politique d'asile européenne commune, dans le respect des droits humains.",axe:-1,proches:["glucksmann"]},
+{theme:"secu",texte:"Peines plus lourdes et tolérance zéro face à la délinquance.",axe:3,proches:["zemmour","retailleau","attal","dupontaignan"]},
+{theme:"secu",texte:"Priorité à la prévention, à l'éducation et à la police de proximité.",axe:-2,proches:["melenchon","branco"]},
+{theme:"secu",texte:"Dénoncer les violences policières et refonder la police.",axe:-3,proches:["melenchon","kazib","branco","mlekuz"]},
+{theme:"secu",texte:"Plus de moyens pour la justice et les forces de l'ordre, dans le respect de l'État de droit.",axe:0,proches:["villepin","philippe","becht","riner"]},
 {theme:"sante",texte:"Recruter massivement soignants et enseignants, hôpital et école 100 % publics.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","batho"]},
 {theme:"sante",texte:"Réformer l'hôpital et l'école avec plus d'autonomie et d'évaluation.",axe:1,proches:["philippe","attal","lisnard","retailleau"]},
-{theme:"sante",texte:"Lutter contre les déserts médicaux et garder les hôpitaux de proximité.",axe:0,proches:["bertrand","lassalle","villepin","roussel"]},
+{theme:"sante",texte:"Lutter contre les déserts médicaux et garder les hôpitaux de proximité.",axe:0,proches:["villepin","roussel","dupontaignan","polony","riner"]},
 {theme:"sante",texte:"Priorité d'accès aux soins et aux aides pour les Français.",axe:3,proches:["lepen","zemmour","dupontaignan"]},
-{theme:"europe",texte:"Sortir de l'Union européenne et de l'euro pour retrouver notre souveraineté.",axe:3,proches:["philippot","asselineau","dupontaignan"]},
-{theme:"europe",texte:"Une Europe plus forte : défense commune, soutien à l'Ukraine, règles communes.",axe:-1,proches:["glucksmann","attal","philippe","villepin"]},
+{theme:"europe",texte:"Sortir de l'Union européenne et de l'euro pour retrouver notre souveraineté.",axe:3,proches:["philippot","asselineau","dupontaignan","branco","lalanne"]},
+{theme:"europe",texte:"Une Europe plus forte : défense commune, soutien à l'Ukraine, règles communes.",axe:-1,proches:["glucksmann","attal","becht","villepin"]},
 {theme:"europe",texte:"Désobéir aux règles européennes quand elles empêchent d'appliquer le programme voté.",axe:-3,proches:["melenchon","kazib","roussel"]},
-{theme:"europe",texte:"Europe des nations : moins de Bruxelles, plus de décisions nationales.",axe:2,proches:["lepen","retailleau","lisnard","polony","zemmour"]},
-{theme:"insti",texte:"Référendum d'initiative citoyenne : les citoyens proposent et votent des lois.",axe:-1,proches:["melenchon","philippot","egger","branco","batho"]},
-{theme:"insti",texte:"Garder la Ve République, mais décentraliser vers les maires et les régions.",axe:1,proches:["lisnard","bertrand","philippe","lassalle","retailleau"]},
+{theme:"europe",texte:"Europe des nations : moins de Bruxelles, plus de décisions nationales.",axe:2,proches:["lepen","retailleau","lisnard","polony"]},
+{theme:"insti",texte:"Référendum d'initiative citoyenne : les citoyens proposent et votent des lois.",axe:-1,proches:["melenchon","philippot","egger","branco","lalanne","becht"]},
+{theme:"insti",texte:"Garder la Ve République, mais décentraliser vers les maires et les régions.",axe:1,proches:["lisnard","philippe","retailleau"]},
 {theme:"insti",texte:"VIe République : nouvelle Constitution écrite par les citoyens.",axe:-3,proches:["melenchon","kazib","branco"]},
-{theme:"insti",texte:"Proportionnelle aux législatives pour que chaque voix compte.",axe:-1,proches:["glucksmann","roussel","lepen","villepin"]}
+{theme:"insti",texte:"Proportionnelle aux législatives pour que chaque voix compte.",axe:-1,proches:["glucksmann","melenchon","rohou"]}
 ];
 const TENDANCES=[
  {max:-2.1,nom:"Gauche radicale",texte:"Tu veux changer le système en profondeur : redistribution forte, services publics, rupture avec les règles actuelles."},
@@ -1460,7 +1534,7 @@ function afficherEcran(focusTitre){
     +'<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="'+THEMATIQUES.length+'" aria-valuenow="'+(ecran+1)+'" aria-label="Progression du test"><div class="progress-in" style="width:'+((ecran+1)/THEMATIQUES.length*100)+'%"></div></div>'
     +jaugeLiveHTML()
     +'<h3 class="theme-titre" tabindex="-1" id="titre-ecran">'+t.nom+'</h3>'
-    +'<p class="consigne">Clique tous les choix qui te parlent sur ce sujet : plusieurs choix cliquables en même temps, ou aucun si rien ne te convainc, tu peux passer.</p>'
+    +'<p class="consigne">Plusieurs choix possibles sur ce thème, coche tout ce qui te parle : tous les choix cliquables en même temps, ou aucun si rien ne te convainc, tu peux passer.</p>'
     +'<p class="compteur-theme" id="compteur-theme" aria-live="polite"></p>'
     +'<div class="cartes-choix" role="group" aria-label="Propositions : '+t.nom+'">'
     +props.map(x=>'<button type="button" class="carte-choix" data-idx="'+x.idx+'" aria-pressed="'+choix.has(x.idx)+'"><span class="tag-choisi" aria-hidden="true">Choisi</span><span class="coche" aria-hidden="true"></span><span>'+x.p.texte+'</span></button>').join("")
@@ -1569,7 +1643,7 @@ function afficherResultats(){
   const textePartage="Mon orientation politique selon Cap 2027 : "+tendance.nom+". "
     +"Les candidats qui pourraient me correspondre : "+top5.map(r=>r.cand.nom+" ("+r.pct+" %)").join(", ")+". "
     +"Fais le test, thème par thème : https://xavlagrange.github.io/cap-2027/#test";
-  zoneResultats.innerHTML=entete+noteLimite
+  zoneResultats.innerHTML=entete+'<p class="compteur-diagnostics resultat-compteur" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics d\'orientation réalisés</span>, le tien compris</span></p>'+noteLimite
     +'<h3 class="bloc-titre">1. Ton orientation politique</h3>'
     +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ton orientation politique</span>'
     +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
@@ -1614,9 +1688,60 @@ function afficherResultats(){
       catch(e2){retour.textContent=textePartage;}
     }
   });
+  afficherCompteur();
+  compterDiagnostic([...choix].sort((a,b)=>a-b).join("-"));
   zoneResultats.scrollIntoView({behavior:"smooth",block:"start"});
   const tr=document.getElementById("titre-resultats");if(tr)tr.focus({preventScroll:true});
 }
+
+/* ===== Compteur anonyme de diagnostics (Abacus, sans cle) =====
+   Lecture au chargement, increment une seule fois par diagnostic termine.
+   Aucune reponse n'est envoyee : seule une requete GET d'increment part.
+   Repli local si le service ne repond pas. */
+const COMPTEUR_BASE="https://abacus.jasoncameron.dev";
+const COMPTEUR_NS="xavlagrange.github.io";
+const COMPTEUR_CLE="cap2027-diagnostics";
+let compteurValeur=null,compteurLocal=false;
+function afficherCompteur(){
+  document.querySelectorAll("[data-compteur-valeur]").forEach(el=>{
+    el.textContent=compteurValeur===null?"…":compteurValeur.toLocaleString("fr-FR");
+  });
+  document.querySelectorAll("[data-compteur-libelle]").forEach(el=>{
+    el.textContent=compteurLocal?"diagnostics réalisés sur cet appareil":"diagnostics d'orientation réalisés";
+  });
+}
+async function lireCompteur(){
+  try{
+    const r=await fetch(COMPTEUR_BASE+"/get/"+COMPTEUR_NS+"/"+COMPTEUR_CLE,{cache:"no-store"});
+    if(r.status===404){compteurValeur=0;compteurLocal=false;afficherCompteur();return;}
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    compteurValeur=Number(d.value)||0;compteurLocal=false;
+  }catch(e){
+    compteurLocal=true;
+    try{compteurValeur=Number(localStorage.getItem("cap2027-diagnostics-locaux")||0);}catch(err){compteurValeur=0;}
+  }
+  afficherCompteur();
+}
+const diagnosticsComptes=new Set();
+async function compterDiagnostic(signature){
+  if(diagnosticsComptes.has(signature))return;
+  diagnosticsComptes.add(signature);
+  try{
+    const r=await fetch(COMPTEUR_BASE+"/hit/"+COMPTEUR_NS+"/"+COMPTEUR_CLE,{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    compteurValeur=Number(d.value)||compteurValeur;compteurLocal=false;
+  }catch(e){
+    compteurLocal=true;
+    try{
+      compteurValeur=Number(localStorage.getItem("cap2027-diagnostics-locaux")||0)+1;
+      localStorage.setItem("cap2027-diagnostics-locaux",String(compteurValeur));
+    }catch(err){compteurValeur=(compteurValeur||0)+1;}
+  }
+  afficherCompteur();
+}
+lireCompteur();
 afficherEcran(false);
 
 /* ===== Apparitions au scroll, compteurs et jauges promesses ===== */
@@ -1685,6 +1810,13 @@ const boutonHaut=document.getElementById("retour-haut");
 addEventListener("scroll",()=>{
   boutonHaut.classList.toggle("visible",scrollY>700);
 },{passive:true});
+/* Masquer le retour en haut pendant le test et sur les resultats,
+   pour ne jamais recouvrir cartes, barres ou boutons a droite. */
+const observateurTest=new IntersectionObserver(entrees=>{
+  const actif=entrees.some(en=>en.isIntersecting);
+  document.body.classList.toggle("test-actif",actif);
+},{rootMargin:"-15% 0px -15% 0px"});
+[wizard,zoneResultats].forEach(el=>{if(el)observateurTest.observe(el)});
 boutonHaut.addEventListener("click",()=>{
   scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 });
