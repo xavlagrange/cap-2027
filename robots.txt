@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xavlagrange.github.io/cap-2027/sitemap.xml
