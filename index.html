@@ -677,6 +677,34 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 .faq p{color:#D8D2E8;padding:0 0 16px}
 @media(max-width:980px){.marche-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.marche-grid,.pas-fait ul,.explication-calcul ul{grid-template-columns:minmax(0,1fr)}.pas-fait,.explication-calcul{padding:20px}}
+
+/* ===== Corrections passe de vérification mobile 1 ===== */
+/* 1. Hero : halo jaune repoussé hors zone de texte, atténué.
+      Cause : radial jaune centré sous le titre en mobile. */
+.hero{background:
+  radial-gradient(340px 340px at 118% -16%,rgba(255,197,49,.20),transparent 65%),
+  radial-gradient(460px 460px at -14% 34%,rgba(139,92,246,.48),transparent 65%),
+  radial-gradient(320px 320px at 82% 112%,rgba(184,230,46,.24),transparent 65%),var(--encre)}
+.hero-grid{position:relative;z-index:1}
+.hero h1,.hero .lead{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+/* 2. Badge orientation : texte encre sur jaune, aucun chevauchement.
+      Cause : couleur blanche héritée de .resultat-hero + animation flottante. */
+.resultat-hero .sticker{color:var(--encre);animation:none;transform:rotate(-1deg);
+  display:inline-block;margin-bottom:14px;position:relative;z-index:1}
+.resultat-hero h3{margin-top:2px}
+/* 4. Cartes comparateur : hauteur au contenu, alignées en haut. */
+.candidats{align-items:start;grid-auto-rows:auto}
+.cand{align-self:start;height:auto;justify-content:flex-start}
+/* 5. Retour en haut discret, ne masque pas le contenu. */
+#retour-haut{width:44px;height:44px;right:14px;bottom:14px;font-size:1.1rem}
+#retour-haut.visible{opacity:.82}
+#retour-haut:hover,#retour-haut:focus-visible{opacity:1}
+@media(max-width:760px){#retour-haut{width:44px;height:44px;right:12px;bottom:12px}}
+/* 6. FAQ libellée explicitement */
+.faq .eyebrow{justify-self:start;border:2px solid var(--lime)}
+/* 7. Ancre Comment ça marche sous l'en-tête collant */
+#comment-marche{scroll-margin-top:96px}
+@media(max-width:760px){#comment-marche{scroll-margin-top:84px}}
 </style>
 </head>
 <body>
@@ -703,7 +731,7 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <span class="sticker st-jaune">Zéro langue de bois</span>
       <span class="sticker st-rose">Fait pour les 18-30 ans</span>
     </div>
-    <h1><span class="mot">Tu ne sais pas</span> <span class="mot">où tu te situes</span> <span class="mot surligne">politiquement</span> <span class="mot">?</span></h1>
+    <h1><span class="mot">Tu ne sais pas</span> <span class="mot">où tu te situes</span> <span class="mot surligne">politiquement&nbsp;?</span></h1>
     <p class="lead">Coche tes idées, découvre ta tendance, puis les candidats qui correspondent à ta position. Cap 2027 t'aide d'abord à <b>situer ta position politique</b>, ensuite à <b>découvrir les choix de vote possibles dans cette position</b>, parmi les 35 candidats déclarés pour 2027. Et pour décider en connaissance de cause : ce que les présidents d'avant ont vraiment fait de leurs promesses, et comment l'État fonctionne. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
     <div class="btns">
       <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
@@ -989,8 +1017,9 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <a class="btn btn-lime" href="mailto:xav.lagrange@gmail.com?subject=Cap%202027%20%3A%20signaler%20une%20erreur&body=Bonjour%2C%0A%0AJe%20signale%20une%20erreur%20sur%20Cap%202027%20%3A%0A%0APage%20ou%20candidat%20concern%C3%A9%20%3A%0AErreur%20constat%C3%A9e%20%3A%0ASource%20qui%20le%20prouve%20%3A%0A">Signaler une erreur</a>
     </div>
 
-    <div class="faq">
-      <h3>Questions fréquentes</h3>
+    <div class="faq" id="faq">
+      <span class="eyebrow">FAQ</span>
+      <h3>FAQ, tes questions</h3>
       <details><summary>C'est quoi, une orientation politique ?</summary><p>C'est la famille d'idées dont tu es le plus proche : plutôt pour plus de redistribution et de services publics, plutôt pour moins d'impôts et plus d'ordre, plutôt au centre… Ce n'est pas une étiquette définitive ni une carte de parti. Tes idées peuvent mélanger plusieurs familles selon les sujets, et c'est normal.</p></details>
       <details><summary>Pourquoi plusieurs candidats dans ma tendance ?</summary><p>Parce qu'une même tendance compte souvent plusieurs candidats, avec des nuances différentes. Le test les classe selon la part de tes choix que chacun défend publiquement. À toi ensuite de les comparer thème par thème dans le comparateur pour voir ce qui les distingue.</p></details>
       <details><summary>Que veut dire « Non connu à ce jour » ?</summary><p>Que le candidat n'a pas encore publié de programme, ou pas de position publique connue sur ce sujet, au 18 décembre 2026. On préfère l'écrire plutôt qu'inventer. Ces candidats ne sont pas classés dans le test, faute d'information, ce qui ne dit rien de leurs idées.</p></details>
@@ -1596,14 +1625,15 @@ document.querySelectorAll(".president .pct, .repere .gros").forEach(el=>{
 });
 /* Accordéon présidents sur mobile */
 document.querySelectorAll(".president").forEach((art,i)=>{
-  const titre=art.querySelector("h3");
-  const corps=document.createElement("div");corps.className="president-body";
-  let n=titre.nextSibling;
+  const entete=art.querySelector(".president-head");
+  const corps=document.createElement("div");corps.className="president-body";corps.id="president-detail-"+i;
+  let n=entete.nextSibling;
   while(n){const suivant=n.nextSibling;corps.appendChild(n);n=suivant;}
   const btn=document.createElement("button");
   btn.type="button";btn.className="president-toggle";
-  btn.textContent="Voir ses promesses et ses résultats";
+  btn.textContent=i===0?"Masquer le détail":"Voir ses promesses et ses résultats";
   btn.setAttribute("aria-expanded",i===0?"true":"false");
+  btn.setAttribute("aria-controls",corps.id);
   if(i===0)art.classList.add("ouvert");
   btn.addEventListener("click",()=>{
     const ouvert=art.classList.toggle("ouvert");
