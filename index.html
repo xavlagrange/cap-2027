@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cap 2027 — Ton élection, tes idées, en clair</title>
-<meta name="description" content="35 candidats déclarés à la présidentielle 2027 comparés par thématique, un test d'affinité, 30 ans de promesses présidentielles et le fonctionnement de l'État, expliqué simplement pour les 18-30 ans.">
+<meta name="description" content="Tu ne sais pas où tu te situes politiquement ? Coche tes idées thème par thème, découvre ta position politique, puis les choix de vote possibles dans ta position parmi les 35 candidats déclarés à la présidentielle 2027. Comparateur par thématique, 30 ans de promesses et fonctionnement de l'État, pour les 18-30 ans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,6 +150,11 @@ legend .n{background:var(--encre);color:var(--lime);border-radius:999px;padding:
 .rang .compat{font-family:"Archivo Black",sans-serif;font-size:1.5rem}
 .mini-piste{height:12px;background:#F1E8D8;border:2px solid var(--encre);border-radius:999px;overflow:hidden;margin-top:7px}
 .mini-jauge{height:100%;background:linear-gradient(90deg,var(--violet2),var(--rose))}
+.etapes-test{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2.2rem}
+.bloc-titre{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:1.4rem;margin-top:2.6rem}
+.bloc-sous{color:#3d3654;max-width:780px;margin-top:.4rem}
+.rang .badge-top{display:inline-block;background:var(--jaune);border:2px solid var(--encre);border-radius:999px;padding:1px 10px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-left:8px;vertical-align:2px}
+.rang .nonclassable{font-family:'Archivo Black',sans-serif;font-size:.95rem;text-transform:uppercase;text-align:right}
 .detail{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:2rem}
 .detail .card{padding:20px}
 .detail h4{font-family:"Space Grotesk",sans-serif;margin-bottom:.4rem}
@@ -175,11 +180,11 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
   .barre-ligne{grid-template-columns:1fr auto}
   .barre-ligne .piste{grid-column:1/-1;order:3}
   .rang{grid-template-columns:48px 1fr}
-  .rang .compat{grid-column:2}
+  .rang .compat,.rang .nonclassable{grid-column:2;text-align:left}
   section{padding:56px 0}
   .hero{padding-top:126px}
   .btn{width:100%;text-align:center}
-  .etapes{grid-template-columns:1fr}
+  .etapes,.etapes-test{grid-template-columns:1fr}
   table{display:block;overflow-x:auto}
 }
 </style>
@@ -207,10 +212,10 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
       <span class="sticker st-jaune">Zéro langue de bois</span>
       <span class="sticker st-rose">Fait pour les 18-30 ans</span>
     </div>
-    <h1>Tu votes pour la première fois ? <span class="surligne">On te traduit</span> la politique.</h1>
-    <p class="lead">35 personnes veulent devenir président ou présidente en 2027. Ici, tu compares leurs idées thème par thème, tu découvres de qui tu es proche, et tu comprends ce que les présidents d'avant ont vraiment fait de leurs promesses. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
+    <h1>Tu ne sais pas où tu te situes <span class="surligne">politiquement</span> ?</h1>
+    <p class="lead">Coche tes idées, découvre ta tendance, puis les candidats qui correspondent à ta position. Cap 2027 t'aide d'abord à <b>situer ta position politique</b>, ensuite à <b>découvrir les choix de vote possibles dans cette position</b>, parmi les 35 candidats déclarés pour 2027. Et pour décider en connaissance de cause : ce que les présidents d'avant ont vraiment fait de leurs promesses, et comment l'État fonctionne. Sans te prendre pour un enfant, sans te vendre un candidat.</p>
     <div class="btns">
-      <a class="btn btn-violet" href="#test">Fais le test d'affinité</a>
+      <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
       <a class="btn btn-lime" href="#comparateur">Compare les 35 candidats</a>
     </div>
     <div class="stats">
@@ -374,7 +379,7 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
   <div class="wrap">
     <span class="eyebrow">Le comparateur</span>
     <h2>35 candidats. <span class="surligne">8 sujets.</span> À toi de comparer.</h2>
-    <p class="lead">Choisis un sujet, lis ce que chaque candidat défend publiquement. Quand un programme n'est pas publié ou qu'un candidat est peu documenté, on te le dit franchement au lieu d'inventer. Positions synthétisées au 18 décembre 2026, à vérifier sur les sites officiels des candidats.</p>
+    <p class="lead">Une fois ta position située, vérifie ici, thème par thème, ce que proposent les candidats de ta position, et aussi ceux des autres positions, pour comparer avant de trancher. Choisis un sujet, lis ce que chaque candidat défend publiquement. Quand un programme n'est pas publié ou qu'un candidat est peu documenté, on te le dit franchement au lieu d'inventer. Positions synthétisées au 18 décembre 2026, à vérifier sur les sites officiels des candidats.</p>
 
     <div class="outils">
       <input type="search" id="recherche" placeholder="Chercher un candidat, un parti…" aria-label="Chercher un candidat ou un parti">
@@ -397,12 +402,17 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
 
 <section id="test" style="background:linear-gradient(180deg,#FFF0D9,transparent 70%)">
   <div class="wrap">
-    <span class="eyebrow">Le test d'affinité</span>
-    <h2>De qui <span class="surligne-v">tu es proche</span>, vraiment ?</h2>
-    <p class="lead">32 propositions, 8 sujets. Coche tout ce qui te parle, plusieurs choix par sujet si tu veux, ou rien du tout sur un sujet qui ne te dit rien. À la fin : ta tendance politique estimée et les 5 candidats les plus proches de tes réponses. Tes réponses restent dans ton navigateur, rien n'est envoyé.</p>
+    <span class="eyebrow">Le test d'orientation</span>
+    <h2>Quelle est <span class="surligne-v">ta position</span>, et quels choix dans cette position ?</h2>
+    <p class="lead">32 propositions, 8 sujets. Coche tout ce qui te parle, plusieurs choix par sujet si tu veux, ou rien du tout sur un sujet qui ne te dit rien. À la fin : ta position politique estimée, les choix de vote possibles dans cette position, et les candidats d'autres positions aussi proches de tes idées. Tes réponses restent dans ton navigateur, rien n'est envoyé.</p>
+    <div class="etapes-test">
+      <div class="etape"><div class="num bg-lime">1</div><h3>Coche tes idées</h3><p>Thème par thème : économie, écologie, immigration, sécurité… Plusieurs choix possibles par sujet.</p></div>
+      <div class="etape"><div class="num bg-jaune">2</div><h3>Découvre ta position politique</h3><p>Ta tendance estimée, de la gauche radicale à l'extrême droite, située sur un spectre.</p></div>
+      <div class="etape"><div class="num bg-rose">3</div><h3>Vois les choix possibles dans ta position</h3><p>Les candidats de ta tendance classés par compatibilité avec tes réponses, plus les alternatives proches.</p></div>
+    </div>
     <form id="form-test"></form>
     <div class="test-actions">
-      <button type="button" class="btn btn-violet" id="btn-resultats">Voir mes résultats</button>
+      <button type="button" class="btn btn-violet" id="btn-resultats">Voir ma position et mes choix</button>
       <button type="button" class="btn btn-blanc" id="btn-reset">Tout décocher</button>
       <span class="compteur" id="compteur-choix" aria-live="polite">0 proposition cochée</span>
     </div>
@@ -421,7 +431,7 @@ footer .fin{margin-top:2.4rem;font-size:.88rem;color:#B9B2CC;border-top:2px soli
       <div class="source"><b>30 ans de promesses</b>Projet PARTIPOL, Sciences Po (Guinaudeau, Grossman et al.) : 921 promesses codées, 1995-2022, taux de réalisation partielle ou complète.</div>
       <div class="source"><b>Fonctionnement des institutions</b><a href="https://www.vie-publique.fr" rel="noopener">vie-publique.fr</a> et <a href="https://www.conseil-constitutionnel.fr" rel="noopener">conseil-constitutionnel.fr</a> pour les règles officielles, parrainages et calendrier.</div>
       <div class="source"><b>Suivi des candidatures et programmes</b><a href="https://dechiffrer2027.fr/en/candidats" rel="noopener">dechiffrer2027.fr</a>, candidats déclarés ou désignés et statut des programmes.</div>
-      <div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils n'apparaissent pas dans le top 5, ce n'est pas un jugement sur leurs idées.</div>
+      <div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils sont signalés « Non connu à ce jour » dans les choix de ta position quand leur tendance est identifiable, ce n'est pas un jugement sur leurs idées.</div>
     </div>
     <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le 18 avril 2027, second tour le 2 mai 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages avant le 12 mars 2027. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
   </div>
@@ -786,11 +796,23 @@ document.getElementById("btn-reset").addEventListener("click",()=>{
   majCompteur();
 });
 const COULEURS_RANG=["bg-lime","bg-jaune","bg-rose","bg-menthe","bg-violet"];
+/* Tendance de rattachement de chaque candidat, pour montrer les choix
+   possibles dans la position de l'utilisateur. Les candidats absents de
+   cette table n'ont pas de tendance identifiable publiquement à ce stade. */
+const TENDANCE_CANDIDATS={
+ "Gauche radicale":["melenchon","roussel","arthaud","kazib","labib","branco"],
+ "Gauche modérée":["glucksmann","batho","egger","markovic"],
+ "Centre":["philippe","attal","becht","villepin"],
+ "Centre-droit":["lisnard","bertrand","lassalle"],
+ "Droite":["retailleau","polony","dupontaignan","philippot","asselineau"],
+ "Extrême droite":["lepen","zemmour"]
+};
+const CITES=new Set(PROPOSITIONS.flatMap(p=>p.proches));
 document.getElementById("btn-resultats").addEventListener("click",()=>{
   const coches=[...form.querySelectorAll("input:checked")].map(i=>PROPOSITIONS[+i.value]);
   const zone=document.getElementById("resultats");
   if(!coches.length){
-    zone.innerHTML='<div class="note"><b>Coche au moins une proposition.</b> Même une seule, celle qui compte le plus pour toi, et on te montre de qui tu es proche.</div>';
+    zone.innerHTML='<div class="note"><b>Coche au moins une proposition.</b> Même une seule, celle qui compte le plus pour toi, et on te montre ta position et tes choix possibles.</div>';
     zone.scrollIntoView({behavior:"smooth"});
     return;
   }
@@ -799,10 +821,32 @@ document.getElementById("btn-resultats").addEventListener("click",()=>{
   const curseur=((axeMoyen+3)/6*100).toFixed(1);
   const scores={};
   coches.forEach(p=>p.proches.forEach(id=>scores[id]=(scores[id]||0)+1));
-  const classement=Object.entries(scores)
-    .map(([id,pts])=>({cand:CANDIDATS.find(c=>c.id===id),pct:Math.round(pts/coches.length*100),pts}))
-    .sort((a,b)=>b.pts-a.pts||a.cand.nom.localeCompare(b.cand.nom))
-    .slice(0,5);
+  const evaluer=cand=>{
+    const pts=scores[cand.id]||0;
+    return {cand,pts,pct:Math.round(pts/coches.length*100),classable:CITES.has(cand.id)};
+  };
+  const tous=CANDIDATS.map(evaluer);
+  const tri=(a,b)=>(b.classable-a.classable)||(b.pts-a.pts)||a.cand.nom.localeCompare(b.cand.nom);
+  const top5=tous.filter(r=>r.classable&&r.pts>0).sort(tri).slice(0,5);
+  const rangTop5={};top5.forEach((r,i)=>rangTop5[r.cand.id]=i+1);
+  const idsPosition=TENDANCE_CANDIDATS[tendance.nom]||[];
+  const choixPosition=tous.filter(r=>idsPosition.includes(r.cand.id)).sort(tri);
+  const aussiProches=tous.filter(r=>r.classable&&!idsPosition.includes(r.cand.id)&&r.pct>=30)
+    .sort(tri).slice(0,5);
+  const sansTendance=CANDIDATS.length-Object.values(TENDANCE_CANDIDATS).flat().length;
+  const ligne=(r,i)=>{
+    const st=STATUTS[r.cand.statut];
+    const badge=rangTop5[r.cand.id]?'<span class="badge-top">Top 5 global n°'+rangTop5[r.cand.id]+'</span>':"";
+    const droite=r.classable
+      ? '<div class="compat">'+r.pct+' %</div>'
+      : '<div class="nonclassable">Non classable<br>Non connu à ce jour</div>';
+    const jauge=r.classable
+      ? '<div class="mini-piste"><div class="mini-jauge" style="width:'+r.pct+'%"></div></div>' : "";
+    return '<div class="rang"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'
+      +'<div><h4>'+r.cand.nom+badge+'</h4><p class="sous">'+r.cand.parti+' · '+FAMILLES[r.cand.famille].nom+'</p>'
+      +'<p class="statut"><span class="point '+st.point+'"></span>'+(r.cand.statutTexte||st.texte)+'</p>'
+      +jauge+'</div>'+droite+'</div>';
+  };
   const detail=THEMATIQUES.map(t=>{
     const duTheme=coches.filter(p=>p.theme===t.id);
     if(!duTheme.length)return '<div class="card"><h4>'+t.nom+'</h4><p>Tu n\'as rien coché sur ce sujet. C\'est ton droit, mais c\'est aussi un sujet qui comptera en 2027.</p></div>';
@@ -811,24 +855,25 @@ document.getElementById("btn-resultats").addEventListener("click",()=>{
     return '<div class="card"><h4>'+t.nom+'</h4><p>'+duTheme.length+' proposition'+(duTheme.length>1?"s":"")+' cochée'+(duTheme.length>1?"s":"")+'. Candidats proches sur ce sujet : '+noms+'.</p></div>';
   }).join("");
   zone.innerHTML=
-    '<div class="resultat-hero"><span class="sticker st-jaune">Ton résultat</span>'
-    +"<h3>Tendance estimée : "+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
+    '<h3 class="bloc-titre">1. Ta position politique</h3>'
+    +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ta tendance estimée</span>'
+    +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
+    +'<p>D\'après les '+coches.length+' proposition'+(coches.length>1?"s":"")+' que tu as cochée'+(coches.length>1?"s":"")+', voici où tu te situes sur le spectre politique. C\'est une estimation pour t\'orienter, pas une étiquette définitive : tes idées peuvent pencher différemment selon les sujets, le détail est plus bas.</p>'
     +'<div class="spectre"><div class="piste2"><div class="curseur" style="left:'+curseur+'%"></div></div>'
     +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div></div>'
-    +'<h3 style="font-family:\'Archivo Black\',sans-serif;text-transform:uppercase;font-size:1.4rem;margin-top:2.4rem">Les 5 candidats les plus proches de tes réponses</h3>'
-    +'<div class="top5">'
-    +classement.map((r,i)=>
-      '<div class="rang"><div class="place '+COULEURS_RANG[i]+'">'+(i+1)+"</div>"
-      +"<div><h4>"+r.cand.nom+'</h4><p class="sous">'+r.cand.parti+" · "+FAMILLES[r.cand.famille].nom+"</p>"
-      +'<div class="mini-piste"><div class="mini-jauge" style="width:'+r.pct+'%"></div></div></div>'
-      +'<div class="compat">'+r.pct+" %</div></div>"
-    ).join("")
-    +"</div>"
-    +'<h3 style="font-family:\'Archivo Black\',sans-serif;text-transform:uppercase;font-size:1.4rem;margin-top:2.4rem">Le détail, sujet par sujet</h3>'
+    +'<h3 class="bloc-titre">2. Tes choix possibles dans cette position</h3>'
+    +'<p class="bloc-sous">Les candidats rattachés à la tendance « '+tendance.nom+' », classés par compatibilité avec tes réponses. Tous y figurent, y compris à 0 %, et ceux dont le programme est « Non connu à ce jour » : ils ne sont pas classables faute de positions publiques documentées, ce qui est aussi une information avant de choisir.</p>'
+    +'<div class="top5">'+choixPosition.map(ligne).join("")+'</div>'
+    +'<h3 class="bloc-titre">3. Aussi proches de tes idées</h3>'
+    +'<p class="bloc-sous">Des candidats hors de ta tendance, mais dont les positions publiques recoupent au moins 30 % de tes propositions cochées. Ta position n\'est pas une case fermée : voici les alternatives que tes idées rendent possibles.</p>'
+    +(aussiProches.length
+      ? '<div class="top5">'+aussiProches.map(ligne).join("")+'</div>'
+      : '<div class="note"><b>Aucune alternative marquée.</b> Aucun candidat hors de ta tendance ne recoupe au moins 30 % de tes réponses. Tes idées dessinent une position assez cohérente.</div>')
+    +'<h3 class="bloc-titre">Le détail, sujet par sujet</h3>'
     +'<div class="detail">'+detail+"</div>"
-    +'<div class="note"><b>Comment lire ce résultat.</b> C\'est un outil pédagogique, pas une recommandation de vote. Le pourcentage mesure la part de tes propositions cochées que chaque candidat partage publiquement, au 18 décembre 2026. Les candidats dont les positions sont peu documentées ne peuvent pas être classés équitablement et n\'apparaissent donc pas dans ce top 5, sans que cela dise quoi que ce soit de leurs idées. Avant de voter, lis les programmes complets quand ils paraîtront, et regarde aussi la personnalité, l\'expérience et la capacité à gouverner.</div>'
+    +'<div class="note"><b>Comment lire ce résultat.</b> C\'est un outil pédagogique d\'orientation, pas une recommandation de vote. Le pourcentage mesure la part de tes propositions cochées que chaque candidat partage publiquement, au 18 décembre 2026. Le badge « Top 5 global » signale les cinq candidats les plus proches de tes réponses, toutes tendances confondues. '+sansTendance+' candidats déclarés n\'ont pas de tendance identifiable publiquement à ce stade, programme « Non connu à ce jour » : ils ne peuvent donc apparaître ni dans tes choix ni dans les alternatives, sans que cela dise quoi que ce soit de leurs idées. Avant de voter, vérifie thème par thème dans le comparateur, lis les programmes complets quand ils paraîtront, et regarde aussi la personnalité, l\'expérience et la capacité à gouverner.</div>'
     +'<div class="test-actions"><button type="button" class="btn btn-lime" id="btn-recommencer">Recommencer le test</button>'
-    +'<a class="btn btn-blanc" href="#comparateur">Comparer ces candidats en détail</a></div>';
+    +'<a class="btn btn-blanc" href="#comparateur">Vérifier ces candidats thème par thème</a></div>';
   document.getElementById("btn-recommencer").addEventListener("click",()=>{
     form.querySelectorAll("input:checked").forEach(i=>i.checked=false);
     zone.innerHTML="";majCompteur();
