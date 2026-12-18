@@ -573,6 +573,70 @@ footer .surligne-v{background:#C9AFFF}
 .avatar-wrap{display:contents}
 .president-photo{display:block}
 
+
+/* ===== Derniers défauts visuels constatés en retest réel ===== */
+/* 1. Hero foncé assumé : texte clair, surlignage plein lisible.
+      Cause : fond sombre perçu avec couleurs de texte pensées pour fond crème. */
+.hero{background:
+  radial-gradient(420px 420px at 92% 6%,rgba(255,197,49,.42),transparent 65%),
+  radial-gradient(460px 460px at -8% 30%,rgba(139,92,246,.55),transparent 65%),
+  radial-gradient(360px 360px at 70% 105%,rgba(184,230,46,.32),transparent 65%),var(--encre);
+  color:#FFF7EA}
+.hero h1{color:#fff}
+.hero .lead{color:#EDE7FF}
+.hero .lead b{color:#fff}
+.hero .surligne{background:var(--jaune);color:var(--encre)}
+.hero .stat,.hero .note,.hero .maj,.hero .apercu{color:var(--encre)}
+.hero .sticker{color:var(--encre)}
+/* 2. Surlignages uniformisés sur le modèle Sources : fond plein derrière
+      le texte, aligné sur chaque ligne, aucun recouvrement des lettres.
+      Cause : dégradé partiel sensible à la hauteur de ligne des grands titres. */
+h1,h2{line-height:1.08}
+.surligne,.surligne-v,.surligne-l{
+  color:var(--encre);padding:.03em .16em;border-radius:.16em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.surligne{background:var(--jaune)}
+.surligne-v{background:#C9AFFF}
+.surligne-l{background:#CDEB8B}
+#test .surligne,footer .surligne{background:var(--jaune);color:var(--encre)}
+#test .surligne-v,footer .surligne-v{background:#C9AFFF;color:var(--encre)}
+#test .surligne-l,footer .surligne-l{background:#CDEB8B;color:var(--encre)}
+/* 3. Boutons jaunes présidents : texte encre, jamais bleu de lien.
+      Cause : couleur par défaut du bouton non définie. */
+button{color:inherit}
+.president-toggle{color:var(--encre);text-decoration:none}
+/* 4. Compteurs à la largeur du contenu.
+      Cause : règles mobiles width:100% sur les pilules. */
+.compteur,.compteur-theme{
+  width:fit-content!important;max-width:100%;flex:0 1 auto;align-self:center}
+.compteur-theme{display:inline-block}
+/* 5. Cartes comparateur resserrées.
+      Causes : cartes étirées à hauteur égale dans la grille et en-tête
+      empilé laissant un vide entre identité, parti et badges. */
+.candidats{align-items:start}
+.cand{gap:.45rem;padding:20px}
+.cand .haut{align-items:center;gap:10px}
+.cand .identite{align-items:center;gap:12px}
+.cand .avatar{width:68px;height:68px}
+.cand .parti{margin-top:2px;line-height:1.35}
+.cand .statut{margin:0;line-height:1.3}
+.cand .position,.cand .peu{margin:0}
+@media(max-width:760px){
+  .cand{padding:16px}
+  .cand .avatar{width:60px;height:60px}
+  .cand .haut{gap:8px}
+}
+/* 6. En-tête opaque : le texte défilant ne transparaît plus.
+      Cause : fond crème à 94 % avec flou. */
+nav{background:#FFF7EA;backdrop-filter:none;-webkit-backdrop-filter:none}
+.onglets{background:var(--creme);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Améliorations simples : focus visibles partout, badges cohérents */
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--bleu);outline-offset:3px;
+  box-shadow:0 0 0 6px var(--jaune)}
+.famille,.statut .badge-statut,.rang .badge-top,.pastille{line-height:1.25}
+#retour-haut{color:var(--encre)}
 </style>
 </head>
 <body>
