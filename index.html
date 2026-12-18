@@ -705,6 +705,32 @@ select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 /* 7. Ancre Comment ça marche sous l'en-tête collant */
 #comment-marche{scroll-margin-top:96px}
 @media(max-width:760px){#comment-marche{scroll-margin-top:84px}}
+
+/* ===== Hero desktop : titre jamais recouvert par la carte d'exemple =====
+   Cause : h1 a 5,4rem avec max-width 960px dans une colonne d'environ
+   660px ; le mot inline-block POLITIQUEMENT ? debordait visuellement
+   dans la colonne de la carte inclinee, qui passait devant le T et le ?. */
+.hero-grid{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);column-gap:56px}
+.hero-grid>div:first-child{position:relative;z-index:2;min-width:0}
+.hero h1{font-size:clamp(2.5rem,4.6vw,4.15rem);max-width:100%}
+.hero h1 .mot.surligne{white-space:nowrap}
+.hero .apercu{position:relative;z-index:1;justify-self:end;width:calc(100% - 14px);max-width:460px}
+/* FAQ alignee sur les bords du contenu, comme les autres blocs */
+.faq{width:100%;max-width:none}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .apercu{justify-self:start;width:calc(100% - 14px);max-width:520px}
+}
+@media(max-width:760px){
+  /* Halo jaune repousse hors de la zone de texte blanc, encore attenue */
+  .hero{background:
+    radial-gradient(300px 300px at 138% -24%,rgba(255,197,49,.13),transparent 65%),
+    radial-gradient(460px 460px at -18% 36%,rgba(139,92,246,.46),transparent 65%),
+    radial-gradient(320px 320px at 86% 114%,rgba(184,230,46,.22),transparent 65%),var(--encre)}
+  /* Titre mobile dimensionne pour que POLITIQUEMENT ? tienne sur une
+     ligne, point d'interrogation jamais orphelin ni debordant */
+  .hero h1{font-size:clamp(1.62rem,8.4vw,2.6rem)}
+}
 </style>
 </head>
 <body>
