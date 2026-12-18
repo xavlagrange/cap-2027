@@ -469,6 +469,24 @@ h2{font-size:clamp(1.65rem,5.4vw,3.4rem)}
   .burger{display:inline-flex}
   .onglets{top:74px}
 }
+
+/* Parcours test -> page de résultats */
+.compteur-theme{display:inline-block;background:var(--jaune);border:3px solid var(--encre);border-radius:999px;padding:5px 16px;font-weight:900;box-shadow:var(--ombre-sm);margin-bottom:16px}
+.carte-choix{position:relative}
+.carte-choix[aria-pressed=true]{border-width:4px;outline:3px solid var(--lime);outline-offset:2px}
+.carte-choix .tag-choisi{display:none;position:absolute;top:-14px;right:14px;background:var(--lime);border:3px solid var(--encre);border-radius:999px;padding:1px 12px;font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;transform:rotate(2deg)}
+.carte-choix[aria-pressed=true] .tag-choisi{display:inline-block}
+.masque{display:none!important}
+#resultats{scroll-margin-top:84px}
+#resultats.page-resultats{margin-top:2.4rem}
+.titre-page-resultats{font-family:"Archivo Black",sans-serif;text-transform:uppercase;color:#fff;font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.02;margin:.6rem 0 .4rem}
+.sous-page-resultats{color:#E4DEF5;font-weight:600;max-width:760px}
+.note-orientation{background:#FFF3C4;color:var(--encre);border:3px solid #000;border-radius:18px;box-shadow:var(--ombre-sm);padding:16px 20px;margin-top:1.2rem;font-weight:600}
+@media(max-width:760px){
+ .rang{grid-template-columns:40px 52px 1fr}
+ .rang .compat,.rang .nonclassable{grid-column:3;text-align:left;font-size:1.2rem}
+ .compteur-theme{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -1123,6 +1141,8 @@ function jaugeLiveHTML(){
     +'<p style="margin-top:10px;font-size:.9rem;color:#CFC8E8">'+(e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.")+'</p></div>';
 }
 function afficherEcran(focusTitre){
+  wizard.classList.remove("masque");
+  zoneResultats.classList.remove("page-resultats");
   const t=THEMATIQUES[ecran];
   const props=PROPOSITIONS.map((p,idx)=>({p,idx})).filter(x=>x.p.theme===t.id);
   const dernier=ecran===THEMATIQUES.length-1;
@@ -1132,17 +1152,28 @@ function afficherEcran(focusTitre){
     +'<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="'+THEMATIQUES.length+'" aria-valuenow="'+(ecran+1)+'" aria-label="Progression du test"><div class="progress-in" style="width:'+((ecran+1)/THEMATIQUES.length*100)+'%"></div></div>'
     +jaugeLiveHTML()
     +'<h3 class="theme-titre" tabindex="-1" id="titre-ecran">'+t.nom+'</h3>'
-    +'<p class="consigne">Coche tout ce qui te parle sur ce sujet. Plusieurs choix possibles, ou aucun si rien ne te convainc.</p>'
+    +'<p class="consigne">Clique tous les choix qui te parlent sur ce sujet : plusieurs choix cliquables en même temps, ou aucun si rien ne te convainc, tu peux passer.</p>'
+    +'<p class="compteur-theme" id="compteur-theme" aria-live="polite"></p>'
     +'<div class="cartes-choix" role="group" aria-label="Propositions : '+t.nom+'">'
-    +props.map(x=>'<button type="button" class="carte-choix" data-idx="'+x.idx+'" aria-pressed="'+choix.has(x.idx)+'"><span class="coche" aria-hidden="true"></span><span>'+x.p.texte+'</span></button>').join("")
+    +props.map(x=>'<button type="button" class="carte-choix" data-idx="'+x.idx+'" aria-pressed="'+choix.has(x.idx)+'"><span class="tag-choisi" aria-hidden="true">Choisi</span><span class="coche" aria-hidden="true"></span><span>'+x.p.texte+'</span></button>').join("")
     +'</div>'
     +'<div class="wizard-nav">'
     +'<button type="button" class="btn btn-blanc" id="btn-prec" '+(ecran===0?"disabled":"")+'>Précédent</button>'
     +'<span class="spacer"></span>'
     +(dernier
-      ? '<button type="button" class="btn btn-violet" id="btn-resultats">Voir ma position et mes candidats</button>'
-      : '<button type="button" class="btn btn-violet" id="btn-suiv">Suivant : '+THEMATIQUES[ecran+1].nom+'</button>')
+      ? '<button type="button" class="btn btn-violet" id="btn-resultats">Voir ma page de résultats</button>'
+      : '<button type="button" class="btn btn-violet" id="btn-suiv"></button>')
     +'</div></div>';
+  const majCompteurs=()=>{
+    const nTheme=props.filter(x=>choix.has(x.idx)).length;
+    const ct=document.getElementById("compteur-theme");
+    if(ct)ct.textContent=nTheme+" choix sur cette thématique"+(nTheme===0?" : tu peux passer sans rien cocher":"");
+    const compteur=wizard.querySelector(".compteur");
+    if(compteur)compteur.textContent=choix.size+" choix au total";
+    const suivBtn=document.getElementById("btn-suiv");
+    if(suivBtn)suivBtn.textContent=(nTheme===0?"Passer cette thématique":"Suivant")+" : "+THEMATIQUES[ecran+1].nom;
+  };
+  majCompteurs();
   wizard.querySelectorAll(".carte-choix").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const idx=+btn.dataset.idx;
@@ -1154,8 +1185,7 @@ function afficherEcran(focusTitre){
       if(tl)tl.textContent=e?e.tendance.nom:"Pas encore de tendance";
       if(cl)cl.style.left=(e?e.curseur:50)+"%";
       sauvegarder();
-      const compteur=wizard.querySelector(".compteur");
-      if(compteur)compteur.textContent=choix.size+" choix au total";
+      majCompteurs();
     });
   });
   const prec=document.getElementById("btn-prec");
@@ -1172,10 +1202,14 @@ function afficherEcran(focusTitre){
 }
 function afficherResultats(){
   const e=etatLive();
+  wizard.classList.add("masque");
+  zoneResultats.classList.add("page-resultats");
+  const entete='<span class="eyebrow">Résultat du test d\'orientation</span><h3 class="titre-page-resultats" tabindex="-1" id="titre-resultats">Ta page de résultats</h3><p class="sous-page-resultats">Ton orientation politique et les choix de candidats possibles, d\'après les choix que tu as cliqués thématique par thématique.</p>';
   if(!e){
-    zoneResultats.innerHTML='<div class="note"><b>On ne peut pas encore te situer.</b> Tu n\'as coché aucune proposition. Reviens en arrière et coche au moins une idée, celle qui compte le plus pour toi : même une seule suffit pour voir ta tendance se dessiner et découvrir les candidats qui la portent. <br><br><button type="button" class="btn btn-lime" id="btn-retour-test">Revenir aux propositions</button></div>';
-    document.getElementById("btn-retour-test").addEventListener("click",()=>{ecran=0;sauvegarder();afficherEcran(true);});
-    zoneResultats.scrollIntoView({behavior:"smooth"});
+    zoneResultats.innerHTML=entete+'<div class="note" style="margin-top:1.6rem"><b>On ne peut pas encore te situer.</b> Tu n\'as coché aucune proposition. Reviens en arrière et coche au moins une idée, celle qui compte le plus pour toi : même une seule suffit pour voir ta tendance se dessiner et découvrir les candidats qui la portent. <br><br><button type="button" class="btn btn-lime" id="btn-retour-test">Revenir aux propositions</button></div>';
+    document.getElementById("btn-retour-test").addEventListener("click",()=>{zoneResultats.innerHTML="";ecran=0;sauvegarder();afficherEcran(true);});
+    zoneResultats.scrollIntoView({behavior:"smooth",block:"start"});
+    const tr=document.getElementById("titre-resultats");if(tr)tr.focus({preventScroll:true});
     return;
   }
   const {coches,axe,tendance}=e;
@@ -1213,17 +1247,24 @@ function afficherResultats(){
     }).join("");
     return '<div class="card reveal"><h4>'+t.nom+'</h4><p>'+duTheme.length+' choix coché'+(duTheme.length>1?"s":"")+' sur ce thème :</p><ul class="detail-choix">'+items+'</ul></div>';
   }).join("");
+  const axes=coches.map(p=>p.axe);
+  const dispersion=Math.max(...axes)-Math.min(...axes);
+  const noteLimite=coches.length===1
+    ? '<div class="note-orientation"><b>Un seul choix coché :</b> ton orientation repose sur une seule idée, elle est donc fragile. Refais le test en cochant davantage de propositions, thème par thème, pour un résultat plus fiable.</div>'
+    : (dispersion>=5&&Math.min(...axes)<=-2&&Math.max(...axes)>=2
+      ? '<div class="note-orientation"><b>Tes choix tirent dans des directions opposées</b> (de '+Math.min(...axes)+' à '+Math.max(...axes)+' sur l\'axe gauche-droite) : ta tendance ressort donc plutôt centrale, par moyenne, alors que tes idées sont en réalité partagées selon les sujets. Regarde le détail thème par thème et les alternatives proches : c\'est là que se jouent tes vrais choix de candidats.</div>'
+      : "");
   const textePartage="Mon orientation politique selon Cap 2027 : "+tendance.nom+". "
     +"Les candidats qui pourraient me correspondre : "+top5.map(r=>r.cand.nom+" ("+r.pct+" %)").join(", ")+". "
     +"Fais le test, thème par thème : https://xavlagrange.github.io/cap-2027/#test";
-  zoneResultats.innerHTML=
-    '<h3 class="bloc-titre">1. Ta position politique</h3>'
+  zoneResultats.innerHTML=entete+noteLimite
+    +'<h3 class="bloc-titre">1. Ton orientation politique</h3>'
     +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ton orientation politique</span>'
     +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
     +'<p>D\'après les '+coches.length+' propositions que tu as cochées, voici où tu te situes sur le spectre politique. C\'est une estimation pour t\'orienter, pas une étiquette définitive : tes idées peuvent pencher différemment selon les sujets, le détail est plus bas.</p>'
     +'<div class="spectre" role="img" aria-label="Spectre politique, de la gauche radicale à l\'extrême droite. Ta tendance estimée : '+tendance.nom+'"><div class="piste2" aria-hidden="true"><div class="curseur" style="left:'+curseur+'%"></div></div>'
     +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div></div>'
-    +'<h3 class="bloc-titre">2. Les candidats qui pourraient te correspondre</h3>'
+    +'<h3 class="bloc-titre">2. Tes choix de candidats possibles</h3>'
     +'<p class="bloc-sous">Dans ta position « '+tendance.nom+' », classés par compatibilité avec tes choix, thème par thème. Tous y figurent, y compris à 0 %, et ceux dont le programme est « Non connu à ce jour » : non classables faute de positions publiques documentées, ce qui est aussi une information avant de choisir.</p>'
     +'<div class="top5">'+choixPosition.map(ligne).join("")+'</div>'
     +'<h3 class="bloc-titre">3. Aussi proches de tes idées</h3>'
@@ -1237,14 +1278,14 @@ function afficherResultats(){
      +'<button type="button" class="btn btn-blanc" id="btn-modifier">Modifier mes réponses</button>'
     +'<button type="button" class="btn btn-blanc" id="btn-imprimer">Imprimer mon résultat</button>'
     +'<button type="button" class="btn btn-blanc" id="btn-recommencer">Recommencer le test</button>'
-    +'<a class="btn btn-blanc" href="#comparateur">Vérifier ces candidats thème par thème</a>'
+    +'<a class="btn btn-blanc" href="#comparateur">Aller au comparateur</a>'
     +'<span id="partage-retour" aria-live="polite"></span></div>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     zoneResultats.querySelectorAll(".mini-jauge").forEach(j=>j.style.width=j.dataset.w+"%");
     observerReveals(zoneResultats);
   }));
   document.getElementById("btn-modifier").addEventListener("click",()=>{
-    ecran=0;sauvegarder();afficherEcran(true);
+    zoneResultats.innerHTML="";ecran=0;sauvegarder();afficherEcran(true);
   });
   document.getElementById("btn-imprimer").addEventListener("click",()=>window.print());
   document.getElementById("btn-recommencer").addEventListener("click",()=>{
@@ -1260,7 +1301,8 @@ function afficherResultats(){
       catch(e2){retour.textContent=textePartage;}
     }
   });
-  zoneResultats.scrollIntoView({behavior:"smooth"});
+  zoneResultats.scrollIntoView({behavior:"smooth",block:"start"});
+  const tr=document.getElementById("titre-resultats");if(tr)tr.focus({preventScroll:true});
 }
 afficherEcran(false);
 
