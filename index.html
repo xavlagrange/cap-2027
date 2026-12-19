@@ -782,9 +782,55 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
 /* Compteur diagnostics bien visible dans le hero */
 #compteur-hero{font-size:1.02rem;padding:10px 18px}
 #compteur-hero b{font-size:1.45rem}
+
+/* ===== Passe 2 expérience (nuit du 18 au 19 déc. 2026) ===== */
+/* 1. L'en-tête du test et des résultats ne passe plus sous la barre fixe */
+#wizard,#resultats{scroll-margin-top:96px}
+@media(max-width:760px){#wizard,#resultats{scroll-margin-top:84px}}
+/* 2. Lien d'évitement clavier */
+.lien-evitement{position:absolute;left:12px;top:-80px;z-index:100;background:var(--encre);color:var(--lime);padding:10px 16px;border-radius:12px;font-weight:800;transition:top .2s}
+.lien-evitement:focus{top:12px;color:var(--lime)}
+/* 3. Surlignages : la cédille du Ç n'est plus rognée */
+.surligne,.surligne-v,.surligne-l{padding:.05em .16em .1em}
+h1,h2{line-height:1.12}
+/* 4. Cartes « Non connu à ce jour » : nom lisible, pas de grisage global */
+.cand-inconnu{opacity:1;filter:none}
+.cand-inconnu .avatar{filter:saturate(.35)}
+.cand-inconnu:hover .avatar{filter:none}
+.cand .programme-titre{font-size:.84rem;color:#4a4266;line-height:1.4}
+.cand .programme-titre b{color:var(--encre)}
+/* 5. Bouton réinitialiser les filtres + état vide */
+.btn-reset{border:3px solid var(--encre);background:#fff;color:var(--encre);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--ombre-sm)}
+.btn-reset:hover{background:var(--jaune)}
+.btn-reset[hidden]{display:none}
+.vide .btn-reset{margin-top:14px}
+/* 6. Bandeau de reprise + effacement dans le test */
+.bandeau-reprise{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#FFF3C4;border:3px solid var(--encre);border-radius:16px;padding:12px 16px;margin:0 0 16px;font-size:.94rem;color:var(--encre)}
+.btn-effacer{border:3px solid var(--encre);background:#fff;color:var(--encre);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.btn-effacer:hover{background:#FFD9D5}
+.btn-effacer.confirmer,.btn.confirmer{background:var(--corail);color:#fff}
+.ligne-effacer{display:flex;justify-content:flex-end;margin-top:12px}
+/* 7. Jauge : repères intermédiaires nommés */
+.spectre .bornes{grid-template-columns:1fr 1fr 1fr 1fr 1fr}
+.spectre .bornes span{text-align:center}
+.spectre .bornes span:first-child{text-align:left}
+.spectre .bornes span:last-child{text-align:right}
+@media(max-width:640px){.spectre .bornes .borne-milieu{display:none}.spectre .bornes{grid-template-columns:1fr 1fr 1fr}}
+/* 8. Actions résultats : grille régulière, plus de bouton orphelin */
+.test-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:stretch}
+.test-actions .btn{justify-content:center;text-align:center}
+.test-actions #partage-retour{grid-column:1/-1}
+/* 9. Mobile : navigation du test collante en bas, boutons côte à côte */
+@media(max-width:760px){
+ .wizard-nav{position:sticky;bottom:10px;z-index:15;background:rgba(255,253,248,.97);border:3px solid var(--encre);border-radius:18px;padding:10px;box-shadow:var(--ombre-sm);flex-wrap:nowrap}
+ .wizard-nav .btn{flex:1 1 auto;width:auto;min-height:50px;padding:10px 12px}
+ .wizard-nav #btn-prec{flex:0 1 auto}
+ .bandeau-reprise{font-size:.9rem}
+}
 </style>
 </head>
 <body>
+<a class="lien-evitement" href="#accueil">Aller au contenu</a>
 <nav aria-label="Navigation principale">
   <div class="wrap nav-in">
     <a class="logo" href="#accueil">Cap <b>2027</b></a>
@@ -814,7 +860,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <a class="btn btn-violet" href="#test">Découvre ta position politique</a>
       <a class="btn btn-lime" href="#comparateur">Compare les 35 candidats</a>
     </div>
-    <p class="compteur-diagnostics" id="compteur-hero" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés</span></span></p>
+    <p class="compteur-diagnostics" id="compteur-hero" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés sur ce site</span></span></p>
 </div>
     <aside class="apercu" aria-label="Exemple de résultat du test">
       <p class="mini-titre">Ton résultat, en avant-goût</p>
@@ -856,7 +902,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <ul>
         <li><b>Il ne te dit pas pour qui voter.</b> Il t'oriente, la décision reste la tienne.</li>
         <li><b>Il ne connaît pas tes réponses.</b> Tout reste dans ton navigateur : aucune réponse n'est envoyée ni collectée. Seul un compteur anonyme de diagnostics terminés est incrémenté, sans tes choix.</li>
-        <li><b>Il n'invente pas de programmes.</b> Un candidat sans programme connu affiche « Non connu à ce jour » et n'est pas classé dans le test.</li>
+        <li><b>Il n'invente pas de programmes.</b> Un sujet non couvert publiquement affiche « Non connu à ce jour », et un candidat trop peu documenté n'est pas classé dans le test.</li>
         <li><b>La liste n'est pas définitive.</b> La liste officielle des candidats n'existera qu'au printemps 2027, après les 500 parrainages d'élus.</li>
       </ul>
     </div>
@@ -913,7 +959,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
 <div class="president-head"><span class="president-photo-wrap"><span class="avatar-initiales bg-lime" hidden aria-hidden="true">EM</span><img class="president-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Emmanuel_Macron_2021.jpg/500px-Emmanuel_Macron_2021.jpg" alt="Emmanuel Macron" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span><div><span class="tag bg-lime">Emmanuel Macron · 2017-2027</span>
 <h3>Beaucoup appliqué, au prix de crises sociales</h3></div></div>
 <div class="mandats">
-<div class="mandat"><div class="periode">Mandat I · 2017-2022</div><div class="score"><div class="pct">&gt;70 %</div><div class="mention">de promesses réalisées, partiellement ou complètement. Le taux le plus élevé des mandats mesurés.</div></div><div class="piste"><div class="jauge j-lime" style="width:72%"></div></div></div>
+<div class="mandat"><div class="periode">Mandat I · 2017-2022</div><div class="score"><div class="pct">&gt;70 %</div><div class="mention">de promesses réalisées, partiellement ou complètement. Le taux le plus élevé des mandats mesurés.</div></div><div class="piste"><div class="jauge j-lime" style="width:70%"></div></div></div>
 <div class="mandat"><div class="periode">Mandat II · 2022-2027</div><div class="score"><div class="pct">En cours</div><div class="mention">Non mesurable avant la fin du mandat : l’étude s’arrête en 2022.</div></div></div>
 </div>
 <h4>Ses promesses emblématiques</h4>
@@ -939,7 +985,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <article class="card">
         <div class="icone bg-violet"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
         <h3>Le président</h3>
-        <p>Élu pour 5 ans, deux mandats maximum. Chef des armées, il nomme le Premier ministre, peut dissoudre l'Assemblée, promulgue les lois. Il fixe le cap, mais ne vote ni les lois ni le budget.</p>
+        <p>Élu pour 5 ans, deux mandats consécutifs maximum. Chef des armées, il nomme le Premier ministre, peut dissoudre l'Assemblée, promulgue les lois. Il fixe le cap, mais ne vote ni les lois ni le budget.</p>
       </article>
       <article class="card">
         <div class="icone bg-corail"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
@@ -959,7 +1005,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <article class="card">
         <div class="icone bg-rose"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Le Conseil constitutionnel</h3>
-        <p>9 membres. Il vérifie que les lois respectent la Constitution et valide les candidatures à la présidentielle, les fameux 500 parrainages. Il peut censurer tout ou partie d'une loi.</p>
+        <p>9 membres nommés, plus les anciens présidents, membres de droit. Il vérifie que les lois respectent la Constitution et valide les candidatures à la présidentielle, les fameux 500 parrainages. Il peut censurer tout ou partie d'une loi.</p>
       </article>
       <article class="card">
         <div class="icone bg-menthe"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14m6-12v14"/></svg></div>
@@ -1013,8 +1059,17 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <ul>
         <li><span class="point p-vert" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille verte, programme publié :</b> le candidat a publié son programme complet, on peut le lire et le comparer.</li>
         <li><span class="point p-jaune" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille jaune, premières propositions :</b> il a publié des idées ou des plans, mais pas encore son programme complet.</li>
-        <li><span class="point p-gris" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille grise, « Non connu à ce jour » :</b> aucun programme public connu pour l'instant. On n'invente rien à sa place.</li>
+        <li><span class="point p-gris" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--encre);margin-right:8px"></span><b>Pastille grise, pas de programme publié :</b> le candidat n'a pas publié de programme. Quand une carte affiche quand même une position, elle vient d'une déclaration publique ponctuelle, signalée comme telle. Sinon : « Non connu à ce jour », on n'invente rien à sa place.</li>
         <li>Choisis un <b>sujet</b> avec les boutons ci-dessous : chaque carte affiche alors ce que le candidat propose sur ce sujet précis. « Non connu à ce jour » sur un sujet veut dire qu'il ne l'a pas couvert publiquement.</li>
+      </ul>
+      <h3 style="margin-top:1rem">Les mots qui reviennent, en clair</h3>
+      <ul>
+        <li><b>Annuités :</b> les années de cotisation pour la retraite. 42 annuités, c'est 42 ans cotisés.</li>
+        <li><b>CSG :</b> un prélèvement sur les salaires et les revenus qui finance la Sécurité sociale. La baisser augmente le salaire net, mais il faut financer la Sécu autrement.</li>
+        <li><b>AME :</b> l'aide médicale de l'État, qui permet aux étrangers sans papiers de se faire soigner.</li>
+        <li><b>49.3 :</b> un article de la Constitution qui permet au gouvernement de faire adopter une loi sans vote, sauf si l'Assemblée le renverse.</li>
+        <li><b>Proportionnelle :</b> les députés sont élus au prorata des voix de chaque parti, au lieu du scrutin majoritaire actuel.</li>
+        <li><b>Capitalisation :</b> une retraite financée par l'épargne placée de chacun, au lieu des cotisations des actifs d'aujourd'hui, la répartition.</li>
       </ul>
     </div>
     <div class="outils">
@@ -1029,10 +1084,11 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
         <option value="autre">Autres candidatures</option>
       </select>
       <span class="compteur" id="compteur" aria-live="polite"></span>
+      <button type="button" class="btn-reset" id="btn-reset-filtres" hidden>Réinitialiser la recherche et le filtre</button>
     </div>
     <div class="onglets" id="onglets" role="tablist" aria-label="Thématiques"></div>
     <div class="candidats" id="grille-candidats"></div>
-    <div class="note"><b>Comment lire les pastilles.</b> Vert : programme publié. Jaune : premières propositions ou plans thématiques publiés, programme complet en attente. Gris : « Non connu à ce jour », aucun programme public connu à ce stade. Même mention sur une thématique qu'un candidat ne couvre pas dans ses propositions publiques connues : aucune position n'est déduite ni extrapolée. La famille politique suit le classement de la liste des déclarés publiée par Hémicycle au 14 décembre 2026.</div>
+    <div class="note"><b>Comment lire les pastilles.</b> Vert : programme publié. Jaune : premières propositions ou plans thématiques publiés, programme complet en attente. Gris : pas de programme publié à ce stade, seules d'éventuelles déclarations publiques ponctuelles sont affichées. Même mention sur une thématique qu'un candidat ne couvre pas dans ses propositions publiques connues : aucune position n'est déduite ni extrapolée. La famille politique suit le classement de la liste des déclarés publiée par Hémicycle au 14 décembre 2026.</div>
   </div>
 </section>
 
@@ -1078,7 +1134,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <div class="source"><b>30 ans de promesses</b>Projet PARTIPOL, Sciences Po (Guinaudeau, Grossman et al.) : 921 promesses codées, 1995-2022, taux de réalisation partielle ou complète.</div>
       <div class="source"><b>Fonctionnement des institutions</b><a href="https://www.vie-publique.fr" rel="noopener">vie-publique.fr</a> et <a href="https://www.conseil-constitutionnel.fr" rel="noopener">conseil-constitutionnel.fr</a> pour les règles officielles, parrainages et calendrier.</div>
       <div class="source"><b>Suivi des candidatures et programmes</b><a href="https://dechiffrer2027.fr/en/candidats" rel="noopener">dechiffrer2027.fr</a>, candidats déclarés ou désignés et statut des programmes, consulté pour l'audit du 18 décembre 2026. Quand les observatoires divergent sur le statut d'un programme, la formulation la plus prudente est retenue sur les cartes.</div>
-      <div class="source"><b>Photos des candidats et des présidents</b>Portraits libres de droits issus de <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> (licences Creative Commons ou domaine public), recadrés en miniature. Quand aucune photo libre vérifiable n'existe pour un candidat, un avatar à initiales la remplace : photo libre non connue à ce jour. <details class="credits-photos"><summary>Crédits photo détaillés</summary><ul><li>Jean-Luc Mélenchon : <a href="https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_2022_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Raphaël Glucksmann : <a href="https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg" rel="noopener">Harald Krichel</a>, CC BY-SA 4.0</li><li>Fabien Roussel : <a href="https://commons.wikimedia.org/wiki/File:Fabien_Roussel_10042023.jpeg" rel="noopener">NakaraZn</a>, CC0 1.0</li><li>Delphine Batho : <a href="https://commons.wikimedia.org/wiki/File:Delphine_Batho.png" rel="noopener">DeuxSevres79</a>, CC BY-SA 4.0</li><li>Nathalie Arthaud : <a href="https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg" rel="noopener">Kokluts</a>, CC BY-SA 4.0</li><li>Édouard Philippe : <a href="https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_2019_(cropped).jpg" rel="noopener">Jacques Paquier</a>, CC BY 2.0</li><li>Gabriel Attal : <a href="https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg" rel="noopener">Ismail Aissoub</a>, CC BY 4.0</li><li>Olivier Becht : <a href="https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg" rel="noopener">Palácio do Planalto (Ricardo Stuckert/PR)</a>, CC BY 2.0</li><li>Dominique de Villepin : <a href="https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg" rel="noopener">Georges Seguin (Okki)</a>, CC BY-SA 3.0</li><li>Bruno Retailleau : <a href="https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg" rel="noopener">Anthony Montardy</a>, CC BY 4.0</li><li>David Lisnard : <a href="https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg" rel="noopener">Grégor Sauvagère</a>, CC BY-SA 4.0</li><li>Xavier Bertrand : <a href="https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg" rel="noopener">Claudio Centonze / Union européenne, EC Audiovisual Service</a>, CC BY 4.0</li><li>Nicolas Dupont-Aignan : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg" rel="noopener">Debout la France</a>, CC BY-SA 4.0</li><li>Florian Philippot : <a href="https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg" rel="noopener">Films et documetnaires</a>, CC BY 4.0</li><li>François Asselineau : <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg" rel="noopener">Union Populaire Républicaine</a>, CC BY-SA 4.0</li><li>Marine Le Pen : <a href="https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg" rel="noopener">Vox España</a>, CC0 1.0</li><li>Éric Zemmour : <a href="https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg" rel="noopener">Anh De France</a>, CC0 1.0</li><li>Natacha Polony : <a href="https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jean Lassalle : <a href="https://commons.wikimedia.org/wiki/File:Jean_Lassalle_03_(cropped).jpg" rel="noopener">Antoine Lamielle</a>, CC BY-SA 4.0</li><li>Juan Branco : <a href="https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg" rel="noopener">Web Summit (Vaughn Ridley/Web Summit via Sportsfile)</a>, CC BY 2.0</li><li>Francis Lalanne : <a href="https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Teddy Riner : <a href="https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jacques Chirac : <a href="https://commons.wikimedia.org/wiki/File:Jacques_Chirac_(1997)_(cropped).jpg" rel="noopener">Christian Lambiotte / European Communities, 1997</a>, CC BY 4.0</li><li>Nicolas Sarkozy : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Sarkozy_in_2010.jpg" rel="noopener">European People's Party</a>, CC BY 2.0</li><li>François Hollande : <a href="https://commons.wikimedia.org/wiki/File:Francois_Hollande_2005.jpg" rel="noopener">Kenji-Baptiste OIKAWA</a>, CC BY-SA 3.0</li><li>Emmanuel Macron : <a href="https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2021.jpg" rel="noopener">Заеднички изјави за медиуми пред работната вечера во Париз со претседателот на Франција Емануел Макрон (Flickr)</a>, CC0 1.0</li></ul></details></div><div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Les candidats peu documentés ne peuvent pas être classés équitablement : ils sont signalés « Non connu à ce jour » dans les choix de ta position quand leur tendance est identifiable, ce n'est pas un jugement sur leurs idées.</div>
+      <div class="source"><b>Photos des candidats et des présidents</b>Portraits libres de droits issus de <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> (licences Creative Commons ou domaine public), recadrés en miniature. Quand aucune photo libre vérifiable n'existe pour un candidat, un avatar à initiales la remplace : photo libre non connue à ce jour. <details class="credits-photos"><summary>Crédits photo détaillés</summary><ul><li>Jean-Luc Mélenchon : <a href="https://commons.wikimedia.org/wiki/File:Jean-Luc_M%C3%A9lenchon_2022_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Raphaël Glucksmann : <a href="https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795_(cropped).jpg" rel="noopener">Harald Krichel</a>, CC BY-SA 4.0</li><li>Fabien Roussel : <a href="https://commons.wikimedia.org/wiki/File:Fabien_Roussel_10042023.jpeg" rel="noopener">NakaraZn</a>, CC0 1.0</li><li>Delphine Batho : <a href="https://commons.wikimedia.org/wiki/File:Delphine_Batho.png" rel="noopener">DeuxSevres79</a>, CC BY-SA 4.0</li><li>Nathalie Arthaud : <a href="https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg" rel="noopener">Kokluts</a>, CC BY-SA 4.0</li><li>Édouard Philippe : <a href="https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_2019_(cropped).jpg" rel="noopener">Jacques Paquier</a>, CC BY 2.0</li><li>Gabriel Attal : <a href="https://commons.wikimedia.org/wiki/File:Gabriel_Attal_2025_(close_crop).jpg" rel="noopener">Ismail Aissoub</a>, CC BY 4.0</li><li>Olivier Becht : <a href="https://commons.wikimedia.org/wiki/File:Olivier_Becht_2023_(cropped).jpg" rel="noopener">Palácio do Planalto (Ricardo Stuckert/PR)</a>, CC BY 2.0</li><li>Dominique de Villepin : <a href="https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg" rel="noopener">Georges Seguin (Okki)</a>, CC BY-SA 3.0</li><li>Bruno Retailleau : <a href="https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg" rel="noopener">Anthony Montardy</a>, CC BY 4.0</li><li>David Lisnard : <a href="https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg" rel="noopener">Grégor Sauvagère</a>, CC BY-SA 4.0</li><li>Xavier Bertrand : <a href="https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg" rel="noopener">Claudio Centonze / Union européenne, EC Audiovisual Service</a>, CC BY 4.0</li><li>Nicolas Dupont-Aignan : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg" rel="noopener">Debout la France</a>, CC BY-SA 4.0</li><li>Florian Philippot : <a href="https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg" rel="noopener">Films et documetnaires</a>, CC BY 4.0</li><li>François Asselineau : <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_ASSELINEAU.jpg" rel="noopener">Union Populaire Républicaine</a>, CC BY-SA 4.0</li><li>Marine Le Pen : <a href="https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg" rel="noopener">Vox España</a>, CC0 1.0</li><li>Éric Zemmour : <a href="https://commons.wikimedia.org/wiki/File:Portrait_d%27%C3%89ric_Zemmour,_avril_2022.jpg" rel="noopener">Anh De France</a>, CC0 1.0</li><li>Natacha Polony : <a href="https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jean Lassalle : <a href="https://commons.wikimedia.org/wiki/File:Jean_Lassalle_03_(cropped).jpg" rel="noopener">Antoine Lamielle</a>, CC BY-SA 4.0</li><li>Juan Branco : <a href="https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg" rel="noopener">Web Summit (Vaughn Ridley/Web Summit via Sportsfile)</a>, CC BY 2.0</li><li>Francis Lalanne : <a href="https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg" rel="noopener">Thomas Bresson</a>, CC BY 4.0</li><li>Teddy Riner : <a href="https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg" rel="noopener">Georges Biard</a>, CC BY-SA 3.0</li><li>Jacques Chirac : <a href="https://commons.wikimedia.org/wiki/File:Jacques_Chirac_(1997)_(cropped).jpg" rel="noopener">Christian Lambiotte / European Communities, 1997</a>, CC BY 4.0</li><li>Nicolas Sarkozy : <a href="https://commons.wikimedia.org/wiki/File:Nicolas_Sarkozy_in_2010.jpg" rel="noopener">European People's Party</a>, CC BY 2.0</li><li>François Hollande : <a href="https://commons.wikimedia.org/wiki/File:Francois_Hollande_2005.jpg" rel="noopener">Kenji-Baptiste OIKAWA</a>, CC BY-SA 3.0</li><li>Emmanuel Macron : <a href="https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2021.jpg" rel="noopener">Заеднички изјави за медиуми пред работната вечера во Париз со претседателот на Франција Емануел Макрон (Flickr)</a>, CC0 1.0</li></ul></details></div><div class="source"><b>Méthode du test</b>Chaque proposition cochée donne des points aux candidats dont les positions publiques documentées s'en rapprochent, et déplace un curseur sur un axe gauche-droite. Un candidat n'est classé que si ses positions publiques sont documentées sur au moins quatre des huit sujets. En dessous, il est signalé « Non connu à ce jour » dans les choix de ta position quand sa tendance est identifiable : ce n'est pas un jugement sur ses idées, c'est un manque d'information.</div>
     </div>
     <div class="methode">
       <h3>Comment le test calcule ton résultat, en langage simple</h3>
@@ -1086,7 +1142,7 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
         <li><b>Ta tendance :</b> chaque proposition que tu coches est située sur un axe qui va de la gauche radicale à l'extrême droite. On fait la moyenne de tes choix : c'est ce qui place le curseur et donne ta tendance estimée.</li>
         <li><b>Le pourcentage d'un candidat :</b> c'est la part de tes propositions cochées que ce candidat porte publiquement. Si tu coches 10 idées et qu'un candidat en défend 7, il est à 70 %.</li>
         <li><b>Les candidats proposés :</b> d'abord ceux de ta tendance, classés par pourcentage, puis ceux d'autres tendances qui recoupent au moins 30 % de tes choix.</li>
-        <li><b>Les limites :</b> seules les positions publiques documentées comptent. Un candidat sans programme connu est « Non connu à ce jour » et non classable : ce n'est pas un jugement sur ses idées, c'est un manque d'information. Le résultat dépend entièrement des propositions proposées et de tes choix, il oriente, il ne décide pas à ta place.</li>
+        <li><b>Les limites :</b> seules les positions publiques documentées comptent. Un candidat documenté sur moins de quatre sujets sur huit est « Non connu à ce jour » et non classable : ce n'est pas un jugement sur ses idées, c'est un manque d'information. Le résultat dépend entièrement des propositions proposées et de tes choix, il oriente, il ne décide pas à ta place.</li>
       </ol>
       <p>Tes réponses sont calculées dans ton navigateur et sauvegardées localement sur ton appareil pour que tu puisses reprendre le test. Aucune réponse n'est envoyée ni collectée : quand ta page de résultats s'affiche, seul un compteur anonyme de diagnostics est incrémenté de 1, sans aucune de tes réponses, pour afficher le nombre total de diagnostics réalisés.</p>
     </div>
@@ -1100,12 +1156,12 @@ body.test-actif #retour-haut{opacity:0!important;pointer-events:none!important;t
       <h3>FAQ, tes questions</h3>
       <details><summary>C'est quoi, une orientation politique ?</summary><p>C'est la famille d'idées dont tu es le plus proche : plutôt pour plus de redistribution et de services publics, plutôt pour moins d'impôts et plus d'ordre, plutôt au centre… Ce n'est pas une étiquette définitive ni une carte de parti. Tes idées peuvent mélanger plusieurs familles selon les sujets, et c'est normal.</p></details>
       <details><summary>Pourquoi plusieurs candidats dans ma tendance ?</summary><p>Parce qu'une même tendance compte souvent plusieurs candidats, avec des nuances différentes. Le test les classe selon la part de tes choix que chacun défend publiquement. À toi ensuite de les comparer thème par thème dans le comparateur pour voir ce qui les distingue.</p></details>
-      <details><summary>Que veut dire « Non connu à ce jour » ?</summary><p>Que le candidat n'a pas encore publié de programme, ou pas de position publique connue sur ce sujet, au 18 décembre 2026. On préfère l'écrire plutôt qu'inventer. Ces candidats ne sont pas classés dans le test, faute d'information, ce qui ne dit rien de leurs idées.</p></details>
+      <details><summary>Que veut dire « Non connu à ce jour » ?</summary><p>Que le candidat n'a pas de position publique connue sur ce sujet, au 18 décembre 2026. On préfère l'écrire plutôt qu'inventer. Un candidat sans programme publié peut quand même avoir des déclarations ponctuelles : elles sont affichées comme telles, sans en faire un programme. Dans le test, un candidat documenté sur moins de quatre sujets sur huit n'est pas classé, faute d'information, ce qui ne dit rien de ses idées.</p></details>
       <details><summary>Mes réponses sont-elles envoyées quelque part ?</summary><p>Non. Le calcul se fait dans ton navigateur, sur ton appareil. Tes réponses sont seulement sauvegardées localement pour que tu puisses reprendre le test. Aucune réponse n'est envoyée ni collectée, il n'y a pas de compte. Quand ta page de résultats s'affiche, seul un compteur anonyme est incrémenté de 1 pour afficher le nombre de diagnostics réalisés, sans aucune de tes réponses.</p></details>
       <details><summary>Puis-je cocher plusieurs choix par thématique ?</summary><p>Oui, et c'est même recommandé : sur chaque thématique, coche toutes les idées qui te parlent, plusieurs choix en même temps. Tu peux aussi n'en cocher qu'une, ou aucune et passer le thème. Plus tu coches d'idées, plus ton orientation et tes candidats compatibles sont fiables.</p></details>
       <details><summary>Le site est-il lié à un parti ?</summary><p>Non. Cap 2027 est un site indépendant d'information citoyenne, sans affiliation à un parti, un candidat ou une institution. Il ne recommande aucun vote : il t'aide à situer ta position et à découvrir tes choix possibles, puis tu décides.</p></details>
     </div>
-    <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le 18 avril 2027, second tour le 2 mai 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages avant le 12 mars 2027. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
+    <p class="fin">Cap 2027, l'élection en clair. Premier tour annoncé le dimanche 18 avril 2027, second tour le dimanche 2 mai 2027, dates annoncées en Conseil des ministres le 1er juillet 2026 et définitives seulement avec le décret de convocation des électeurs, pas encore publié au 18 décembre 2026. Pour voter, inscription sur les listes électorales avant le 12 mars 2027. Liste officielle des candidats arrêtée par le Conseil constitutionnel au printemps 2027, après dépôt des 500 parrainages d'élus, venus d'au moins 30 départements ou collectivités, avant le 12 mars 2027 à 18 heures. Ce site ne recommande aucun vote : il t'aide à te faire ton avis.</p>
   </div>
 </footer>
 <button type="button" id="retour-haut" aria-label="Retour en haut de la page">↑</button>
@@ -1140,7 +1196,7 @@ const PEU="Non connu à ce jour";
 const CANDIDATS=[
 {id:"melenchon",nom:"Jean-Luc Mélenchon",parti:"La France insoumise",famille:"gauche",statut:"publie",statutTexte:"Programme publié : L'Avenir en commun (6 novembre 2026)",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg/500px-Jean-Luc_M%C3%A9lenchon_2022_%28cropped%29.jpg",positions:{
  eco:"Révolution fiscale : impôt sur le revenu à 14 tranches, ISF rétabli avec volet climatique, taxe Zucman de 2 % sur les patrimoines de plus de 100 M€, héritage maximal de 12 M€.",
- travail:"SMIC à 1 700 € net, salaires indexés sur l'inflation, 6e semaine de congés payés, négociation vers les 32 heures. Retraite à 60 ans après 40 annuités, pension minimale au niveau du SMIC.",
+ travail:"SMIC à 1 700 € net, salaires indexés sur l'inflation, 6e semaine de congés payés, négociation vers les 32 heures. Retraite à 60 ans après 40 annuités, sans calendrier précis publié, pension minimale au niveau du SMIC.",
  ecolo:"Planification écologique et « règle verte » : sortie des fossiles avant 2050, 100 % renouvelables au plus tard en 2060, fermeture progressive des centrales nucléaires.",
  immig:"Régularisation des travailleurs, étudiants et parents d'enfants scolarisés sans papiers, carte de séjour de dix ans comme référence, fermeture des centres de rétention, vote des résidents étrangers aux élections locales.",
  secu:"Police de proximité rétablie, démantèlement des BAC et de la BRAV-M, autorité indépendante à la place de l'IGPN, légalisation du cannabis.",
@@ -1148,7 +1204,7 @@ const CANDIDATS=[
  europe:"Désobéissance aux règles européennes incompatibles avec le programme, sortie des traités de libre-échange, sortie du commandement intégré de l'OTAN.",
  insti:"VIe République par une assemblée constituante, référendum d'initiative citoyenne, révocation des élus, proportionnelle."}},
 {id:"glucksmann",nom:"Raphaël Glucksmann",parti:"Place publique, candidat commun PS / Place publique / GRS",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Révolution écologique, les premiers 100 jours",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Rapha%C3%ABl_Glucksmann-1040795_%28cropped%29.jpg/500px-Rapha%C3%ABl_Glucksmann-1040795_%28cropped%29.jpg",positions:{
- eco:"Taxation du 1 % des plus gros héritages pour baisser la CSG sur les salaires : gain annoncé de 85 à 150 € nets par mois sous 4 000 € nets. Dette stabilisée en 2032 annoncée.",
+ eco:"Taxation du 1 % des plus gros héritages, au-dessus de 2 M€, pour baisser la CSG sur les salaires : gain annoncé de 85 à 150 € nets par mois sous 4 000 € nets, dès le 1er septembre 2027. Dette stabilisée en 2032 annoncée.",
  travail:"SMIC à 1 700 € net annoncé, abrogation de la réforme des retraites de 2023 (retour à 62 ans), refus d'un retour général à 60 ans, réforme négociée avec les partenaires sociaux.",
  ecolo:"200 Md€ d'investissement public sur le quinquennat pour sortir des fossiles, nucléaire prolongé et nouveaux réacteurs, renouvelables doublés d'ici 2035, 1 million de voitures électriques en leasing social.",
  immig:"Convention citoyenne sur l'immigration, régularisation de travailleurs sans papiers, abrogation de la loi immigration de 2024, répartition européenne des demandeurs d'asile.",
@@ -1157,9 +1213,9 @@ const CANDIDATS=[
  europe:"Grand emprunt européen, fin du droit de veto dans l'UE, parapluie nucléaire français étendu aux partenaires européens, aide militaire accrue à l'Ukraine.",
  insti:"Proportionnelle intégrale aux législatives, suppression du 49.3, motion de censure constructive, référendum d'initiative citoyenne généralisé."}},
 {id:"roussel",nom:"Fabien Roussel",parti:"Parti communiste français",famille:"gauche",statut:"premieres",statutTexte:"Premières propositions : Vivre mieux ! En 20 mesures",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Fabien_Roussel_10042023.jpeg/500px-Fabien_Roussel_10042023.jpeg",positions:{
- eco:"SMIC à 1 700 € net, carburant plafonné à 1,60 €/litre, TVA énergie à 5,5 %, ISF rétabli, 80 Md€ de recettes nouvelles par an annoncés, pôle public bancaire et énergétique.",
+ eco:"SMIC à 2 200 € brut, soit environ 1 700 € net, carburant plafonné à 1,60 €/litre, TVA énergie à 5,5 %, ISF rétabli, 80 Md€ de recettes nouvelles par an annoncés, pôle public bancaire et énergétique.",
  travail:"Retraite à 60 ans à taux plein, aucune pension sous le SMIC, salaires +5 % indexés sur l'inflation, réduction du temps de travail vers 32 heures, interdiction des licenciements boursiers.",
- ecolo:"Plan climat de 500 Md€ sur cinq ans, relance du nucléaire, 1 million de véhicules électriques français à moins de 10 000 €, sortie du marché européen de l'électricité.",
+ ecolo:"Fonds de 500 Md€ sur cinq ans pour l'industrie et le climat, relance du nucléaire, 1 million de véhicules électriques français à moins de 10 000 €, sortie du marché européen de l'électricité.",
  secu:"Loi intégrale contre les violences sexuelles et sexistes, réouverture de commissariats et services publics fermés, opposition aux peines planchers automatiques.",
  sante:"Plus de soignants à l'hôpital, refus de la hausse des franchises médicales, remboursement à 100 % des soins prescrits. École et jeunesse présentées comme priorité.",
  europe:"Rupture avec les règles budgétaires européennes, refus du Mercosur, sortie du marché européen de l'électricité et du commandement intégré de l'OTAN.",
@@ -1196,7 +1252,7 @@ const CANDIDATS=[
  europe:"Refus de l'argent et des soldats pour les « guerres impérialistes », refus du réarmement et du futur porte-avions."}},
 {id:"philippe",nom:"Édouard Philippe",parti:"Horizons",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : Croire en nous, volume 1",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%C3%89douard_Philippe_2019_%28cropped%29.jpg/500px-%C3%89douard_Philippe_2019_%28cropped%29.jpg",positions:{
  eco:"Déficit sous 2,5 % du PIB en fin de quinquennat, règle d'or budgétaire par référendum, aucun nouvel impôt pendant cinq ans, 250 000 postes de fonctionnaires en moins, baisse de 50 Md€ des impôts de production.",
- travail:"Sortie négociée des 35 heures, heures au-delà exonérées d'impôt et de cotisations, chômage indemnisé 12 mois maximum avant 50 ans, trois jours de carence pour tous. Retraite portée progressivement à 65 ans et 45 annuités, capitalisation collective obligatoire.",
+ travail:"Sortie négociée des 35 heures, heures au-delà exonérées d'impôt et de cotisations, chômage indemnisé 12 mois maximum avant 50 ans, trois jours de carence pour tous. Retraite portée progressivement à 65 ans et 45 annuités en moins de dix ans, capitalisation collective obligatoire, 500 € versés par l'État au premier emploi.",
  ecolo:"Relance du nucléaire avec 8 EPR supplémentaires en plus des 6 prévus, renouvelables et électrification, fonds d'adaptation au changement climatique de 2 Md€ par an.",
  immig:"Immigration légale divisée par deux, suspension du regroupement familial pendant le quinquennat, quotas d'immigration de travail, dénonciation de l'accord franco-algérien de 1968, rétablissement de la double peine.",
  secu:"« État d'urgence narco » dans les zones les plus touchées, peines planchers rétablies, courtes peines dès la première infraction, suppression du juge d'application des peines, 30 000 places de prison.",
@@ -1204,7 +1260,7 @@ const CANDIDATS=[
  europe:"Soutien plein à l'Ukraine, armements « made in Europe », service national obligatoire rétabli, réservistes de 45 000 à 250 000.",
  insti:"Dissolution de l'Assemblée dès l'élection, une vingtaine d'ordonnances dès juillet 2027, président qui « préside et non gouverne », référendum sur la règle d'or budgétaire."}},
 {id:"attal",nom:"Gabriel Attal",parti:"Renaissance",famille:"centre",statut:"premieres",statutTexte:"Premières propositions : livret de 74 engagements",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/500px-Gabriel_Attal_2025_%28close_crop%29.jpg",positions:{
- eco:"150 Md€ d'économies sur le quinquennat, déficit sous 3 % avant 2032, règle d'or constitutionnelle par référendum, aucune hausse d'impôts pendant cinq ans, suppression de la CSG sur les revenus d'activité dès l'été 2027.",
+ eco:"150 Md€ d'économies sur le quinquennat, déficit sous 3 % avant 2032, règle d'or constitutionnelle par référendum, aucune hausse d'impôts pendant cinq ans, suppression de la CSG sur les 3 000 premiers euros bruts de salaire dès l'été 2027, gain annoncé jusqu'à 270 € nets par mois.",
  travail:"Chômage indemnisé 15 mois au plus, suppression du plafond d'heures supplémentaires, semaine de quatre jours sans réduction d'heures là où c'est possible. Retraites : suppression de l'âge légal, régime universel par points, pilier de capitalisation, 1 000 € placés à chaque naissance.",
  ecolo:"Baisse des émissions portée à 5 % par an d'ici 2030, nucléaire et renouvelables, voiture propre par TVA réduite et leasing social, prix de l'électricité stables cinq ans.",
  immig:"« Accueillir moins pour accueillir mieux » : système à points inspiré du Canada, quotas limitatifs votés par le Parlement, réduction du regroupement familial.",
@@ -1231,8 +1287,8 @@ const CANDIDATS=[
  europe:"Europe souveraine par pactes de pays volontaires : Conseil de sécurité européen à cinq États, agence européenne d'innovation de défense, agence de souveraineté énergétique.",
  insti:"Référendum citoyen dès 5 millions de signatures, droit de vote à 16 ans et obligation de vote, motion de défiance constructive, charte des droits sociaux dans la Constitution."}},
 {id:"retailleau",nom:"Bruno Retailleau",parti:"Les Républicains",famille:"droite",statut:"premieres",statutTexte:"Premières propositions : Mon projet pour la France",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg/500px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg",positions:{
- eco:"197 Md€ d'économies en cinq ans, déficit sous 3 % du PIB en 2031, 51 Md€ rendus aux ménages et entreprises, baisse de 30 Md€ des prélèvements sur les entreprises, 400 000 agents publics partant à la retraite non remplacés.",
- travail:"Heures supplémentaires exonérées de cotisations, aides non contributives plafonnées à 70 % du Smic, chômage supprimé après trois refus d'offres raisonnables. Retraite dès 63 ans avec décote, taux plein à 65 ans, part de capitalisation.",
+ eco:"197 Md€ d'économies en 2032, dont 146 Md€ pour réduire le déficit et 51 Md€ rendus aux ménages et entreprises, déficit sous 3 % du PIB en 2031 puis 2,2 % en 2032, baisse de 30 Md€ des prélèvements sur les entreprises, 400 000 agents publics partant à la retraite non remplacés.",
+ travail:"Heures supplémentaires exonérées de cotisations, aides non contributives plafonnées à 70 % du Smic, chômage supprimé après trois refus d'offres raisonnables. Retraite dès 63 ans avec décote d'environ 7 % par année avant 65 ans, taux plein garanti à 65 ans, part de capitalisation.",
  ecolo:"Nucléaire comme socle, huit EPR2 supplémentaires après les six premiers, fin du soutien public aux nouvelles installations éoliennes et photovoltaïques.",
  immig:"Révision constitutionnelle ouvrant le référendum aux questions migratoires, suppression du droit du sol par référendum, cinq ans de résidence et d'activité exigés pour les prestations familiales.",
  secu:"Référendum sur la justice pénale, peines planchers et courtes peines rétablies, encadrement strict du juge de l'application des peines, régime d'exception contre le narcotrafic.",
@@ -1241,7 +1297,7 @@ const CANDIDATS=[
  insti:"Règle d'or budgétaire dans la Constitution par référendum, référendum de l'article 11 élargi à tout le champ de la loi, seuil du référendum d'initiative partagée abaissé à 2,5 millions de signatures."}},
 {id:"lisnard",nom:"David Lisnard",parti:"Nouvelle Énergie",famille:"droite",statut:"publie",statutTexte:"Programme publié : Le programme de Nouvelle Énergie pour 2027",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/500px-David_Lisnard_en_2026.jpg",positions:{
  eco:"80 Md€ d'économies la première année, 200 Md€ en rythme de croisière, dépense publique sous 50 % du PIB en dix ans, baisse de 40 Md€ des impôts de production, impôt sur les sociétés à 20 %.",
- travail:"Baisse de 120 Md€ des cotisations sociales, environ 400 € nets de plus par mois en moyenne annoncés. Retraite mixte avec capitalisation collective obligatoire, socle de répartition dès 65 ans, minimum vieillesse à 1 000 €.",
+ travail:"Baisse de 120 Md€ des cotisations sociales, environ 400 € nets de plus par mois en moyenne annoncés. Âge légal de retraite porté à 65 ans, retraite mixte avec capitalisation collective obligatoire, socle de répartition dès 65 ans, minimum vieillesse à 1 000 €.",
  ecolo:"Nucléaire abondant, réacteurs prolongés jusqu'à 60 ans, EPR et mini-réacteurs, rémunération des services environnementaux des agriculteurs plutôt que contraintes supplémentaires.",
  immig:"Titres de séjour divisés par huit, rétention administrative jusqu'à 24 mois, suppression de l'AME remplacée par une aide d'urgence, asile traité dans les consulats, retour sur l'accord franco-algérien de 1968.",
  secu:"Effectifs des juridictions correctionnelles doublés, peines planchers rétablies, fin des réductions de peine automatiques, armement possible des polices municipales volontaires.",
@@ -1279,8 +1335,8 @@ const CANDIDATS=[
  immig:"Rétablissement des contrôles aux frontières sur les personnes, les marchandises et les capitaux, grand référendum sur l'immigration évoqué.",
  insti:"Référendum d'initiative citoyenne, suppression des régions, réduction du nombre de députés et sénateurs, budget de la présidence divisé par deux."}},
 {id:"lepen",nom:"Marine Le Pen",parti:"Rassemblement national",famille:"extreme-droite",statut:"premieres",statutTexte:"Plans thématiques publiés, pas de programme complet à ce stade",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg/500px-Marine_Le_Pen_%C3%A0_Mormant-sur-Vernisson_le_9_juin_2025.jpg",positions:{
- eco:"Contre-budget d'octobre 2026 : 140 Md€ d'économies d'ici 2032, déficit sous 3 % en 2030, baisse nette d'impôts de 30 Md€ sur le quinquennat, TVA énergie et carburants ramenée à 5,5 %, suppression d'impôts de production.",
- travail:"Âge légal de retraite ramené à 62 ans avec 42 annuités, départ à 60 ans après 40 annuités pour ceux ayant commencé avant 20 ans, pensions réindexées sur l'inflation, hausse de salaires de 10 % exonérée de cotisations patronales jusqu'à trois Smic.",
+ eco:"Contre-budget du 6 octobre 2026 : 140 Md€ d'économies nettes en 2032 par rapport à 2026, déficit sous 3 % en 2030, baisse nette d'impôts de 30 Md€ d'ici 2032, TVA énergie et carburants ramenée à 5,5 % annoncée, suppression d'impôts de production.",
+ travail:"Retraite entre 60 et 62 ans selon l'âge du premier emploi stable : 60 ans après 40 annuités pour ceux ayant commencé avant 20 ans, jusqu'à 62 ans et 42 annuités après 23 ans, réforme de 2023 abrogée au 1er janvier 2028, pilier de capitalisation obligatoire, pensions réindexées sur l'inflation, hausse de salaires de 10 % exonérée de cotisations patronales jusqu'à trois Smic.",
  ecolo:"Nucléaire prioritaire, arrêt des projets éoliens et suppression des tarifs de rachat des énergies intermittentes, suppression des ZFE, rejet d'une écologie « punitive ».",
  immig:"Référendum constitutionnel dès la victoire : fin du droit du sol et du regroupement familial, priorité nationale pour logements sociaux et APL, prestations de solidarité après cinq ans de travail en France, AME remplacée par une aide d'urgence vitale.",
  europe:"Europe des nations, contribution nette de la France au budget européen fortement réduite, « stopper » le Pacte vert, aucun nouvel élargissement, pas de Frexit annoncé.",
@@ -1288,8 +1344,8 @@ const CANDIDATS=[
  secu:"« Tolérance zéro » annoncée en octobre 2026, peines planchers pour la récidive, le trafic de stupéfiants et les violences sur forces de l'ordre et élus, sans chiffrage d'effectifs ni de places de prison à ce stade.",
  sante:"Éducation : exclusion des élèves de plus de 16 ans auteurs de dégradations ou de menaces annoncée en octobre 2026. Volet santé 2027 non publié à ce stade."}},
 {id:"zemmour",nom:"Éric Zemmour",parti:"Reconquête",famille:"extreme-droite",statut:"premieres",statutTexte:"Premières propositions : Nos priorités pour les Français",photo:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/500px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",positions:{
- eco:"« Dépenser moins pour taxer moins » : suppression de la CSG sur les revenus du travail présentée comme +10 % de revenus pour les actifs, baisse de 40 centimes des taxes sur les carburants, fin des droits de succession et de l'impôt sur la fortune.",
- travail:"Aides sociales non contributives, allocations familiales et logement social réservés aux Français. Âge légal de retraite relevé progressivement à 64 voire 65 ans d'ici 2030 selon ses déclarations, part de capitalisation introduite, sans projet détaillé publié.",
+ eco:"« Dépenser moins pour taxer moins » : 280 Md€ de dépenses publiques en moins annoncés, moitié pour baisser les impôts, moitié pour réduire le déficit, suppression de la CSG sur les revenus du travail présentée comme +10 % de revenus pour les actifs, baisse de 40 centimes des taxes sur les carburants, fin des droits de succession et de l'impôt sur la fortune.",
+ travail:"Aides sociales non contributives, allocations familiales et logement social réservés aux Français, chômage indemnisé 12 mois maximum. Âge de départ à la retraite relevé à 64 ans en 2032 puis 65 ans en 2036, bascule progressive vers la capitalisation sur 20 à 30 ans pour les générations nées après 1980, minimum vieillesse maintenu en répartition.",
  immig:"Arrêt de l'immigration légale et illégale, « remigration » des étrangers en situation irrégulière, délinquants et chômeurs de longue durée, suppression de l'AME, fin du regroupement familial et du droit du sol.",
  secu:"Peines planchers, loi anti-casseurs, fin des aménagements de peine et de l'excuse de minorité, amendes prélevées sur salaires et aides sociales, 100 000 places de prison en 24 mois.",
  sante:"Suppression des ARS et du numerus clausus, missions élargies des infirmiers et pharmaciens. Éducation : fin du collège unique, examens d'entrée en sixième et en seconde, français et mathématiques renforcés.",
@@ -1395,36 +1451,36 @@ const CANDIDATS=[
    axe : -3 (gauche radicale) à +3 (extrême droite)
    proches : candidats dont les positions publiques documentées s'en rapprochent */
 const PROPOSITIONS=[
-{theme:"eco",texte:"Taxer beaucoup plus les très hauts revenus et les grandes fortunes pour financer les services publics.",axe:-3,proches:["melenchon","arthaud","kazib","roussel","branco"]},
+{theme:"eco",texte:"Taxer beaucoup plus les très hauts revenus et les grandes fortunes pour financer les services publics.",axe:-3,proches:["melenchon","arthaud","kazib","roussel","branco","glucksmann","villepin"]},
 {theme:"eco",texte:"Baisser les impôts et les charges des entreprises pour créer de l'emploi.",axe:2,proches:["lisnard","retailleau","zemmour","philippe","attal"]},
-{theme:"eco",texte:"Protéger l'industrie française par des barrières douanières, même si certains prix augmentent.",axe:2,proches:["dupontaignan","branco","polony","lalanne"]},
+{theme:"eco",texte:"Protéger l'industrie française par des barrières douanières, même si certains prix augmentent.",axe:2,proches:["dupontaignan","branco","polony","melenchon"]},
 {theme:"eco",texte:"Investir massivement dans l'innovation et les entreprises, en gardant les finances publiques sous contrôle.",axe:0,proches:["attal","philippe","glucksmann","villepin","becht"]},
-{theme:"travail",texte:"Retraite à 60 ans pour tout le monde, financée par les cotisations et les hauts revenus.",axe:-3,proches:["melenchon","roussel","labib"]},
-{theme:"travail",texte:"Travailler plus longtemps est nécessaire pour financer les retraites.",axe:2,proches:["philippe","retailleau","lisnard"]},
-{theme:"travail",texte:"Augmenter fortement le Smic et les bas salaires, quitte à contraindre les entreprises.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","labib"]},
-{theme:"travail",texte:"Priorité d'emploi aux Français plutôt qu'aux étrangers.",axe:3,proches:["lepen","zemmour","dupontaignan"]},
-{theme:"ecolo",texte:"Sortir vite des énergies fossiles, même si ça change nos modes de vie.",axe:-2,proches:["batho","glucksmann","melenchon","branco"]},
-{theme:"ecolo",texte:"Le nucléaire est indispensable pour une électricité propre et pas chère.",axe:1,proches:["roussel","philippe","attal","retailleau","lisnard","lepen","dupontaignan"]},
-{theme:"ecolo",texte:"Stop aux contraintes écologiques qui pénalisent les automobilistes et les agriculteurs.",axe:3,proches:["lepen","philippot","dupontaignan","collovati"]},
-{theme:"ecolo",texte:"Protéger les animaux et mettre fin à l'élevage intensif.",axe:-1,proches:["markovic","batho","philippot"]},
-{theme:"immig",texte:"Accueillir dignement les migrants et régulariser les sans-papiers.",axe:-3,proches:["melenchon","arthaud","kazib","labib"]},
-{theme:"immig",texte:"Réduire fortement l'immigration et durcir l'accès aux aides sociales.",axe:3,proches:["lepen","zemmour","retailleau","dupontaignan","philippot"]},
-{theme:"immig",texte:"Immigration contrôlée, intégration exigeante par la langue et le travail.",axe:1,proches:["philippe","attal","lisnard","villepin","polony","becht"]},
+{theme:"travail",texte:"Retraite à 60 ans pour tout le monde, financée par les cotisations et les hauts revenus.",axe:-3,proches:["melenchon","roussel","kazib"]},
+{theme:"travail",texte:"Travailler plus longtemps est nécessaire pour financer les retraites.",axe:2,proches:["philippe","retailleau","lisnard","zemmour","bertrand"]},
+{theme:"travail",texte:"Augmenter fortement le Smic et les bas salaires, quitte à contraindre les entreprises.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","glucksmann"]},
+{theme:"travail",texte:"Priorité d'emploi aux Français plutôt qu'aux étrangers.",axe:3,proches:["lepen","zemmour"]},
+{theme:"ecolo",texte:"Sortir vite des énergies fossiles, même si ça change nos modes de vie.",axe:-2,proches:["batho","glucksmann","melenchon"]},
+{theme:"ecolo",texte:"Le nucléaire est indispensable pour une électricité propre et pas chère.",axe:1,proches:["roussel","philippe","attal","retailleau","lisnard","lepen","dupontaignan","glucksmann","zemmour"]},
+{theme:"ecolo",texte:"Stop aux contraintes écologiques qui pénalisent les automobilistes et les agriculteurs.",axe:3,proches:["lepen","philippot","dupontaignan","collovati","zemmour"]},
+{theme:"ecolo",texte:"Protéger les animaux et mettre fin à l'élevage intensif.",axe:-1,proches:["markovic"]},
+{theme:"immig",texte:"Accueillir dignement les migrants et régulariser les sans-papiers.",axe:-3,proches:["melenchon","arthaud","kazib","labib","glucksmann"]},
+{theme:"immig",texte:"Réduire fortement l'immigration et durcir l'accès aux aides sociales.",axe:3,proches:["lepen","zemmour","retailleau","dupontaignan","philippot","philippe","lisnard"]},
+{theme:"immig",texte:"Immigration contrôlée, intégration exigeante par la langue et le travail.",axe:1,proches:["attal","villepin","polony","becht"]},
 {theme:"immig",texte:"Politique d'asile européenne commune, dans le respect des droits humains.",axe:-1,proches:["glucksmann"]},
-{theme:"secu",texte:"Peines plus lourdes et tolérance zéro face à la délinquance.",axe:3,proches:["zemmour","retailleau","attal","dupontaignan"]},
-{theme:"secu",texte:"Priorité à la prévention, à l'éducation et à la police de proximité.",axe:-2,proches:["melenchon","branco"]},
-{theme:"secu",texte:"Dénoncer les violences policières et refonder la police.",axe:-3,proches:["melenchon","kazib","branco","mlekuz"]},
-{theme:"secu",texte:"Plus de moyens pour la justice et les forces de l'ordre, dans le respect de l'État de droit.",axe:0,proches:["villepin","philippe","becht","riner"]},
-{theme:"sante",texte:"Recruter massivement soignants et enseignants, hôpital et école 100 % publics.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","batho"]},
+{theme:"secu",texte:"Peines plus lourdes et tolérance zéro face à la délinquance.",axe:3,proches:["zemmour","retailleau","attal","dupontaignan","lepen","lisnard"]},
+{theme:"secu",texte:"Priorité à la prévention, à l'éducation et à la police de proximité.",axe:-2,proches:["melenchon","branco","roussel"]},
+{theme:"secu",texte:"Dénoncer les violences policières et refonder la police.",axe:-3,proches:["melenchon","kazib","branco","mlekuz","mathieu"]},
+{theme:"secu",texte:"Plus de moyens pour la justice et les forces de l'ordre, dans le respect de l'État de droit.",axe:0,proches:["villepin","becht","riner","lisnard"]},
+{theme:"sante",texte:"Recruter massivement soignants et enseignants, hôpital et école 100 % publics.",axe:-2,proches:["melenchon","roussel","arthaud","kazib","labib"]},
 {theme:"sante",texte:"Réformer l'hôpital et l'école avec plus d'autonomie et d'évaluation.",axe:1,proches:["philippe","attal","lisnard","retailleau"]},
-{theme:"sante",texte:"Lutter contre les déserts médicaux et garder les hôpitaux de proximité.",axe:0,proches:["villepin","roussel","dupontaignan","polony","riner"]},
-{theme:"sante",texte:"Priorité d'accès aux soins et aux aides pour les Français.",axe:3,proches:["lepen","zemmour","dupontaignan"]},
-{theme:"europe",texte:"Sortir de l'Union européenne et de l'euro pour retrouver notre souveraineté.",axe:3,proches:["philippot","asselineau","dupontaignan","branco","lalanne"]},
-{theme:"europe",texte:"Une Europe plus forte : défense commune, soutien à l'Ukraine, règles communes.",axe:-1,proches:["glucksmann","attal","becht","villepin"]},
-{theme:"europe",texte:"Désobéir aux règles européennes quand elles empêchent d'appliquer le programme voté.",axe:-3,proches:["melenchon","kazib","roussel"]},
-{theme:"europe",texte:"Europe des nations : moins de Bruxelles, plus de décisions nationales.",axe:2,proches:["lepen","retailleau","lisnard","polony"]},
-{theme:"insti",texte:"Référendum d'initiative citoyenne : les citoyens proposent et votent des lois.",axe:-1,proches:["melenchon","philippot","egger","branco","lalanne","becht"]},
-{theme:"insti",texte:"Garder la Ve République, mais décentraliser vers les maires et les régions.",axe:1,proches:["lisnard","philippe","retailleau"]},
+{theme:"sante",texte:"Lutter contre les déserts médicaux et garder les hôpitaux de proximité.",axe:0,proches:["villepin","roussel","dupontaignan","polony","riner","becht","batho"]},
+{theme:"sante",texte:"Priorité d'accès aux soins et aux aides pour les Français.",axe:3,proches:["lepen","zemmour","dupontaignan","collovati"]},
+{theme:"europe",texte:"Sortir de l'Union européenne et de l'euro pour retrouver notre souveraineté.",axe:3,proches:["philippot","asselineau","dupontaignan","lalanne"]},
+{theme:"europe",texte:"Une Europe plus forte : défense commune, soutien à l'Ukraine, règles communes.",axe:-1,proches:["glucksmann","attal","becht","villepin","philippe","rohou"]},
+{theme:"europe",texte:"Désobéir aux règles européennes quand elles empêchent d'appliquer le programme voté.",axe:-3,proches:["melenchon","roussel","polony"]},
+{theme:"europe",texte:"Europe des nations : moins de Bruxelles, plus de décisions nationales.",axe:2,proches:["lepen","retailleau","lisnard","polony","bertrand"]},
+{theme:"insti",texte:"Référendum d'initiative citoyenne : les citoyens proposent et votent des lois.",axe:-1,proches:["melenchon","philippot","egger","branco","lalanne","becht","glucksmann","polony","lisnard","dupontaignan"]},
+{theme:"insti",texte:"Garder la Ve République, mais décentraliser vers les maires et les régions.",axe:1,proches:["lisnard","bertrand"]},
 {theme:"insti",texte:"VIe République : nouvelle Constitution écrite par les citoyens.",axe:-3,proches:["melenchon","kazib","branco"]},
 {theme:"insti",texte:"Proportionnelle aux législatives pour que chaque voix compte.",axe:-1,proches:["glucksmann","melenchon","rohou"]}
 ];
@@ -1444,6 +1500,7 @@ burger.addEventListener("click",()=>{
   burger.setAttribute("aria-expanded",ouvert);
 });
 menu.addEventListener("click",e=>{if(e.target.tagName==="A"){menu.classList.remove("ouvert");burger.setAttribute("aria-expanded","false");}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("ouvert")){menu.classList.remove("ouvert");burger.setAttribute("aria-expanded","false");burger.focus();}});
 
 /* ===== Comparateur ===== */
 let themeActif="eco";
@@ -1452,13 +1509,22 @@ THEMATIQUES.forEach(t=>{
   const b=document.createElement("button");
   b.className="onglet";b.textContent=t.nom;b.setAttribute("role","tab");
   b.setAttribute("aria-selected",t.id===themeActif);
+  b.tabIndex=t.id===themeActif?0:-1;
   b.addEventListener("click",()=>{
     themeActif=t.id;
-    onglets.querySelectorAll(".onglet").forEach(o=>o.setAttribute("aria-selected","false"));
-    b.setAttribute("aria-selected","true");
+    onglets.querySelectorAll(".onglet").forEach(o=>{o.setAttribute("aria-selected","false");o.tabIndex=-1;});
+    b.setAttribute("aria-selected","true");b.tabIndex=0;
     afficherCandidats();
   });
   onglets.appendChild(b);
+});
+onglets.addEventListener("keydown",e=>{
+  if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+  const tabs=[...onglets.querySelectorAll(".onglet")];
+  let i=tabs.indexOf(document.activeElement);if(i<0)return;
+  e.preventDefault();
+  i=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  tabs[i].focus();tabs[i].click();
 });
 const grille=document.getElementById("grille-candidats");
 const recherche=document.getElementById("recherche");
@@ -1472,7 +1538,7 @@ function avatarHTML(c,petit){
   const ini='<span class="'+cls+' avatar-initiales av-'+c.famille+'" aria-hidden="true">'+initiales(c.nom)+'</span>';
   if(!c.photo)return ini;
   return '<span class="avatar-wrap" style="display:contents">'+ini.replace('aria-hidden="true"','hidden aria-hidden="true"')
-    +'<img class="'+cls+'" src="'+c.photo+'" alt="'+c.nom+'" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span>';
+    +'<img class="'+cls+'" src="'+c.photo+'" alt="" width="136" height="136" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span>';
 }
 function afficherCandidats(){
   const q=normaliser(recherche.value.trim());
@@ -1485,8 +1551,10 @@ function afficherCandidats(){
     ||((a.statut==="nonpublie")-(b.statut==="nonpublie"))
     ||a.nom.localeCompare(b.nom));
   compteur.textContent=liste.length+" candidat"+(liste.length>1?"s":"")+" affiché"+(liste.length>1?"s":"");
+  const btnReset=document.getElementById("btn-reset-filtres");
+  if(btnReset)btnReset.hidden=!(q||fam);
   if(!liste.length){
-    grille.innerHTML='<div class="vide">Aucun candidat ne correspond à ta recherche. Essaie un autre nom ou enlève le filtre.</div>';
+    grille.innerHTML='<div class="vide">Aucun candidat ne correspond à ta recherche.<br><button type="button" class="btn-reset" data-reset-filtres>Réinitialiser la recherche et le filtre</button></div>';
     return;
   }
   grille.innerHTML=liste.map(c=>{
@@ -1497,19 +1565,23 @@ function afficherCandidats(){
     const inconnu=!(c.positions&&c.positions[themeActif]);
     return '<article class="cand'+(inconnu?' cand-inconnu':'')+'"><div class="identite">'+avatarHTML(c)+'<div class="identite-texte"><h3>'+c.nom+'</h3><p class="parti">'+c.parti+'</p></div></div>'
       +'<div class="badges-cand"><span class="famille '+f.classe+'">'+f.nom+'</span>'
-      +'<span class="statut"><span class="badge-statut b-'+c.statut+'">'+(c.statutTexte||s.texte)+'</span></span></div>'
+      +'<span class="statut"><span class="badge-statut b-'+c.statut+'">'+s.texte+'</span></span></div>'
+      +(c.statutTexte?'<p class="programme-titre">'+c.statutTexte+'</p>':'')
       +position+'</article>';
   }).join("");
 }
 recherche.addEventListener("input",afficherCandidats);
 filtreFamille.addEventListener("change",afficherCandidats);
+function reinitialiserFiltres(){recherche.value="";filtreFamille.value="";afficherCandidats();recherche.focus();}
+document.getElementById("btn-reset-filtres").addEventListener("click",reinitialiserFiltres);
+grille.addEventListener("click",e=>{if(e.target.closest("[data-reset-filtres]"))reinitialiserFiltres();});
 afficherCandidats();
 
 /* ===== Test guidé : une thématique par écran, jauge en direct ===== */
 const COULEURS_RANG=["bg-lime","bg-jaune","bg-rose","bg-menthe","bg-violet"];
 const TENDANCE_CANDIDATS={
  "Gauche radicale":["melenchon","roussel","arthaud","kazib","labib","branco"],
- "Gauche modérée":["glucksmann","batho","egger","markovic"],
+ "Gauche modérée":["glucksmann","batho"],
  "Centre":["philippe","attal","becht","villepin"],
  "Centre-droit":["lisnard","bertrand","lassalle"],
  "Droite":["retailleau","polony","dupontaignan","philippot","asselineau"],
@@ -1518,10 +1590,12 @@ const TENDANCE_CANDIDATS={
 const CITES=new Set(PROPOSITIONS.flatMap(p=>p.proches));
 const choix=new Set();
 let ecran=0;
+let reprise=false;
 try{
   const sauvegarde=JSON.parse(localStorage.getItem("cap2027-test")||"null");
   if(sauvegarde&&Array.isArray(sauvegarde.choix)){
     sauvegarde.choix.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<PROPOSITIONS.length)choix.add(i);});
+    reprise=choix.size>0;
     if(Number.isInteger(sauvegarde.ecran))ecran=Math.min(Math.max(0,sauvegarde.ecran),THEMATIQUES.length-1);
   }
 }catch(e){}
@@ -1544,7 +1618,7 @@ function jaugeLiveHTML(){
   return '<div class="jauge-directe"><div class="libelle"><span>Ta position se dessine en direct</span>'
     +'<span class="tendance-live" id="tendance-live" aria-live="polite">'+libelle+'</span></div>'
     +'<div class="spectre" style="margin-top:14px" role="img" aria-label="Spectre politique, de la gauche radicale à l\'extrême droite. Tendance provisoire : '+libelle+'"><div class="piste2" aria-hidden="true"><div class="curseur" id="curseur-live" style="left:'+curseur+'%;transition:left .5s ease"></div></div>'
-    +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div>'
+    +'<div class="bornes"><span>Gauche radicale</span><span class="borne-milieu">Gauche</span><span>Centre</span><span class="borne-milieu">Droite</span><span>Extrême droite</span></div></div>'
     +'<p id="texte-live" style="margin-top:10px;font-size:.9rem;color:#CFC8E8">'+(e?choix.size+" proposition"+(choix.size>1?"s":"")+" cochée"+(choix.size>1?"s":"")+" pour l'instant. La tendance se précise à chaque choix, elle peut encore bouger.":"Coche une première idée, tu verras ta tendance apparaître ici, en direct.")+'</p></div>';
 }
 function afficherEcran(focusTitre){
@@ -1554,6 +1628,7 @@ function afficherEcran(focusTitre){
   const props=PROPOSITIONS.map((p,idx)=>({p,idx})).filter(x=>x.p.theme===t.id);
   const dernier=ecran===THEMATIQUES.length-1;
   wizard.innerHTML='<div class="ecran">'
+    +(reprise?'<div class="bandeau-reprise" role="status"><span><b>On reprend où tu t\'étais arrêté.</b> Tes '+choix.size+' choix précédents, sauvegardés sur cet appareil, sont restaurés.</span><button type="button" class="btn-effacer" data-effacer>Tout effacer et recommencer</button></div>':'')
     +'<div class="wizard-top"><span class="wizard-etape">Thématique '+(ecran+1)+' sur '+THEMATIQUES.length+'</span>'
     +'<span class="compteur" aria-live="polite">'+choix.size+' choix au total</span></div>'
     +'<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="'+THEMATIQUES.length+'" aria-valuenow="'+(ecran+1)+'" aria-label="Progression du test"><div class="progress-in" style="width:'+((ecran+1)/THEMATIQUES.length*100)+'%"></div></div>'
@@ -1570,7 +1645,19 @@ function afficherEcran(focusTitre){
     +(dernier
       ? '<button type="button" class="btn btn-violet" id="btn-resultats">Voir ma page de résultats</button>'
       : '<button type="button" class="btn btn-violet" id="btn-suiv"></button>')
-    +'</div></div>';
+    +'</div>'
+    +(choix.size&&!reprise?'<div class="ligne-effacer"><button type="button" class="btn-effacer" data-effacer>Tout effacer et recommencer</button></div>':'')
+    +'</div>';
+  wizard.querySelectorAll("[data-effacer]").forEach(btnEff=>{
+    btnEff.addEventListener("click",()=>{
+      if(!btnEff.classList.contains("confirmer")){
+        btnEff.classList.add("confirmer");btnEff.textContent="Confirmer l\'effacement de tes choix ?";
+        setTimeout(()=>{btnEff.classList.remove("confirmer");btnEff.textContent="Tout effacer et recommencer";},4000);
+        return;
+      }
+      choix.clear();ecran=0;reprise=false;sauvegarder();afficherEcran(true);
+    });
+  });
   const majCompteurs=()=>{
     const nTheme=props.filter(x=>choix.has(x.idx)).length;
     const ct=document.getElementById("compteur-theme");
@@ -1608,7 +1695,7 @@ function afficherEcran(focusTitre){
   if(focusTitre){
     const titre=document.getElementById("titre-ecran");
     if(titre)titre.focus({preventScroll:true});
-    wizard.scrollIntoView({behavior:"smooth",block:"start"});
+    wizard.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   }
 }
 function afficherResultats(){
@@ -1619,7 +1706,7 @@ function afficherResultats(){
   if(!e){
     zoneResultats.innerHTML=entete+'<div class="note" style="margin-top:1.6rem"><b>On ne peut pas encore te situer.</b> Tu n\'as coché aucune proposition. Reviens en arrière et coche au moins une idée, celle qui compte le plus pour toi : même une seule suffit pour voir ta tendance se dessiner et découvrir les candidats qui la portent. <br><br><button type="button" class="btn btn-lime" id="btn-retour-test">Revenir aux propositions</button></div>';
     document.getElementById("btn-retour-test").addEventListener("click",()=>{zoneResultats.innerHTML="";ecran=0;sauvegarder();afficherEcran(true);});
-    zoneResultats.scrollIntoView({behavior:"smooth",block:"start"});
+    zoneResultats.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
     const tr=document.getElementById("titre-resultats");if(tr)tr.focus({preventScroll:true});
     return;
   }
@@ -1629,7 +1716,7 @@ function afficherResultats(){
   coches.forEach(p=>p.proches.forEach(id=>scores[id]=(scores[id]||0)+1));
   const evaluer=cand=>{
     const pts=scores[cand.id]||0;
-    return {cand,pts,pct:Math.round(pts/coches.length*100),classable:CITES.has(cand.id)};
+    return {cand,pts,pct:Math.round(pts/coches.length*100),classable:Object.keys(cand.positions||{}).length>=4};
   };
   const tous=CANDIDATS.map(evaluer);
   const tri=(a,b)=>(b.classable-a.classable)||(b.pts-a.pts)||a.cand.nom.localeCompare(b.cand.nom);
@@ -1668,13 +1755,13 @@ function afficherResultats(){
   const textePartage="Mon orientation politique selon Cap 2027 : "+tendance.nom+". "
     +"Les candidats qui pourraient me correspondre : "+top5.map(r=>r.cand.nom+" ("+r.pct+" %)").join(", ")+". "
     +"Fais le test, thème par thème : https://xavlagrange.github.io/cap-2027/#test";
-  zoneResultats.innerHTML=entete+'<p class="compteur-diagnostics resultat-compteur" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés</span>, le tien compris</span></p>'+noteLimite
+  zoneResultats.innerHTML=entete+'<p class="compteur-diagnostics resultat-compteur" aria-live="polite"><span class="point-live" aria-hidden="true"></span><span><b data-compteur-valeur>…</b> <span data-compteur-libelle>diagnostics réalisés sur ce site</span>, le tien compris</span></p>'+noteLimite
     +'<h3 class="bloc-titre">1. Ton orientation politique</h3>'
     +'<div class="resultat-hero" style="margin-top:1.2rem"><span class="sticker st-jaune">Ton orientation politique</span>'
     +"<h3>"+tendance.nom+"</h3><p>"+tendance.texte+"</p>"
     +'<p>D\'après les '+coches.length+' propositions que tu as cochées, voici où tu te situes sur le spectre politique. C\'est une estimation pour t\'orienter, pas une étiquette définitive : tes idées peuvent pencher différemment selon les sujets, le détail est plus bas.</p>'
     +'<div class="spectre" role="img" aria-label="Spectre politique, de la gauche radicale à l\'extrême droite. Ta tendance estimée : '+tendance.nom+'"><div class="piste2" aria-hidden="true"><div class="curseur" style="left:'+curseur+'%"></div></div>'
-    +'<div class="bornes"><span>Gauche radicale</span><span>Centre</span><span>Extrême droite</span></div></div></div>'
+    +'<div class="bornes"><span>Gauche radicale</span><span class="borne-milieu">Gauche</span><span>Centre</span><span class="borne-milieu">Droite</span><span>Extrême droite</span></div></div></div>'
     +'<h3 class="bloc-titre">2. Tes choix de candidats possibles</h3>'
     +'<p class="bloc-sous">Dans ta position « '+tendance.nom+' », classés par compatibilité avec tes choix, thème par thème. Tous y figurent, y compris à 0 %, et ceux dont le programme est « Non connu à ce jour » : non classables faute de positions publiques documentées, ce qui est aussi une information avant de choisir.</p>'
     +'<div class="top5">'+choixPosition.map(ligne).join("")+'</div>'
@@ -1700,8 +1787,14 @@ function afficherResultats(){
     zoneResultats.innerHTML="";ecran=0;sauvegarder();afficherEcran(true);
   });
   document.getElementById("btn-imprimer").addEventListener("click",()=>window.print());
-  document.getElementById("btn-recommencer").addEventListener("click",()=>{
-    choix.clear();ecran=0;sauvegarder();zoneResultats.innerHTML="";afficherEcran(true);
+  const btnRecommencer=document.getElementById("btn-recommencer");
+  btnRecommencer.addEventListener("click",()=>{
+    if(!btnRecommencer.classList.contains("confirmer")){
+      btnRecommencer.classList.add("confirmer");btnRecommencer.textContent="Confirmer : effacer mes choix et recommencer ?";
+      setTimeout(()=>{btnRecommencer.classList.remove("confirmer");btnRecommencer.textContent="Recommencer le test";},4000);
+      return;
+    }
+    choix.clear();ecran=0;reprise=false;sauvegarder();zoneResultats.innerHTML="";afficherEcran(true);
   });
   document.getElementById("btn-partager").addEventListener("click",async()=>{
     const retour=document.getElementById("partage-retour");
@@ -1715,7 +1808,7 @@ function afficherResultats(){
   });
   afficherCompteur();
   compterDiagnostic([...choix].sort((a,b)=>a-b).join("-"));
-  zoneResultats.scrollIntoView({behavior:"smooth",block:"start"});
+  zoneResultats.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   const tr=document.getElementById("titre-resultats");if(tr)tr.focus({preventScroll:true});
 }
 
@@ -1732,7 +1825,7 @@ function afficherCompteur(){
     el.textContent=compteurValeur===null?"…":compteurValeur.toLocaleString("fr-FR");
   });
   document.querySelectorAll("[data-compteur-libelle]").forEach(el=>{
-    el.textContent=compteurLocal?"diagnostics réalisés sur cet appareil":"diagnostics réalisés";
+    el.textContent=compteurLocal?"diagnostics réalisés sur cet appareil":"diagnostics réalisés sur ce site";
   });
 }
 async function lireCompteur(){
@@ -1834,6 +1927,7 @@ sectionsNav.forEach(sec=>observateurNav.observe(sec));
 const boutonHaut=document.getElementById("retour-haut");
 addEventListener("scroll",()=>{
   boutonHaut.classList.toggle("visible",scrollY>700);
+  if(scrollY<innerHeight*0.55)liensNav.forEach(a=>a.classList.remove("actif"));
 },{passive:true});
 /* Masquer le retour en haut pendant le test et sur les resultats,
    pour ne jamais recouvrir cartes, barres ou boutons a droite. */
