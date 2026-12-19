@@ -797,7 +797,7 @@ h1,h2{line-height:1.12}
 .cand-inconnu{opacity:1;filter:none}
 .cand-inconnu .avatar{filter:saturate(.35)}
 .cand-inconnu:hover .avatar{filter:none}
-.cand .programme-titre{font-size:.84rem;color:#4a4266;line-height:1.4}
+.cand .programme-titre,.rang .programme-titre{font-size:.84rem;color:#4a4266;line-height:1.4;margin-top:4px}
 .cand .programme-titre b{color:var(--encre)}
 /* 5. Bouton réinitialiser les filtres + état vide */
 .btn-reset{border:3px solid var(--encre);background:#fff;color:var(--encre);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--ombre-sm)}
@@ -1187,7 +1187,7 @@ const FAMILLES={
 };
 const STATUTS={
  "publie":{point:"p-vert",texte:"Programme publié"},
- "premieres":{point:"p-jaune",texte:"Premières propositions publiées, programme complet en attente"},
+ "premieres":{point:"p-jaune",texte:"Premières propositions"},
  "nonpublie":{point:"p-gris",texte:"Non connu à ce jour"}
 };
 const PEU="Non connu à ce jour";
@@ -1652,7 +1652,6 @@ function afficherEcran(focusTitre){
     btnEff.addEventListener("click",()=>{
       if(!btnEff.classList.contains("confirmer")){
         btnEff.classList.add("confirmer");btnEff.textContent="Confirmer l\'effacement de tes choix ?";
-        setTimeout(()=>{btnEff.classList.remove("confirmer");btnEff.textContent="Tout effacer et recommencer";},4000);
         return;
       }
       choix.clear();ecran=0;reprise=false;sauvegarder();afficherEcran(true);
@@ -1733,7 +1732,8 @@ function afficherResultats(){
     const jauge=r.classable?'<div class="mini-piste"><div class="mini-jauge" data-w="'+r.pct+'" style="width:0"></div></div>':"";
     return '<div class="rang reveal"><div class="place '+COULEURS_RANG[i%COULEURS_RANG.length]+'">'+(i+1)+'</div>'+avatarHTML(r.cand,true)
       +'<div><h4>'+r.cand.nom+badge+'</h4><p class="sous">'+r.cand.parti+' · '+FAMILLES[r.cand.famille].nom+'</p>'
-      +'<p class="statut"><span class="badge-statut b-'+r.cand.statut+'">'+(r.cand.statutTexte||st.texte)+'</span></p>'
+      +'<p class="statut"><span class="badge-statut b-'+r.cand.statut+'">'+st.texte+'</span></p>'
+      +(r.cand.statutTexte?'<p class="programme-titre">'+r.cand.statutTexte+'</p>':'')
       +jauge+'</div>'+droite+'</div>';
   };
   const detail=THEMATIQUES.map(t=>{
@@ -1790,8 +1790,7 @@ function afficherResultats(){
   const btnRecommencer=document.getElementById("btn-recommencer");
   btnRecommencer.addEventListener("click",()=>{
     if(!btnRecommencer.classList.contains("confirmer")){
-      btnRecommencer.classList.add("confirmer");btnRecommencer.textContent="Confirmer : effacer mes choix et recommencer ?";
-      setTimeout(()=>{btnRecommencer.classList.remove("confirmer");btnRecommencer.textContent="Recommencer le test";},4000);
+      btnRecommencer.classList.add("confirmer");btnRecommencer.textContent="Confirmer l'effacement ?";
       return;
     }
     choix.clear();ecran=0;reprise=false;sauvegarder();zoneResultats.innerHTML="";afficherEcran(true);
